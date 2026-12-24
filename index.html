@@ -397,7 +397,8 @@ img.clickable{cursor:zoom-in}
 .logo-strip-track{display:flex;align-items:center;width:max-content;animation:logoStrip 45s linear infinite}
 .logo-strip-track:hover{animation-play-state:paused}
 .logo-strip-item{width:240px;height:120px;margin-right:24px;box-sizing:border-box;padding:18px 22px;border-radius:18px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.logo-strip-item img{max-width:190px;max-height:82px;width:auto;height:auto;object-fit:contain;display:block}
+.logo-strip-item img{max-width:190px;max-height:82px;width:auto;height:auto;object-fit:contain;display:block;transition:transform .3s ease}
+.logo-strip-item:hover img{transform:scale(1.06)}
 @keyframes logoStrip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.logo-strip-track{animation:none}}
 @media (max-width:768px){
@@ -797,29 +798,29 @@ img.clickable{cursor:zoom-in}
       <h2><span class="en">Our <em>Partners</em></span><span class="ua">Наші <em>партнери</em></span></h2>
       <p class="section-intro"><span class="en">Staying at one of our partner hotels? We pick you up right at the door.</span><span class="ua">Зупинились в одному з наших готелів-партнерів? Заберемо вас просто біля входу.</span></p>
     </div>
-    <!-- Стрічка логотипів партнерів. Щоб додати лого: завантаж PNG у папку partners/ і додай рядок logo-strip-item у КОЖНУ з 4 груп (усі групи однакові, так стрічка йде без розриву). -->
+    <!-- Стрічка логотипів партнерів. Кожне лого веде на сайт партнера. Щоб додати лого: завантаж PNG у папку partners/ і додай рядок logo-strip-item з посиланням у КОЖНУ з 4 груп (усі групи однакові, так стрічка йде без розриву). -->
     <div class="logo-strip-viewport reveal">
       <div class="logo-strip-track">
-        <div class="logo-strip-item"><img src="partners/ramada-plaza-calgary.png" alt="Ramada Plaza by Wyndham Calgary Downtown" loading="lazy"></div>
-        <div class="logo-strip-item"><img src="partners/getyourguide.png" alt="GetYourGuide" loading="lazy"></div>
-        <div class="logo-strip-item"><img src="partners/four-points-calgary-airport.png" alt="Four Points by Sheraton Calgary Airport" loading="lazy"></div>
-        <div class="logo-strip-item"><img src="partners/element-calgary-airport.png" alt="Element by Westin Calgary Airport" loading="lazy"></div>
-        <div class="logo-strip-item"><img src="partners/lake-louise.png" alt="Lake Louise Ski Resort &amp; Summer Gondola" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/getyourguide.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/lake-louise.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/getyourguide.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/lake-louise.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/getyourguide.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/lake-louise.png" alt="" loading="lazy"></div>
+        <a class="logo-strip-item" href="https://www.wyndhamhotels.com/en-ca/ramada/calgary-alberta/ramada-plaza-calgary-downtown/overview" target="_blank" rel="noopener"><img src="partners/ramada-plaza-calgary.png" alt="Ramada Plaza by Wyndham Calgary Downtown" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.getyourguide.com/" target="_blank" rel="noopener"><img src="partners/getyourguide.png" alt="GetYourGuide" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yyccf-four-points-calgary-airport/overview/" target="_blank" rel="noopener"><img src="partners/four-points-calgary-airport.png" alt="Four Points by Sheraton Calgary Airport" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yycel-element-calgary-airport/overview/" target="_blank" rel="noopener"><img src="partners/element-calgary-airport.png" alt="Element Calgary Airport" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.skilouise.com/" target="_blank" rel="noopener"><img src="partners/lake-louise.png" alt="Lake Louise Ski Resort &amp; Summer Gondola" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.wyndhamhotels.com/en-ca/ramada/calgary-alberta/ramada-plaza-calgary-downtown/overview" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.getyourguide.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/getyourguide.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yyccf-four-points-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yycel-element-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.skilouise.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/lake-louise.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.wyndhamhotels.com/en-ca/ramada/calgary-alberta/ramada-plaza-calgary-downtown/overview" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.getyourguide.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/getyourguide.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yyccf-four-points-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yycel-element-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.skilouise.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/lake-louise.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.wyndhamhotels.com/en-ca/ramada/calgary-alberta/ramada-plaza-calgary-downtown/overview" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.getyourguide.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/getyourguide.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yyccf-four-points-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yycel-element-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></a>
+        <a class="logo-strip-item" href="https://www.skilouise.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/lake-louise.png" alt="" loading="lazy"></a>
       </div>
     </div>
     <div class="partners-grid">
