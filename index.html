@@ -393,22 +393,16 @@ img.clickable{cursor:zoom-in}
 .faq-a{padding:0 1.4rem 1.2rem;color:rgba(244,239,230,.75);line-height:1.7}
 @media(max-width:600px){.travelers-grid{grid-template-columns:repeat(2,1fr);gap:.6rem}.faq-item summary{font-size:1.1rem}}
 /* ── PARTNER LOGO STRIP (стрічка логотипів партнерів) ── */
-.logo-strip{background:#fff;color:#182c1e;display:flex;align-items:center;height:150px;overflow:hidden}
-.logo-strip h3{flex-shrink:0;width:300px;box-sizing:border-box;padding-left:4rem;margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:2.5rem;line-height:1;color:#6e5a1f}
-.logo-strip-viewport{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)}
+.logo-strip-viewport{margin-top:2.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
 .logo-strip-track{display:flex;align-items:center;width:max-content;animation:logoStrip 45s linear infinite}
 .logo-strip-track:hover{animation-play-state:paused}
-.logo-strip-item{width:190px;height:80px;margin-right:56px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.logo-strip-item img{max-width:170px;max-height:70px;width:auto;height:auto;object-fit:contain;display:block;filter:grayscale(1) brightness(.35);transition:filter .3s ease}
-.logo-strip-item img:hover{filter:none}
+.logo-strip-item{width:240px;height:120px;margin-right:24px;box-sizing:border-box;padding:18px 22px;border-radius:18px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-strip-item img{max-width:190px;max-height:82px;width:auto;height:auto;object-fit:contain;display:block}
 @keyframes logoStrip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.logo-strip-track{animation:none}}
 @media (max-width:768px){
-  .logo-strip{flex-direction:column;justify-content:center;height:auto;padding:1.6rem 0;gap:1rem}
-  .logo-strip h3{width:auto;padding:0;font-size:2rem;text-align:center}
-  .logo-strip-viewport{width:100%}
-  .logo-strip-item{width:140px;height:60px;margin-right:36px}
-  .logo-strip-item img{max-width:125px;max-height:54px}
+  .logo-strip-item{width:170px;height:90px;margin-right:16px;padding:12px 16px;border-radius:14px}
+  .logo-strip-item img{max-width:138px;max-height:62px}
 }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -430,7 +424,7 @@ img.clickable{cursor:zoom-in}
   <a href="private-tours.html" class="mm-link"><span><span class="en">Private Tours</span><span class="ua">Приватні тури</span></span><span class="mm-arr">→</span></a>
   <a href="#comfort" class="mm-link" onclick="closeMenu()"><span><span class="en">Our Vehicle</span><span class="ua">Транспорт</span></span><span class="mm-arr">→</span></a>
   <a href="about.html" class="mm-link"><span><span class="en">About Us</span><span class="ua">Про нас</span></span><span class="mm-arr">→</span></a>
-  <a href="#partners" class="mm-link" onclick="closeMenu()"><span><span class="en">Hotel Partners</span><span class="ua">Готелі-партнери</span></span><span class="mm-arr">→</span></a>
+  <a href="#partners" class="mm-link" onclick="closeMenu()"><span><span class="en">Our Partners</span><span class="ua">Наші партнери</span></span><span class="mm-arr">→</span></a>
   <a href="#faq" class="mm-link" onclick="closeMenu()"><span><span class="en">FAQ</span><span class="ua">Часті запитання</span></span><span class="mm-arr">→</span></a>
   <a href="#book" class="mm-link" onclick="closeMenu()"><span><span class="en">Book a Tour</span><span class="ua">Забронювати</span></span><span class="mm-arr">→</span></a>
   <div style="display:flex;gap:.6rem;margin-top:1.5rem">
@@ -569,36 +563,6 @@ img.clickable{cursor:zoom-in}
         <div class="tour-price-line"><span class="en">From</span><span class="ua">Від</span> <strong>$159</strong> CAD <span class="en">/ person</span><span class="ua">/ особа</span></div>
         <a href="southern-treasures.html" class="tour-cta"><span class="en">View Full Tour</span><span class="ua">Повний тур</span> →</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ PARTNER LOGO STRIP (стрічка логотипів партнерів) ══
-     Щоб додати лого: завантаж PNG у папку partners/ і додай рядок logo-strip-item у КОЖНУ з 4 груп нижче (усі групи однакові, так стрічка йде без розриву). -->
-<section class="logo-strip" aria-label="Our partners">
-  <h3><span class="en">Our partners</span><span class="ua">Наші партнери</span></h3>
-  <div class="logo-strip-viewport">
-    <div class="logo-strip-track">
-        <div class="logo-strip-item"><img src="partners/ramada-plaza-calgary.png" alt="Ramada Plaza by Wyndham Calgary Downtown" loading="lazy"></div>
-        <div class="logo-strip-item"><img src="partners/getyourguide.png" alt="GetYourGuide" loading="lazy"></div>
-        <div class="logo-strip-item"><img src="partners/four-points-calgary-airport.png" alt="Four Points by Sheraton Calgary Airport" loading="lazy"></div>
-        <div class="logo-strip-item"><img src="partners/element-calgary-airport.png" alt="Element by Westin Calgary Airport" loading="lazy"></div>
-        <div class="logo-strip-item"><img src="partners/lake-louise.png" alt="Lake Louise Ski Resort &amp; Summer Gondola" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/getyourguide.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/lake-louise.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/getyourguide.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/lake-louise.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/getyourguide.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></div>
-        <div class="logo-strip-item" aria-hidden="true"><img src="partners/lake-louise.png" alt="" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -830,8 +794,33 @@ img.clickable{cursor:zoom-in}
   <div class="section-inner">
     <div class="reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center">
       <div class="label-tag"><span class="en">Partners</span><span class="ua">Партнери</span></div>
-      <h2><span class="en">Hotel Partners &amp; <em>Offers</em></span><span class="ua">Готелі-партнери та <em>пропозиції</em></span></h2>
+      <h2><span class="en">Our <em>Partners</em></span><span class="ua">Наші <em>партнери</em></span></h2>
       <p class="section-intro"><span class="en">Staying at one of our partner hotels? We pick you up right at the door.</span><span class="ua">Зупинились в одному з наших готелів-партнерів? Заберемо вас просто біля входу.</span></p>
+    </div>
+    <!-- Стрічка логотипів партнерів. Щоб додати лого: завантаж PNG у папку partners/ і додай рядок logo-strip-item у КОЖНУ з 4 груп (усі групи однакові, так стрічка йде без розриву). -->
+    <div class="logo-strip-viewport reveal">
+      <div class="logo-strip-track">
+        <div class="logo-strip-item"><img src="partners/ramada-plaza-calgary.png" alt="Ramada Plaza by Wyndham Calgary Downtown" loading="lazy"></div>
+        <div class="logo-strip-item"><img src="partners/getyourguide.png" alt="GetYourGuide" loading="lazy"></div>
+        <div class="logo-strip-item"><img src="partners/four-points-calgary-airport.png" alt="Four Points by Sheraton Calgary Airport" loading="lazy"></div>
+        <div class="logo-strip-item"><img src="partners/element-calgary-airport.png" alt="Element by Westin Calgary Airport" loading="lazy"></div>
+        <div class="logo-strip-item"><img src="partners/lake-louise.png" alt="Lake Louise Ski Resort &amp; Summer Gondola" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/getyourguide.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/lake-louise.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/getyourguide.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/lake-louise.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/getyourguide.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></div>
+        <div class="logo-strip-item" aria-hidden="true"><img src="partners/lake-louise.png" alt="" loading="lazy"></div>
+      </div>
     </div>
     <div class="partners-grid">
 
@@ -1017,7 +1006,7 @@ img.clickable{cursor:zoom-in}
       <a href="#why"><span class="en">Why Choose Us</span><span class="ua">Чому ми</span></a>
       <a href="#gallery"><span class="en">Gallery</span><span class="ua">Галерея</span></a>
       <a href="#reviews"><span class="en">Reviews</span><span class="ua">Відгуки</span></a>
-      <a href="#partners"><span class="en">Hotel Partners</span><span class="ua">Готелі-партнери</span></a>
+      <a href="#partners"><span class="en">Our Partners</span><span class="ua">Наші партнери</span></a>
       <a href="#faq"><span class="en">FAQ</span><span class="ua">Часті запитання</span></a>
       <a href="#book"><span class="en">Contact & Book</span><span class="ua">Контакти</span></a>
     </div>
