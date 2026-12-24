@@ -364,6 +364,34 @@ img.clickable{cursor:zoom-in}
   .form-row{grid-template-columns:1fr}
   .private-benefits{gap:1rem 1.5rem}
 }
+
+/* ── OUR TRAVELERS ── */
+.travelers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:2.5rem}
+.travelers-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;cursor:zoom-in;opacity:0;transition:opacity .6s,transform .4s}
+.travelers-grid img.ok{opacity:1}
+.travelers-grid img:hover{transform:scale(1.02)}
+/* ── PARTNERS ── */
+.partners-section{background:var(--forest)}
+.partners-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem}
+.partner-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:2rem 1.6rem;display:flex;flex-direction:column;gap:.6rem}
+.partner-mono{width:54px;height:54px;border-radius:50%;background:rgba(201,168,76,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
+.partner-logo{height:54px;width:auto;max-width:160px;object-fit:contain}
+.partner-card h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;line-height:1.2}
+.partner-city{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.partner-card p{color:rgba(244,239,230,.75);font-size:.95rem;flex:1}
+.partner-cta{color:var(--gold-lt);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-top:.4rem}
+.partner-cta:hover{color:var(--gold)}
+.partners-join{margin-top:2.5rem;display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;text-align:center;color:rgba(244,239,230,.75)}
+/* ── FAQ ── */
+.faq-inner{max-width:860px}
+.faq-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:.8rem}
+.faq-item{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.faq-item summary{cursor:pointer;list-style:none;padding:1.1rem 3rem 1.1rem 1.4rem;position:relative;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';position:absolute;right:1.3rem;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.5rem;transition:transform .3s}
+.faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{padding:0 1.4rem 1.2rem;color:rgba(244,239,230,.75);line-height:1.7}
+@media(max-width:600px){.travelers-grid{grid-template-columns:repeat(2,1fr);gap:.6rem}.faq-item summary{font-size:1.1rem}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18276715495"></script>
@@ -384,6 +412,8 @@ img.clickable{cursor:zoom-in}
   <a href="private-tours.html" class="mm-link"><span><span class="en">Private Tours</span><span class="ua">Приватні тури</span></span><span class="mm-arr">→</span></a>
   <a href="#comfort" class="mm-link" onclick="closeMenu()"><span><span class="en">Our Vehicle</span><span class="ua">Транспорт</span></span><span class="mm-arr">→</span></a>
   <a href="about.html" class="mm-link"><span><span class="en">About Us</span><span class="ua">Про нас</span></span><span class="mm-arr">→</span></a>
+  <a href="#partners" class="mm-link" onclick="closeMenu()"><span><span class="en">Hotel Partners</span><span class="ua">Готелі-партнери</span></span><span class="mm-arr">→</span></a>
+  <a href="#faq" class="mm-link" onclick="closeMenu()"><span><span class="en">FAQ</span><span class="ua">Часті запитання</span></span><span class="mm-arr">→</span></a>
   <a href="#book" class="mm-link" onclick="closeMenu()"><span><span class="en">Book a Tour</span><span class="ua">Забронювати</span></span><span class="mm-arr">→</span></a>
   <div style="display:flex;gap:.6rem;margin-top:1.5rem">
     <a href="https://wa.me/18259891322" class="footer-pill" style="background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.3);color:rgba(37,211,102,.85)">💬 WhatsApp</a>
@@ -415,6 +445,7 @@ img.clickable{cursor:zoom-in}
     <li><a href="#comfort"><span class="en">Our Vehicle</span><span class="ua">Транспорт</span></a></li>
     <li><a href="about.html"><span class="en">About</span><span class="ua">Про нас</span></a></li>
     <li><a href="#gallery"><span class="en">Gallery</span><span class="ua">Галерея</span></a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="#book"><span class="en">Contact</span><span class="ua">Контакти</span></a></li>
     <li><a href="#book" class="nav-book"><span class="en">Book Now</span><span class="ua">Бронювати</span></a></li>
   </ul>
@@ -692,6 +723,34 @@ img.clickable{cursor:zoom-in}
   </div>
 </section>
 
+<!-- ══ OUR TRAVELERS (фото туристів) ══
+     Як додати фото: завантаж на GitHub у папку guests/ файли з назвами 1.jpg, 2.jpg, 3.jpg ... (до 40).
+     Сайт сам покаже всі фото, які знайде. Поки фото немає, цей розділ прихований. -->
+<section class="section" id="travelers" style="display:none">
+  <div class="section-inner">
+    <div class="reveal visible" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+      <div class="label-tag"><span class="en">Our Travelers</span><span class="ua">Наші мандрівники</span></div>
+      <h2><span class="en">Smiles from the <em>Road</em></span><span class="ua">Усмішки з <em>маршрутів</em></span></h2>
+      <p class="section-intro"><span class="en">Real guests, real moments from our tours.</span><span class="ua">Справжні гості й справжні моменти з наших турів.</span></p>
+    </div>
+    <div class="travelers-grid" id="travelersGrid"></div>
+  </div>
+</section>
+<script>
+(function(){
+  var MAX=40, grid=document.getElementById('travelersGrid'), sec=document.getElementById('travelers');
+  for(var i=1;i<=MAX;i++){(function(n){
+    var img=document.createElement('img');
+    img.loading='lazy'; img.alt='Marian Adventure Tours guests'; img.dataset.n=n;
+    img.onload=function(){sec.style.display='';img.classList.add('ok');};
+    img.onerror=function(){ if(!img.dataset.up){img.dataset.up='1';img.src='guests/'+n+'.JPG';} else {img.remove();} };
+    img.addEventListener('click',function(){ if(window.openLightbox) openLightbox(img.src,img.alt); });
+    img.src='guests/'+n+'.jpg';
+    grid.appendChild(img);
+  })(i);}
+})();
+</script>
+
 <!-- ══ SECTION 6: GALLERY ══ -->
 <section class="section" id="gallery" style="background:var(--deep)">
   <div class="section-inner">
@@ -714,6 +773,107 @@ img.clickable{cursor:zoom-in}
   </div>
 </section>
 
+
+<!-- ══ HOTEL PARTNERS & OFFERS (партнери і пропозиції з готелями) ══
+     Щоб додати готель: скопіюй один блок <div class="partner-card">...</div> і зміни назву, місто і пропозицію.
+     Щоб прибрати готель: видали його блок. Логотип (необов'язково): завантаж файл у папку partners/
+     і заміни <div class="partner-mono">..</div> на <img class="partner-logo" src="partners/назва.png" alt="Назва">. -->
+<section class="section partners-section" id="partners">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+      <div class="label-tag"><span class="en">Partners</span><span class="ua">Партнери</span></div>
+      <h2><span class="en">Hotel Partners &amp; <em>Offers</em></span><span class="ua">Готелі-партнери та <em>пропозиції</em></span></h2>
+      <p class="section-intro"><span class="en">Staying at one of our partner hotels? We pick you up right at the door.</span><span class="ua">Зупинились в одному з наших готелів-партнерів? Заберемо вас просто біля входу.</span></p>
+    </div>
+    <div class="partners-grid">
+
+      <div class="partner-card reveal">
+        <div class="partner-mono">FP</div>
+        <h4>Four Points by Sheraton &amp; Element Calgary Airport</h4>
+        <div class="partner-city">Calgary</div>
+        <p><span class="en">Tour pickup and drop-off at the hotel.</span><span class="ua">Забір і повернення просто до готелю.</span></p>
+        <a href="#book" class="partner-cta"><span class="en">Book with hotel pickup</span><span class="ua">Забронювати із забором з готелю</span> →</a>
+      </div>
+
+      <div class="partner-card reveal d1">
+        <div class="partner-mono">FP</div>
+        <h4>Fairmont Palliser</h4>
+        <div class="partner-city">Calgary</div>
+        <p><span class="en">Tour pickup at the hotel entrance.</span><span class="ua">Забір біля входу в готель.</span></p>
+        <a href="#book" class="partner-cta"><span class="en">Book with hotel pickup</span><span class="ua">Забронювати із забором з готелю</span> →</a>
+      </div>
+
+    </div>
+    <div class="partners-join reveal">
+      <span class="en">Run a hotel or hostel in Alberta? Let's work together.</span><span class="ua">Маєте готель чи хостел в Альберті? Давайте співпрацювати.</span>
+      <a href="mailto:marianadventuretours@gmail.com?subject=Hotel%20partnership" class="btn-outline"><span class="en">Become a Partner</span><span class="ua">Стати партнером</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ (часті запитання) ══
+     Щоб додати запитання: скопіюй один блок <details class="faq-item">...</details> і зміни текст (EN і UA). -->
+<section class="section faq-section" id="faq">
+  <div class="section-inner faq-inner">
+    <div class="reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+      <div class="label-tag"><span class="en">FAQ</span><span class="ua">Питання</span></div>
+      <h2><span class="en">Frequently Asked <em>Questions</em></span><span class="ua">Часті <em>запитання</em></span></h2>
+    </div>
+    <div class="faq-list reveal">
+
+      <details class="faq-item">
+        <summary><span class="en">Where do you pick up guests?</span><span class="ua">Звідки ви забираєте гостей?</span></summary>
+        <div class="faq-a"><span class="en">We pick up from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Available cities depend on the tour. Private tours can pick you up anywhere.</span><span class="ua">Ми забираємо з 5 міст: Едмонтон, Ред-Дір, Калгарі, Канмор і Банф, зокрема з готелю. Доступні міста залежать від туру. Для приватних турів забираємо будь-звідки.</span></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><span class="en">How much does a tour cost?</span><span class="ua">Скільки коштує тур?</span></summary>
+        <div class="faq-a"><span class="en">Banff Brilliance: from $129 CAD per person (Banff) to $195 (Edmonton). Jasper Wilderness: $179 (Red Deer) or $195 (Edmonton). Southern Treasures (Waterton): $159 (Calgary) to $195 (Edmonton). Private tours start at $999 for the whole van.</span><span class="ua">Banff Brilliance: від $129 CAD з особи (з Банфа) до $195 (з Едмонтона). Jasper Wilderness: $179 (з Ред-Діра) або $195 (з Едмонтона). Southern Treasures (Вотертон): від $159 (з Калгарі) до $195 (з Едмонтона). Приватні тури від $999 за весь ван.</span></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><span class="en">On which days do group tours run?</span><span class="ua">У які дні їдуть групові тури?</span></summary>
+        <div class="faq-a"><span class="en">Banff Brilliance runs on Saturdays and Sundays, Jasper Wilderness on Sundays. Private tours can be booked for any day.</span><span class="ua">Banff Brilliance їде в суботу й неділю, Jasper Wilderness щонеділі. Приватний тур можна замовити на будь-який день.</span></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><span class="en">What is included?</span><span class="ua">Що входить у вартість?</span></summary>
+        <div class="faq-a"><span class="en">Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Banff Brilliance. Meals and personal expenses are not included.</span><span class="ua">Поїздка в Mercedes-Benz Sprinter, місцевий гід, вода, Starlink WiFi і забір з готелю. На турі Banff Brilliance квиток у національний парк включено. Харчування та особисті витрати не входять.</span></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><span class="en">How big are the groups?</span><span class="ua">Наскільки великі групи?</span></summary>
+        <div class="faq-a"><span class="en">Small groups only, up to 13 guests per van.</span><span class="ua">Лише малі групи, до 13 гостей в одному вані.</span></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><span class="en">Can I visit Moraine Lake?</span><span class="ua">Чи можна поїхати на озеро Морейн?</span></summary>
+        <div class="faq-a"><span class="en">Moraine Lake Road is closed for the season and reopens on June 1, 2027. We are a licensed operator with road access, so Moraine Lake returns to our tours once the road opens.</span><span class="ua">Дорога до озера Морейн закрита на сезон і відкриється 1 червня 2027 року. Ми ліцензований оператор із доступом до цієї дороги, тож Морейн повернеться в наші тури, щойно дорогу відкриють.</span></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><span class="en">What languages does the guide speak?</span><span class="ua">Якими мовами говорить гід?</span></summary>
+        <div class="faq-a"><span class="en">English, Ukrainian and Polish.</span><span class="ua">Англійською, українською та польською.</span></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><span class="en">How do I book?</span><span class="ua">Як забронювати?</span></summary>
+        <div class="faq-a"><span class="en">Fill in the booking form below, or message us on WhatsApp or Telegram at +1 825 989 1322, or email marianadventuretours@gmail.com.</span><span class="ua">Заповніть форму бронювання нижче або напишіть нам у WhatsApp чи Telegram на +1 825 989 1322, або на marianadventuretours@gmail.com.</span></div>
+      </details>
+
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Where do you pick up guests?","acceptedAnswer":{"@type":"Answer","text":"We pick up from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Available cities depend on the tour. Private tours can pick you up anywhere."}},
+{"@type":"Question","name":"How much does a tour cost?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance: from $129 CAD per person (Banff) to $195 (Edmonton). Jasper Wilderness: $179 (Red Deer) or $195 (Edmonton). Southern Treasures (Waterton): $159 (Calgary) to $195 (Edmonton). Private tours start at $999 for the whole van."}},
+{"@type":"Question","name":"On which days do group tours run?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance runs on Saturdays and Sundays, Jasper Wilderness on Sundays. Private tours can be booked for any day."}},
+{"@type":"Question","name":"What is included?","acceptedAnswer":{"@type":"Answer","text":"Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Banff Brilliance. Meals and personal expenses are not included."}},
+{"@type":"Question","name":"How big are the groups?","acceptedAnswer":{"@type":"Answer","text":"Small groups only, up to 13 guests per van."}},
+{"@type":"Question","name":"What languages does the guide speak?","acceptedAnswer":{"@type":"Answer","text":"English, Ukrainian and Polish."}}
+]}
+</script>
 
 <!-- ══ BOOKING ══ -->
 <section class="section book-section" id="book">
@@ -809,6 +969,8 @@ img.clickable{cursor:zoom-in}
       <a href="#why"><span class="en">Why Choose Us</span><span class="ua">Чому ми</span></a>
       <a href="#gallery"><span class="en">Gallery</span><span class="ua">Галерея</span></a>
       <a href="#reviews"><span class="en">Reviews</span><span class="ua">Відгуки</span></a>
+      <a href="#partners"><span class="en">Hotel Partners</span><span class="ua">Готелі-партнери</span></a>
+      <a href="#faq"><span class="en">FAQ</span><span class="ua">Часті запитання</span></a>
       <a href="#book"><span class="en">Contact & Book</span><span class="ua">Контакти</span></a>
     </div>
   </div>
