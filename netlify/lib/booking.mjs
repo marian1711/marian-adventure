@@ -19,7 +19,7 @@ export const BOOKING = {
 
   // Online booking season for group tours
   seasonStart: "2027-06-01", // Moraine Lake Road reopens June 1, 2027
-  seasonEnd: "2027-09-30",
+  seasonEnd: "2027-10-11", // Parks Canada: Moraine Lake Road closes Oct 11, 2027 (weather permitting)
 
   // Group tours. weekdays: 0 = Sunday, 1 = Monday ... 6 = Saturday.
   // extraDates: single extra departure dates. closedDates: days this tour does not run.
@@ -60,7 +60,7 @@ export const BOOKING = {
 
   // Short text shown on the Stripe payment page above the Pay button
   // (for example your cancellation rule). Leave empty to show nothing.
-  paymentNote: "",
+  paymentNote: "Free cancellation up to 48 hours before the tour (full refund). If we cancel because of weather or a road closure, you get a full refund or a new date.",
 };
 
 // ---------------------------------------------------------------------
