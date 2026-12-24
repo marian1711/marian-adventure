@@ -30,382 +30,199 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#060e0b;--deep:#0a1610;--forest:#111f16;--pine:#182c1e;
-  --gold:#c9a84c;--gold-lt:#e8c96a;--cream:#f4efe6;
-  --glass:rgba(255,255,255,.04);--border:rgba(201,168,76,.18);--r:20px;
+  --ink:#070f0b;--deep:#0c1912;--forest:#13241a;--pine:#1b3324;
+  --gold:#c9a84c;--gold-lt:#e3c46a;--cream:#f4efe6;--mute:rgba(244,239,230,.66);--line:rgba(201,168,76,.22);
+  color-scheme:dark;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;height:-webkit-fill-available}
-body{font-family:'Jost',sans-serif;background:var(--ink);color:var(--cream);overflow-x:hidden;min-height:100vh;min-height:-webkit-fill-available;line-height:1.6}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--ink);color:var(--cream);font:16px/1.65 'Jost',system-ui,sans-serif;font-weight:400;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+body:not(.ua-mode) .ua{display:none}body.ua-mode .en{display:none}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.05}
+h2{font-size:clamp(2.1rem,4vw,3.2rem)}
+h2 i,h1 i{color:var(--gold-lt)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:90px 0}
+.lead{color:var(--mute);max-width:600px;margin-top:12px;font-size:1.04rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:999px;font-weight:600;font-size:.95rem;letter-spacing:.02em;cursor:pointer;transition:all .25s;border:1px solid transparent}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:var(--gold-lt)}
+.btn-ghost{border-color:rgba(244,239,230,.35)}.btn-ghost:hover{border-color:var(--cream)}
+:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
 
-/* ── LANGUAGE SYSTEM ── */
-.ua{display:none}span.ua{display:none}div.ua{display:none}p.ua{display:none}
-body.ua-mode .en{display:none}
-body.ua-mode span.en{display:none}
-body.ua-mode div.en{display:none}
-body.ua-mode p.en{display:none}
-body.ua-mode .ua{display:block}
-body.ua-mode span.ua{display:inline}
-body.ua-mode div.ua{display:block}
-body.ua-mode p.ua{display:block}
+.pv{background:var(--gold);color:var(--ink);font-size:13px;text-align:center;padding:7px 12px}
+.notice{background:var(--pine);color:var(--mute);font-size:14px;text-align:center;padding:9px 16px;border-bottom:1px solid var(--line)}
+.notice a{color:var(--gold-lt);font-weight:600}
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.5rem 4rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;transition:all .4s}
-nav.scrolled{background:rgba(6,14,8,.92);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);padding:.3rem 4rem;border-bottom:1px solid var(--border)}
-.nav-logo{display:flex;align-items:center;gap:.9rem}
-.nav-logo img{height:90px;width:90px;object-fit:contain;cursor:pointer;transition:transform .35s ease;filter:drop-shadow(0 2px 14px rgba(201,168,76,.25))}
-.nav-logo img:hover{transform:scale(1.12)}
-.nav-logo-text .main{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;letter-spacing:.04em;color:var(--cream);display:block;line-height:1}
-.nav-logo-text .sub{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:4px;display:block}
-.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
-.nav-links a{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,230,.55);transition:color .3s}
-.nav-links a:hover{color:var(--cream)}
-.nav-book{border:1px solid var(--gold);color:var(--gold);padding:.5rem 1.4rem;border-radius:50px;transition:all .3s;white-space:nowrap}
-.nav-book:hover{background:var(--gold);color:var(--ink)}
-.nav-right{display:flex;align-items:center;gap:1rem}
-.lang-wrap{display:flex;border:1px solid var(--border);border-radius:50px;overflow:hidden;background:rgba(6,14,8,.6)}
-.lang-btn{padding:.32rem .9rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:none;background:transparent;color:rgba(244,239,230,.45);font-family:'Jost',sans-serif;transition:all .3s}
-.lang-btn.active{background:var(--gold);color:var(--ink);font-weight:500}
-.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;cursor:pointer;padding:8px;border-radius:10px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2)}
-.hamburger span{width:18px;height:1.5px;background:var(--gold);border-radius:2px;display:block;transition:all .3s;transform-origin:center}
-.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
-.hamburger.open span:nth-child(2){opacity:0}
-.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-
-/* ── MOBILE MENU ── */
-.mobile-menu{position:fixed;inset:0;background:#0a140d;z-index:190;transform:translateY(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;padding:calc(90px + env(safe-area-inset-top)) 28px calc(28px + env(safe-area-inset-bottom));overflow-y:auto}
-.mobile-menu.open{transform:translateY(0)}
-.mobile-menu a.mm-link{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:.5px solid rgba(201,168,76,.12);font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:rgba(244,239,230,.85);transition:all .2s}
-.mobile-menu a.mm-link:hover{color:var(--gold-lt);padding-left:6px}
-.mm-arr{font-size:.9rem;color:rgba(201,168,76,.4)}
-
-/* ── HERO ── */
-.hero{height:100vh;height:-webkit-fill-available;min-height:600px;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 4rem;overflow:hidden}
-.hero-photo{position:absolute;top:0;right:0;bottom:0;left:0;background:url('IMG_0960.JPG') center/cover no-repeat;-webkit-animation:heroZoom 20s ease-out forwards;animation:heroZoom 20s ease-out forwards}
-@-webkit-keyframes heroZoom{from{-webkit-transform:scale(1.08)}to{-webkit-transform:scale(1)}}
-@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-.hero-overlay{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(to top,rgba(6,14,8,.95) 0%,rgba(6,14,8,.4) 45%,rgba(6,14,8,.25) 100%),linear-gradient(to right,rgba(6,14,8,.7) 0%,transparent 70%)}
-.hero-content{position:relative;z-index:5;max-width:760px;padding-top:90px}
-.hero-eyebrow{display:flex;align-items:center;gap:1rem;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;animation:fadeUp 1s ease both}
-.eyebrow-line{flex:0 0 36px;height:1px;background:var(--gold);opacity:.6}
-.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5.5vw,4.8rem);font-weight:300;line-height:1.08;letter-spacing:-.01em;margin-bottom:1.2rem;animation:fadeUp 1s .15s ease both}
-.hero h1 em{font-style:italic;color:var(--gold-lt)}
-.hero h1 strong{font-weight:600}
-.hero-sub{font-size:1.05rem;font-weight:300;line-height:1.7;color:rgba(244,239,230,.78);max-width:560px;margin-bottom:1.8rem;animation:fadeUp 1s .3s ease both}
-.hero-badges{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2.2rem;animation:fadeUp 1s .45s ease both}
-.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:50px;padding:.5rem 1rem;font-size:.74rem;letter-spacing:.04em;color:rgba(244,239,230,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 1s .6s ease both}
-.btn-gold{background:var(--gold);color:var(--ink);padding:1rem 2.4rem;border-radius:50px;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;box-shadow:0 8px 32px rgba(201,168,76,.3);white-space:nowrap;cursor:pointer;border:none;font-family:'Jost',sans-serif}
-.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 14px 40px rgba(201,168,76,.4)}
-.btn-outline{border:1px solid rgba(244,239,230,.3);color:rgba(244,239,230,.85);padding:1rem 2.4rem;border-radius:50px;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;white-space:nowrap;cursor:pointer;background:transparent;font-family:'Jost',sans-serif}
-.btn-outline:hover{border-color:var(--cream);color:var(--cream);background:rgba(255,255,255,.05)}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@-webkit-keyframes fadeUp{from{opacity:0;-webkit-transform:translateY(30px)}to{opacity:1;-webkit-transform:translateY(0)}}
-
-/* ── SECTIONS ── */
-.section{padding:6rem 4rem;position:relative}
-.section-inner{max-width:1240px;margin:0 auto}
-.label-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
-.label-tag::before{content:'';width:24px;height:1px;background:var(--gold)}
-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.1;letter-spacing:-.01em}
-h2 em{font-style:italic;color:var(--gold-lt)}
-.section-intro{font-size:.9rem;font-weight:300;color:rgba(244,239,230,.6);max-width:540px;margin-top:.6rem;line-height:1.55}
-
-/* reveal animation */
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-
-/* ── FEATURED TOURS ── */
-.tours-head{text-align:center;margin-bottom:1.4rem;display:flex;flex-direction:column;align-items:center}
-.tours-head .label-tag{justify-content:center}
-.tour-card{position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:1.8rem;min-height:380px;display:flex;align-items:flex-end;border:1px solid var(--border);transition:transform .5s,box-shadow .5s}
-.tour-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.tour-card-bg{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:center;transition:transform .8s ease}
-.tour-card:hover .tour-card-bg{transform:scale(1.06)}
-.tour-card-overlay{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(to top,rgba(6,14,8,.96) 0%,rgba(6,14,8,.55) 45%,rgba(6,14,8,.15) 100%)}
-.tour-card-content{position:relative;z-index:3;padding:1.8rem;width:100%}
-.tour-num{font-family:'Cormorant Garamond',serif;font-size:.85rem;color:var(--gold);letter-spacing:.2em;margin-bottom:.4rem}
-.tour-card h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:400;line-height:1;margin-bottom:.4rem}
-.tour-tagline{font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold-lt);margin-bottom:1rem}
-.tour-route{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;font-size:.72rem;letter-spacing:.04em;color:rgba(244,239,230,.7);margin-bottom:1rem}
-.tour-route .arrow{color:var(--gold);font-size:.9rem}
-.tour-highlights{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.3rem}
-.tour-highlights span{background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:50px;padding:.28rem .75rem;font-size:.68rem;color:rgba(244,239,230,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.tour-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:var(--ink);padding:.7rem 1.5rem;border-radius:50px;font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:all .3s}
-.tour-cta:hover{background:var(--gold-lt);gap:1rem}
-.tour-price-line{font-size:.9rem;color:rgba(244,239,230,.85);margin-bottom:1.2rem}
-.tour-price-line strong{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-lt);font-weight:600}
-/* ── INSTAGRAM ── */
-.ig-handle{display:flex;align-items:center;justify-content:center;gap:.5rem;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;color:var(--gold-lt);margin:1.5rem auto 2.5rem;transition:all .3s}
-.ig-handle:hover{color:var(--gold)}
-.ig-icon{font-size:1.3rem}
-.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem}
-.ig-item{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
-.ig-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.ig-item:hover img{transform:scale(1.08)}
-.ig-overlay{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;font-size:1.8rem;opacity:0;transition:opacity .3s;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-.ig-item:hover .ig-overlay{opacity:1}
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;background:rgba(7,15,11,.7);backdrop-filter:blur(16px);border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(7,15,11,.94);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:72px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:62px;height:44px;object-fit:contain}
+.logo b{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;line-height:1}
+.logo small{display:block;font-size:.72rem;color:var(--gold);font-family:'Jost';font-weight:500}
+.links{display:flex;gap:28px;margin-left:auto;font-size:.95rem}
+.links a{color:var(--mute)}.links a:hover{color:var(--cream)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font:600 13px 'Jost';padding:6px 12px;border-radius:999px;color:var(--mute);cursor:pointer;min-height:32px}
+.lang button.active{background:var(--gold);color:var(--ink)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--gold);cursor:pointer;font-size:20px}
+.menu{display:none}
 @media(max-width:960px){
-  .ig-grid{grid-template-columns:repeat(3,1fr)}
-  .ig-handle{font-size:1.2rem}
+  .links,.nav .btn{display:none}.burger{display:block}.lang{margin-left:auto}
+  body.menu-open .menu{display:flex;flex-direction:column;position:fixed;inset:72px 0 0;background:var(--deep);z-index:49;padding:12px 20px;overflow:auto}
+  .menu a{padding:16px 0;border-bottom:1px solid var(--line);font-family:'Cormorant Garamond',serif;font-size:1.6rem}
 }
 
-/* alternating layout for desktop */
-@media(min-width:961px){
-  .tour-card{min-height:410px}
-  .tour-card.flip{align-items:flex-end;justify-content:flex-end}
-  .tour-card.flip .tour-card-overlay{background:linear-gradient(to top,rgba(6,14,8,.96) 0%,rgba(6,14,8,.5) 45%,rgba(6,14,8,.1) 100%),linear-gradient(to left,rgba(6,14,8,.65) 0%,transparent 55%)}
-  .tour-card .tour-card-overlay{background:linear-gradient(to top,rgba(6,14,8,.96) 0%,rgba(6,14,8,.5) 45%,rgba(6,14,8,.1) 100%),linear-gradient(to right,rgba(6,14,8,.65) 0%,transparent 55%)}
-  .tour-card-content{max-width:620px}
-  .tour-card.flip .tour-card-content{margin-left:auto;text-align:right}
-  .tour-card.flip .tour-route,.tour-card.flip .tour-highlights{justify-content:flex-end}
-}
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 34px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/hero.jpg) center 45%/cover}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(7,15,11,.96) 0%,rgba(7,15,11,.55) 42%,rgba(7,15,11,.15) 75%)}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(2.6rem,6vw,4.9rem);max-width:820px}
+.hero p{color:rgba(244,239,230,.82);font-size:1.1rem;max-width:580px;margin:16px 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mute);font-size:.95rem;margin-bottom:30px}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold)}
 
-/* ── COMFORT / VEHICLE ── */
-.comfort{background:var(--deep)}
-.comfort-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.comfort-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:1rem}
-.comfort-photos img{width:100%;height:100%;object-fit:cover;border-radius:14px;border:1px solid var(--border)}
-.comfort-photos img:first-child{grid-column:1/-1;height:280px}
-.comfort-photos img:not(:first-child){height:180px}
-.comfort-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
-.comfort-feature{display:flex;align-items:center;gap:.8rem;background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:.9rem 1.1rem;font-size:.85rem;color:rgba(244,239,230,.85)}
-.comfort-feature .ico{font-size:1.3rem;flex-shrink:0}
+/* booking bar */
+.bar{background:rgba(12,25,18,.82);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;padding:18px}
+.bar .bk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+.bar .bk-grid{grid-template-columns:1.3fr 1fr .7fr 1fr 1fr}
+.bar .bk-sum{grid-column:1/-1;order:3;margin:0}
+.bar .bk-err{grid-column:1/-1;order:4}
+.bk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bk-wide{grid-column:1/-1}
+.bar .bk-wide{grid-column:auto}
+.bk-f{display:flex;flex-direction:column;gap:5px}
+.bk-l{font-size:.75rem;color:var(--gold);font-weight:500;letter-spacing:.03em}
+.bk select,.bk input{font:16px 'Jost';padding:11px 12px;border:1px solid rgba(244,239,230,.18);border-radius:12px;background:rgba(255,255,255,.05);color:var(--cream);min-height:46px;width:100%;color-scheme:dark}
+.bk select option{background:var(--deep)}
+.bk select:focus,.bk input:focus{border-color:var(--gold);outline:none}
+.bk-sum{margin:12px 0 4px;font-size:.95rem;color:var(--mute)}
+.bk-sum b{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold-lt);font-weight:600}
+.bk-note{margin-left:10px}
+.bk-err{color:#ff9b8a;font-size:.9rem;min-height:1.2em}
+.bk-btns{display:flex;gap:8px}
+.bk-send{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;font-size:.92rem;color:#fff}
+.bk-wa{background:#1f9e50}.bk-tg{background:#2690c4}.bk-em{background:var(--gold);color:var(--ink)}
+@media(max-width:1000px){.bar .bk{grid-template-columns:minmax(0,1fr)}.bar .bk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .bk-wide{grid-column:1/-1}.bk-btns{display:grid;grid-template-columns:1.3fr 1fr 1fr}}
 
+/* tours */
+.tours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.tour{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4.4;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;isolation:isolate;border:1px solid var(--line)}
+.tour .ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .8s}
+.tour::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(7,15,11,.95) 10%,rgba(7,15,11,.2) 60%,transparent)}
+.tour:hover .ph{transform:scale(1.06)}
+.tour .day{position:absolute;top:16px;left:16px;font-size:.8rem;border:1px solid rgba(244,239,230,.35);border-radius:999px;padding:4px 12px;background:rgba(7,15,11,.4);backdrop-filter:blur(6px)}
+.tour h3{font-size:1.9rem}
+.tour .tg{color:var(--mute);font-size:.88rem;margin:6px 0 14px}
+.tour .row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.tour .pr{font-size:.88rem;color:var(--mute)}.tour .pr b{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gold-lt)}
+.tour h3 a.tl{color:var(--cream);min-height:0;display:inline}.tour h3 a.tl::after{content:'';position:absolute;inset:0;z-index:0}.tour .row{position:relative;z-index:1}.tour .lk{display:flex;gap:16px}
+.tour .lk a{color:var(--gold-lt);font-weight:600;font-size:.92rem;min-height:44px;display:flex;align-items:center}
+@media(max-width:1060px){.tours{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tours{grid-template-columns:minmax(0,1fr)}.tour{aspect-ratio:4/4.3}}
 
-/* ── VAN GALLERY ── */
-.van-gallery-full{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
-.van-gallery-full img{width:100%;height:200px;object-fit:cover;border-radius:12px;border:1px solid var(--border);transition:transform .5s}
-.van-gallery-full img:hover{transform:scale(1.03)}
-@media(max-width:960px){
-  .van-gallery-full{grid-template-columns:1fr 1fr}
-  .van-gallery-full img{height:150px}
-}
+/* reviews */
+.revband{background:var(--deep);border-block:1px solid var(--line)}
+.revtop{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.gscore{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:999px;padding:8px 22px 8px 10px;min-height:52px}
+.gscore b{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-lt)}
+.gscore span{color:var(--gold)}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.rev{border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.02)}
+.rev-stars{color:var(--gold);letter-spacing:3px}
+.rev blockquote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;line-height:1.35;font-style:italic}
+.rev figcaption{margin-top:auto;color:var(--mute);font-size:.9rem}.rev figcaption b{color:var(--cream);margin-right:6px}
+@media(max-width:860px){.revs{grid-template-columns:minmax(0,1fr)}}
 
+/* vehicle */
+.veh{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:46px;align-items:center}
+.veh-main{border-radius:22px;overflow:hidden;position:relative}
+.veh-main img{width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:26px;list-style:none}
+.feat li{border-top:1px solid var(--line);padding-top:12px}
+.feat b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:var(--gold-lt)}
+.feat span{color:var(--mute);font-size:.92rem}
+@media(max-width:900px){.veh{grid-template-columns:minmax(0,1fr)}}
 
+/* private */
+.priv{position:relative;overflow:hidden;padding:130px 0;text-align:center}
+.priv::before{content:'';position:absolute;inset:0;background:url(img/peyto.jpg) center 60%/cover}
+.priv::after{content:'';position:absolute;inset:0;background:rgba(7,15,11,.62)}
+.priv .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.priv p{color:rgba(244,239,230,.85);max-width:600px;margin:16px 0 10px}
+.priv .price{font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:26px}.priv .price b{color:var(--gold-lt);font-size:2.4rem}
 
-/* ── VEHICLE GALLERIES ── */
-.veh-section-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;color:var(--gold-lt);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
-.veh-gallery-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.veh-gallery-3 > img{width:100%;height:230px;object-fit:cover;border-radius:14px;border:1px solid var(--border);transition:transform .5s}
-.veh-gallery-3 > img:hover{transform:scale(1.03)}
-.veh-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border)}
-.veh-card img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .5s}
-.veh-card:hover img{transform:scale(1.05)}
-.veh-card-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(6,14,8,.95),transparent);padding:1.4rem .9rem .8rem;font-size:.85rem;color:var(--cream);display:flex;align-items:center;gap:.5rem}
-@media(max-width:960px){
-  .veh-gallery-3{grid-template-columns:1fr}
-  .veh-gallery-3 > img,.veh-card img{height:200px}
-}
+/* gallery slider */
+.slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:34px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.slider img{flex:0 0 min(78vw,340px);aspect-ratio:3/4;object-fit:cover;border-radius:18px;scroll-snap-align:start;cursor:zoom-in}
+.sl-btns{display:flex;gap:10px}
+.sl-btns button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold-lt);font-size:1.2rem;cursor:pointer}
+.sl-btns button:hover{border-color:var(--gold)}
+#travelersGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:26px}
+#travelersGrid img{aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:zoom-in}
 
-/* ── INTERIOR DETAILS (legacy) ── */
-.interior-details{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.int-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);position:relative}
-.int-card img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .5s}
-.int-card:hover img{transform:scale(1.05)}
-.int-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(6,14,8,.95),transparent);padding:1.2rem .9rem .7rem;font-size:.82rem;color:var(--cream);display:flex;align-items:center;gap:.5rem}
-@media(max-width:960px){
-  .interior-details{grid-template-columns:1fr}
-  .int-card img{height:180px}
-}
+/* partners */
+.ptns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
+.ptn{display:flex;align-items:center;justify-content:center;width:180px;height:92px;border-radius:16px;padding:14px;background:var(--cream)}
+.ptn img{max-height:60px;max-width:140px;object-fit:contain}
+.join{text-align:center;color:var(--mute);margin-top:22px}.join a{color:var(--gold-lt);font-weight:600}
 
-/* ── PRIVATE TOURS ── */
-.private{position:relative;overflow:hidden}
-.private-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:url('IMG_0991.jpg') center/cover no-repeat;opacity:.18}
-.private-overlay{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(135deg,rgba(6,14,8,.95),rgba(17,31,22,.9))}
-.private-inner{position:relative;z-index:3;max-width:900px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
-.private-inner .label-tag{justify-content:center}
-.private-dest{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:2rem 0}
-.private-dest span{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:50px;padding:.5rem 1.1rem;font-size:.78rem;color:rgba(244,239,230,.85)}
-.private-benefits{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem 2.5rem;margin:1.5rem 0 2.5rem}
-.private-benefit{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:rgba(244,239,230,.7)}
-.private-benefit .chk{color:var(--gold);font-weight:600}
-
-/* ── WHY CHOOSE US ── */
-.why{background:var(--deep)}
-.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
-.why-item{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:1.6rem 1.4rem;transition:all .4s}
-.why-item:hover{border-color:rgba(201,168,76,.45);transform:translateY(-4px);background:rgba(201,168,76,.05)}
-.why-chk{width:34px;height:34px;border-radius:50%;background:rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;margin-bottom:1rem}
-.why-item h4{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500;line-height:1.2}
-
-/* ── REVIEWS ── */
-.reviews-head{text-align:center;margin-bottom:3rem;display:flex;flex-direction:column;align-items:center}
-.reviews-head .label-tag{justify-content:center}
-.reviews-rating{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.4rem;flex-wrap:wrap}
-.reviews-stars{color:var(--gold);font-size:1.6rem;letter-spacing:.15em}
-.reviews-score{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--gold)}
-/* Google badge */
-.google-badge{display:inline-flex;align-items:center;gap:1rem;margin-top:1.6rem;padding:.85rem 1.4rem;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:50px;transition:all .35s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
-.google-badge:hover{background:rgba(255,255,255,.09);border-color:rgba(201,168,76,.5);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
-.gb-logo{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:#fff;border-radius:50%;flex-shrink:0}
-.gb-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
-.gb-top{display:flex;align-items:center;gap:.5rem}
-.gb-score{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--cream)}
-.gb-stars{color:#fbbc05;font-size:1rem;letter-spacing:.05em}
-.gb-sub{font-size:.72rem;letter-spacing:.04em;color:rgba(244,239,230,.55);margin-top:2px}
-.gb-arrow{color:var(--gold);font-size:1.1rem;transition:transform .3s;margin-left:.3rem}
-.google-badge:hover .gb-arrow{transform:translateX(4px)}
-.reviews-cta{display:flex;justify-content:center;gap:1rem;margin-top:2.5rem;flex-wrap:wrap}
-.reviews-count{font-size:.85rem;color:rgba(244,239,230,.55)}
-.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1rem}
-.review-card{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:1.8rem}
-.review-stars{color:var(--gold);font-size:.9rem;letter-spacing:.1em;margin-bottom:1rem}
-.review-text{font-size:.92rem;font-weight:300;line-height:1.7;color:rgba(244,239,230,.8);font-style:italic;margin-bottom:1.4rem}
-.review-author{display:flex;align-items:center;gap:.8rem}
-.review-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--pine));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--ink);font-size:1rem}
-.review-name{font-size:.85rem;font-weight:500}
-.review-meta{font-size:.72rem;color:rgba(244,239,230,.45)}
-
-/* ── GALLERY ── */
-.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:.8rem;margin-top:3rem}
-.gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:10px;cursor:pointer;transition:transform .5s,filter .5s;filter:saturate(.95)}
-.gallery-grid img:hover{transform:scale(1.03);filter:saturate(1.1)}
-.g-tall{grid-row:span 2}
-.g-wide{grid-column:span 2}
-
-/* ── FOOTER ── */
-footer{background:var(--ink);border-top:1px solid var(--border);padding:4rem 4rem 2rem}
-.footer-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem}
-.footer-logo{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
-.footer-logo img{height:64px;width:64px;object-fit:contain}
-.footer-logo .main{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
-.footer-logo .sub{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:3px}
-.footer-desc{font-size:.85rem;font-weight:300;color:rgba(244,239,230,.5);line-height:1.7;margin-bottom:1.2rem}
-.footer-pills{display:flex;gap:.5rem;flex-wrap:wrap}
-.footer-pill{display:flex;align-items:center;gap:.4rem;border-radius:50px;padding:.4rem .9rem;font-size:.75rem;border:.5px solid}
-.footer-col h5{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;margin-bottom:1.2rem;color:var(--gold-lt)}
-.footer-col a{display:block;font-size:.85rem;color:rgba(244,239,230,.55);padding:.4rem 0;transition:color .3s}
-.footer-col a:hover{color:var(--cream)}
-.footer-bottom{max-width:1240px;margin:3rem auto 0;padding-top:2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.78rem;color:rgba(244,239,230,.4)}
-
-/* ── BOOKING MODAL (anchor section) ── */
-.book-section{background:var(--forest)}
-.book-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-.contact-items{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
-.contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:13px;border:1px solid var(--border);transition:border-color .3s}
-.contact-item:hover{border-color:rgba(201,168,76,.5)}
-.ci-icon{width:46px;height:46px;flex-shrink:0;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:1px solid var(--border);background:rgba(201,168,76,.08)}
-.ci-val{font-size:.95rem;color:var(--cream)}
-.ci-key{font-size:.72rem;color:rgba(244,239,230,.45);margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
-.booking-form{background:var(--deep);border:1px solid var(--border);border-radius:var(--r);padding:2rem}
-.form-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;margin-bottom:1.4rem}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.form-group{margin-bottom:.9rem}
-.form-group label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,230,.4);margin-bottom:.4rem;display:block}
-.form-group input,.form-group select{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:.7rem .9rem;color:var(--cream);font-size:.9rem;font-family:'Jost',sans-serif}
-.send-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,230,.4);margin:1.2rem 0 .7rem}
-.send-btns{display:flex;flex-direction:column;gap:.6rem}
-.send-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;border:none;border-radius:50px;padding:.9rem;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;color:var(--ink);text-decoration:none;transition:opacity .3s}
-.send-btn:hover{opacity:.88}
-
-
-/* ── NAV DROPDOWN ── */
-.nav-dropdown{position:relative}
-.nav-drop-trigger{display:flex;align-items:center;gap:.3rem}
-.drop-caret{font-size:.6rem;transition:transform .3s}
-.nav-dropdown:hover .drop-caret{transform:rotate(180deg)}
-.nav-dropdown-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(10px);background:rgba(10,22,16,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:14px;padding:.6rem;min-width:230px;opacity:0;visibility:hidden;transition:all .3s;box-shadow:0 16px 48px rgba(0,0,0,.5);margin-top:.5rem}
-.nav-dropdown:hover .nav-dropdown-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
-.nav-dropdown-menu a{display:block;padding:.7rem 1rem;font-size:.8rem;letter-spacing:.04em;text-transform:none;color:rgba(244,239,230,.7);border-radius:8px;transition:all .2s}
-.nav-dropdown-menu a:hover{background:rgba(201,168,76,.12);color:var(--gold-lt);padding-left:1.3rem}
-
-/* ── TOUR CARD CLICKABLE ── */
-.tour-card{cursor:pointer}
-
-
-/* ── LIGHTBOX ── */
-.lightbox{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(6,14,8,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:9999;display:none;align-items:center;justify-content:center;padding:2rem;cursor:zoom-out}
-.lightbox.open{display:flex;-webkit-animation:lbFade .3s ease;animation:lbFade .3s ease}
-.lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
-.lightbox-close{position:absolute;top:1.5rem;right:2rem;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--cream);font-size:1.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
-.lightbox-close:hover{background:var(--gold);color:var(--ink)}
-@keyframes lbFade{from{opacity:0}to{opacity:1}}
-@-webkit-keyframes lbFade{from{opacity:0}to{opacity:1}}
-img.clickable{cursor:zoom-in}
-
-/* ── RESPONSIVE ── */
-@media(max-width:960px){
-  html,body{overflow-x:hidden;max-width:100vw}
-  nav{padding:calc(.4rem + env(safe-area-inset-top)) 1.2rem .4rem;height:auto}
-  nav.scrolled{padding:calc(.4rem + env(safe-area-inset-top)) 1.2rem .4rem}
-  .nav-logo img{height:60px;width:60px}
-  .nav-logo-text{display:none}
-  .nav-links{display:none}
-  .hamburger{display:flex}
-  .hero{padding:0 1.5rem;min-height:560px}
-  .hero-content{padding-top:70px}
-  .hero h1{font-size:clamp(2rem,8vw,3rem)}
-  .hero-sub{font-size:.92rem}
-  .section{padding:3.5rem 1.5rem}
-  .tour-card{min-height:440px}
-  .tour-card-content{padding:1.8rem}
-  .tour-card.flip .tour-card-content{text-align:left}
-  .tour-tagline{font-size:.95rem;margin-bottom:.8rem}
-  .tour-route{font-size:.66rem}
-  .comfort-grid{grid-template-columns:1fr;gap:2.5rem}
-  .comfort-features{grid-template-columns:1fr 1fr}
-  .why-grid{grid-template-columns:1fr 1fr;gap:.8rem}
-  .reviews-grid{grid-template-columns:1fr}
-  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
-  .g-wide{grid-column:span 2}
-  .g-tall{grid-row:span 1}
-  .book-wrap{grid-template-columns:1fr;gap:2.5rem}
-  .footer-grid{grid-template-columns:1fr;gap:2rem}
-  .footer-bottom{flex-direction:column;text-align:center}
-  .form-row{grid-template-columns:1fr}
-  .private-benefits{gap:1rem 1.5rem}
-}
-
-/* ── OUR TRAVELERS ── */
-.travelers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:2.5rem}
-.travelers-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;cursor:zoom-in;opacity:0;transition:opacity .6s,transform .4s}
-.travelers-grid img.ok{opacity:1}
-.travelers-grid img:hover{transform:scale(1.02)}
-/* ── PARTNERS ── */
-.partners-section{background:var(--forest)}
-.partners-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem}
-.partner-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:2rem 1.6rem;display:flex;flex-direction:column;gap:.6rem}
-.partner-mono{width:54px;height:54px;border-radius:50%;background:rgba(201,168,76,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
-.partner-logo{height:54px;width:auto;max-width:160px;object-fit:contain}
-.partner-card h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;line-height:1.2}
-.partner-city{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.partner-card p{color:rgba(244,239,230,.75);font-size:.95rem;flex:1}
-.partner-cta{color:var(--gold-lt);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-top:.4rem}
-.partner-cta:hover{color:var(--gold)}
-.partners-join{margin-top:2.5rem;display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;text-align:center;color:rgba(244,239,230,.75)}
-/* ── FAQ ── */
-.faq-inner{max-width:860px}
-.faq-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:.8rem}
-.faq-item{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;overflow:hidden}
-.faq-item summary{cursor:pointer;list-style:none;padding:1.1rem 3rem 1.1rem 1.4rem;position:relative;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500}
+/* faq */
+.faqw{max-width:860px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-size:1.08rem;position:relative}
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary::after{content:'+';position:absolute;right:1.3rem;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.5rem;transition:transform .3s}
-.faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-.faq-a{padding:0 1.4rem 1.2rem;color:rgba(244,239,230,.75);line-height:1.7}
-@media(max-width:600px){.travelers-grid{grid-template-columns:repeat(2,1fr);gap:.6rem}.faq-item summary{font-size:1.1rem}}
-/* ── PARTNER LOGO STRIP (стрічка логотипів партнерів) ── */
-.logo-strip-viewport{margin-top:2.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
-.logo-strip-track{display:flex;align-items:center;width:max-content;animation:logoStrip 45s linear infinite}
-.logo-strip-track:hover{animation-play-state:paused}
-.logo-strip-item{width:240px;height:120px;margin-right:24px;box-sizing:border-box;padding:18px 22px;border-radius:18px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.logo-strip-item img{max-width:190px;max-height:82px;width:auto;height:auto;object-fit:contain;display:block;transition:transform .3s ease}
-.logo-strip-item:hover img{transform:scale(1.06)}
-@keyframes logoStrip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.logo-strip-track{animation:none}}
-@media (max-width:768px){
-  .logo-strip-item{width:170px;height:90px;margin-right:16px;padding:12px 16px;border-radius:14px}
-  .logo-strip-item img{max-width:138px;max-height:62px}
+.faq-item summary::after{content:'+';position:absolute;right:6px;top:12px;font-size:1.8rem;color:var(--gold);font-weight:300}
+.faq-item[open] summary::after{content:'–'}
+.faq-a{padding:0 0 20px;color:var(--mute)}
+
+/* book */
+.book{background:var(--deep);border-top:1px solid var(--line)}
+.bookw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:46px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:22px;padding:26px;background:rgba(255,255,255,.02)}
+.panel h3{font-size:1.8rem;margin-bottom:14px}
+.panel .bk-btns{display:grid;grid-template-columns:1.3fr 1fr 1fr}
+.contacts{display:grid;gap:10px;margin-top:26px}
+.contacts a{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:14px 0;min-height:56px}
+.contacts small{color:var(--gold);font-size:.82rem}
+@media(max-width:900px){.bookw{grid-template-columns:minmax(0,1fr)}}
+
+footer{padding:50px 0 100px;color:var(--mute);font-size:.92rem;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:8px}
+footer a{display:block;padding:4px 0}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.mbar{display:none}
+@media(max-width:700px){
+  .mbar{display:flex;gap:8px;position:fixed;left:12px;right:88px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;transform:translateY(140%);transition:transform .3s}
+  body.past-hero .mbar{transform:none}
+  .mbar a{flex:1;min-height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 }
+.lb{position:fixed;inset:0;background:rgba(4,9,6,.94);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.lb[hidden]{display:none}.lb img{max-height:90vh;border-radius:10px}
+.lb-x{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--deep);color:var(--cream);font-size:18px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Where do you pick up guests?","acceptedAnswer":{"@type":"Answer","text":"We pick up from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Available cities depend on the tour. Private tours can pick you up anywhere."}},
+{"@type":"Question","name":"How much does a tour cost?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance: from $129 CAD per person (Banff) to $195 (Edmonton). Jasper Wilderness: $179 (Red Deer) or $195 (Edmonton). Southern Treasures (Waterton): $159 (Calgary) to $195 (Edmonton). Private tours start at $999 for the whole van."}},
+{"@type":"Question","name":"On which days do group tours run?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance runs on Saturdays and Sundays, Jasper Wilderness on Sundays. Private tours can be booked for any day."}},
+{"@type":"Question","name":"What is included?","acceptedAnswer":{"@type":"Answer","text":"Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Banff Brilliance. Meals and personal expenses are not included."}},
+{"@type":"Question","name":"How big are the groups?","acceptedAnswer":{"@type":"Answer","text":"Small groups only, up to 13 guests per van."}},
+{"@type":"Question","name":"What languages does the guide speak?","acceptedAnswer":{"@type":"Answer","text":"English, Ukrainian and Polish."}}
+]}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18276715495"></script>
 <script>
@@ -417,670 +234,193 @@ img.clickable{cursor:zoom-in}
 </head>
 <body>
 
-<!-- ══ MOBILE MENU ══ -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="banff-brilliance.html" class="mm-link"><span>Banff Brilliance</span><span class="mm-arr">→</span></a>
-  <a href="jasper-wilderness.html" class="mm-link"><span>Jasper Wilderness</span><span class="mm-arr">→</span></a>
-  <a href="southern-treasures.html" class="mm-link"><span>Southern Treasures</span><span class="mm-arr">→</span></a>
-  <a href="private-tours.html" class="mm-link"><span><span class="en">Private Tours</span><span class="ua">Приватні тури</span></span><span class="mm-arr">→</span></a>
-  <a href="#comfort" class="mm-link" onclick="closeMenu()"><span><span class="en">Our Vehicle</span><span class="ua">Транспорт</span></span><span class="mm-arr">→</span></a>
-  <a href="about.html" class="mm-link"><span><span class="en">About Us</span><span class="ua">Про нас</span></span><span class="mm-arr">→</span></a>
-  <a href="#partners" class="mm-link" onclick="closeMenu()"><span><span class="en">Our Partners</span><span class="ua">Наші партнери</span></span><span class="mm-arr">→</span></a>
-  <a href="#faq" class="mm-link" onclick="closeMenu()"><span><span class="en">FAQ</span><span class="ua">Часті запитання</span></span><span class="mm-arr">→</span></a>
-  <a href="#book" class="mm-link" onclick="closeMenu()"><span><span class="en">Book a Tour</span><span class="ua">Забронювати</span></span><span class="mm-arr">→</span></a>
-  <div style="display:flex;gap:.6rem;margin-top:1.5rem">
-    <a href="https://wa.me/18259891322" class="footer-pill" style="background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.3);color:rgba(37,211,102,.85)">💬 WhatsApp</a>
-    <a href="https://t.me/+18259891322" class="footer-pill" style="background:rgba(41,182,246,.08);border-color:rgba(41,182,246,.3);color:rgba(41,182,246,.85)">✈️ Telegram</a>
-    <a href="tel:+18259891322" class="footer-pill" style="background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.3);color:rgba(244,239,230,.6)">📞 Call</a>
-    <a href="https://www.instagram.com/marianadventuretours/" target="_blank" class="footer-pill" style="background:rgba(225,48,108,.1);border-color:rgba(225,48,108,.35);color:rgba(244,180,200,.9)">📷 Instagram</a>
-  </div>
+<div class="notice">
+  <span class="en">Moraine Lake Road reopens June 1, 2027 · <a href="#book">15% off for early booking</a></span>
+  <span class="ua">Дорога до Морейн відкриється 1 червня 2027 · <a href="#book">знижка 15% за раннє бронювання</a></span>
 </div>
 
-<!-- ══ NAV ══ -->
-<nav id="mainNav">
-  <a class="nav-logo" href="#">
-    <img src="logo.png" alt="Marian Adventure Tours">
-    <div class="nav-logo-text">
-      <span class="main">Marian Adventure</span>
-      <span class="sub"><span class="en">Canadian Rockies Tours</span><span class="ua">Тури Скелястими Горами</span></span>
-    </div>
-  </a>
-  <ul class="nav-links">
-    <li class="nav-dropdown">
-      <a href="#tours" class="nav-drop-trigger"><span class="en">Tours</span><span class="ua">Тури</span> <span class="drop-caret">▾</span></a>
-      <div class="nav-dropdown-menu">
-        <a href="banff-brilliance.html">Banff Brilliance</a>
-        <a href="jasper-wilderness.html">Jasper Wilderness</a>
-        <a href="southern-treasures.html">Southern Treasures</a>
-        <a href="private-tours.html"><span class="en">Private Tours</span><span class="ua">Приватні тури</span></a>
-      </div>
-    </li>
-    <li><a href="#comfort"><span class="en">Our Vehicle</span><span class="ua">Транспорт</span></a></li>
-    <li><a href="about.html"><span class="en">About</span><span class="ua">Про нас</span></a></li>
-    <li><a href="#gallery"><span class="en">Gallery</span><span class="ua">Галерея</span></a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#book"><span class="en">Contact</span><span class="ua">Контакти</span></a></li>
-    <li><a href="#book" class="nav-book"><span class="en">Book Now</span><span class="ua">Бронювати</span></a></li>
-  </ul>
-  <div class="nav-right">
-    <div class="lang-wrap">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('ua')">УКР</button>
-    </div>
-    <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/logo.png" alt=""><span><b>Marian Adventure</b><small>Canadian Rockies Tours</small></span></a>
+    <nav class="links">
+      <a href="#tours"><span class="en">Tours</span><span class="ua">Тури</span></a>
+      <a href="#reviews"><span class="en">Reviews</span><span class="ua">Відгуки</span></a>
+      <a href="#vehicle"><span class="en">Our van</span><span class="ua">Наш ван</span></a>
+      <a href="#gallery"><span class="en">Gallery</span><span class="ua">Галерея</span></a>
+      <a href="about.html"><span class="en">About</span><span class="ua">Про нас</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang"><button data-lang="en" onclick="setLang('en')">EN</button><button data-lang="ua" onclick="setLang('ua')">УКР</button></div>
+    <a class="btn btn-gold" href="#book" style="min-height:44px;padding:0 22px"><span class="en">Book now</span><span class="ua">Бронювати</span></a>
+    <button class="burger" onclick="toggleMenu()" aria-label="Menu">☰</button>
   </div>
+</header>
+<nav class="menu">
+  <a href="banff-brilliance.html">Banff Brilliance</a>
+  <a href="jasper-wilderness.html">Jasper Wilderness</a>
+  <a href="southern-treasures.html">Southern Treasures</a>
+  <a href="private-tours.html"><span class="en">Private tours</span><span class="ua">Приватні тури</span></a>
+  <a href="about.html"><span class="en">About us</span><span class="ua">Про нас</span></a>
+  <a href="#reviews"><span class="en">Reviews</span><span class="ua">Відгуки</span></a>
+  <a href="#vehicle"><span class="en">Our van</span><span class="ua">Наш ван</span></a>
+  <a href="#gallery"><span class="en">Gallery</span><span class="ua">Галерея</span></a>
+  <a href="#partners"><span class="en">Partners</span><span class="ua">Партнери</span></a>
+  <a href="#faq">FAQ</a>
+  <a href="#book"><span class="en">Book a tour</span><span class="ua">Забронювати</span></a>
 </nav>
 
-<!-- ══ HERO ══ -->
-<section class="hero">
-  <div class="hero-photo"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow"><span class="eyebrow-line"></span><span class="en">Banff · Jasper · Waterton · Moraine Lake</span><span class="ua">Банф · Джаспер · Вотертон · Морейн</span></div>
-    <h1>
-      <span class="en">Explore the <em>Canadian Rockies</em> in Comfort</span>
-      <span class="ua">Відкрий <em>Канадські Скелясті Гори</em> з комфортом</span>
-    </h1>
-    <div class="hero-sub">
-      <div class="en">Small group & private tours from Edmonton, Red Deer, Calgary, Canmore & Banff — in a luxury Mercedes Sprinter with Starlink WiFi and a local guide.</div>
-      <div class="ua">Тури малими групами та приватні тури з Едмонтона, Ред Діру, Калгарі, Кенмору та Банфу — у розкішному Mercedes Sprinter зі Starlink WiFi та місцевим гідом.</div>
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <h1><span class="en">The Canadian Rockies, <i>in comfort</i></span><span class="ua">Канадські Скелясті гори <i>з комфортом</i></span></h1>
+    <p><span class="en">Small-group and private tours from Edmonton, Red Deer, Calgary, Canmore and Banff in a Mercedes Sprinter with a local guide.</span><span class="ua">Тури малими групами й приватні тури з Едмонтона, Ред-Діра, Калгарі, Канмора й Банфа в Mercedes Sprinter з місцевим гідом.</span></p>
+    <div class="facts">
+      <span><span class="en">Up to 13 guests</span><span class="ua">До 13 гостей</span></span>
+      <span>Starlink WiFi</span>
+      <span><span class="en">Hotel pickup</span><span class="ua">Забір з готелю</span></span>
+      <span><span class="en">Licensed operator</span><span class="ua">Ліцензований оператор</span></span>
     </div>
-    <div class="hero-badges">
-      <span class="hero-badge">🚐 Mercedes Sprinter</span>
-      <span class="hero-badge">📶 Starlink WiFi</span>
-      <span class="hero-badge"><span class="en">👥 Small Groups (Max 13)</span><span class="ua">👥 Малі групи (до 13)</span></span>
-      <span class="hero-badge"><span class="en">🏨 Hotel Pickup</span><span class="ua">🏨 Забір з готелю</span></span>
-      <span class="hero-badge"><span class="en">🧭 Local Guide</span><span class="ua">🧭 Місцевий гід</span></span>
-      <span class="hero-badge"><span class="en">✓ Licensed Operator</span><span class="ua">✓ Ліцензований оператор</span></span>
-    </div>
-    <div class="hero-actions">
-      <a href="#book" class="btn-gold"><span class="en">Book a Tour</span><span class="ua">Забронювати тур</span></a>
-      <a href="#tours" class="btn-outline"><span class="en">View Tours</span><span class="ua">Переглянути тури</span></a>
-    </div>
+    <div class="bar"><div class="bk" data-compact data-id="hero"></div></div>
   </div>
 </section>
 
-<!-- ══ SECTION 1: FEATURED TOURS ══ -->
-<section class="section" id="tours" style="padding-top:1.5rem">
-  <div class="section-inner">
-    <div class="tours-head reveal">
-      <div class="label-tag"><span class="en">Featured Tours</span><span class="ua">Наші тури</span></div>
-      <h2><span class="en">Three Signature <em>Journeys</em></span><span class="ua">Три фірмові <em>подорожі</em></span></h2>
-      <p class="section-intro"><span class="en">Each route is crafted for unforgettable moments — from turquoise glacial lakes to wild mountain wilderness.</span><span class="ua">Кожен маршрут створений для незабутніх моментів — від бірюзових льодовикових озер до дикої гірської природи.</span></p>
-    </div>
-
-    <!-- TOUR 1: Banff Brilliance -->
-    <div class="tour-card reveal" id="banff-brilliance" onclick="location.href='banff-brilliance.html'">
-      <div class="tour-card-bg" style="background-image:url('IMG_0960.JPG')"></div>
-      <div class="tour-card-overlay"></div>
-      <div class="tour-card-content">
-        <div class="tour-num">01</div>
-        <h3>Banff Brilliance</h3>
-        <div class="tour-tagline"><span class="en">The ultimate Canadian Rockies experience</span><span class="ua">Найкращий досвід Канадських Скелястих гір</span></div>
-        <div class="tour-route">
-          <span>Edmonton</span><span class="arrow">→</span><span>Red Deer</span><span class="arrow">→</span><span>Calgary</span><span class="arrow">→</span><span>Banff</span><span class="arrow">→</span><span>Moraine Lake</span><span class="arrow">→</span><span>Lake Louise</span>
-        </div>
-        <div class="tour-highlights">
-          <span>🏔 Moraine Lake</span><span>💎 Lake Louise</span><span>🏘 Banff Town</span><span>🌄 Bow Valley</span><span><span class="en">⛰ Valley of the Ten Peaks</span><span class="ua">⛰ Долина Десяти Вершин</span></span>
-        </div>
-        <div class="tour-price-line"><span class="en">From</span><span class="ua">Від</span> <strong>$129</strong> CAD <span class="en">/ person</span><span class="ua">/ особа</span></div>
-        <a href="banff-brilliance.html" class="tour-cta"><span class="en">View Full Tour</span><span class="ua">Повний тур</span> →</a>
-      </div>
-    </div>
-
-    <!-- TOUR 2: Jasper Wilderness -->
-    <div class="tour-card flip reveal" id="jasper-wilderness" onclick="location.href='jasper-wilderness.html'">
-      <div class="tour-card-bg" style="background-image:url('IMG_0940.JPG')"></div>
-      <div class="tour-card-overlay"></div>
-      <div class="tour-card-content">
-        <div class="tour-num">02</div>
-        <h3>Jasper Wilderness</h3>
-        <div class="tour-tagline"><span class="en">Discover Alberta's wild mountain paradise</span><span class="ua">Відкрий дикий гірський рай Альберти</span></div>
-        <div class="tour-route">
-          <span>Edmonton</span><span class="arrow">→</span><span><span class="en">Jasper National Park</span><span class="ua">Джаспер</span></span>
-        </div>
-        <div class="tour-highlights">
-          <span>💧 Maligne Lake</span><span>🏞 Medicine Lake</span><span>🌊 Athabasca Falls</span><span>🔺 Pyramid Lake</span><span>🏘 Jasper Town</span>
-        </div>
-        <div class="tour-price-line"><span class="en">From</span><span class="ua">Від</span> <strong>$179</strong> CAD <span class="en">/ person</span><span class="ua">/ особа</span></div>
-        <a href="jasper-wilderness.html" class="tour-cta"><span class="en">View Full Tour</span><span class="ua">Повний тур</span> →</a>
-      </div>
-    </div>
-
-    <!-- TOUR 3: Southern Treasures -->
-    <div class="tour-card reveal" id="southern-treasures" onclick="location.href='southern-treasures.html'">
-      <div class="tour-card-bg" style="background-image:url('IMG_0921.JPG')"></div>
-      <div class="tour-card-overlay"></div>
-      <div class="tour-card-content">
-        <div class="tour-num">03</div>
-        <h3>Southern Treasures</h3>
-        <div class="tour-tagline"><span class="en">Explore Alberta's hidden southern gem</span><span class="ua">Досліди приховану перлину півдня Альберти</span></div>
-        <div class="tour-route">
-          <span>Edmonton</span><span class="arrow">→</span><span>Red Deer</span><span class="arrow">→</span><span>Calgary</span><span class="arrow">→</span><span><span class="en">Waterton Lakes National Park</span><span class="ua">Вотертон</span></span>
-        </div>
-        <div class="tour-highlights">
-          <span>🏰 Prince of Wales Hotel</span><span>🪨 Red Rock Canyon</span><span>💦 Cameron Falls</span><span>🏘 Waterton Village</span><span>🚤 Waterton Lakes</span>
-        </div>
-        <div class="tour-price-line"><span class="en">From</span><span class="ua">Від</span> <strong>$159</strong> CAD <span class="en">/ person</span><span class="ua">/ особа</span></div>
-        <a href="southern-treasures.html" class="tour-cta"><span class="en">View Full Tour</span><span class="ua">Повний тур</span> →</a>
-      </div>
-    </div>
+<section id="tours">
+  <div class="wrap">
+    <h2><span class="en">Four ways to see <i>the mountains</i></span><span class="ua">Чотири способи побачити <i>гори</i></span></h2>
+    <p class="lead"><span class="en">Prices are per person from your pickup city. The private tour is priced for the whole van.</span><span class="ua">Ціни за особу з вашого міста забору. Приватний тур рахується за весь ван.</span></p>
+    <div class="tours" id="tourGrid"></div>
   </div>
 </section>
 
-<!-- ══ INSTAGRAM ══ -->
-<section class="section instagram-section" id="instagram">
-  <div class="section-inner">
-    <div class="reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center">
-      <div class="label-tag"><span class="en">Follow Our Journey</span><span class="ua">Слідкуйте за нами</span></div>
-      <h2><span class="en">We're on <em>Instagram</em></span><span class="ua">Ми в <em>Instagram</em></span></h2>
-      <p class="section-intro" style="text-align:center"><span class="en">Follow @marianadventuretours for stunning views, behind-the-scenes moments and the latest from the Canadian Rockies.</span><span class="ua">Підписуйтесь на @marianadventuretours — приголомшливі краєвиди, моменти з турів та найсвіжіше зі Скелястих гір.</span></p>
+<section class="revband" id="reviews">
+  <div class="wrap">
+    <div class="revtop">
+      <h2><span class="en">Loved by <i>travelers</i></span><span class="ua">Улюблені серед <i>мандрівників</i></span></h2>
+      <a class="gscore" href="https://share.google/k60iy9bSDb2IGb050" target="_blank" rel="noopener"><b>5.0</b><span>★★★★★</span> Google →</a>
     </div>
-    <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="ig-handle reveal">
-      <span class="ig-icon">📷</span> @marianadventuretours
-    </a>
-    <div class="ig-grid reveal">
-      <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="ig-item"><img src="moraine1.jpg" alt="Moraine Lake"><div class="ig-overlay">📷</div></a>
-      <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="ig-item"><img src="lakelouise3.jpg" alt="Lake Louise"><div class="ig-overlay">📷</div></a>
-      <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="ig-item"><img src="van2.jpg" alt="Mercedes Sprinter"><div class="ig-overlay">📷</div></a>
-      <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="ig-item"><img src="moraine3.jpg" alt="Moraine Lake through trees"><div class="ig-overlay">📷</div></a>
-      <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="ig-item"><img src="lakelouise1.jpg" alt="Lake Louise canoes"><div class="ig-overlay">📷</div></a>
-      <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="ig-item"><img src="team-all.jpg" alt="Our team"><div class="ig-overlay">📷</div></a>
-    </div>
-    <div class="reveal" style="text-align:center;margin-top:2.5rem">
-      <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="btn-gold"><span class="en">Follow on Instagram</span><span class="ua">Підписатися в Instagram</span></a>
-    </div>
+    <div class="revs" data-block="reviews"></div>
   </div>
 </section>
 
-<!-- ══ SECTION 2: TRAVEL IN COMFORT ══ -->
-<section class="section comfort" id="comfort">
-  <div class="section-inner">
-    <div class="comfort-grid">
-      <div class="reveal">
-        <div class="label-tag"><span class="en">Our Vehicle</span><span class="ua">Наш автомобіль</span></div>
-        <h2><span class="en">Luxury <em>Mercedes Sprinter</em> Experience</span><span class="ua">Розкішний <em>Mercedes Sprinter</em></span></h2>
-        <p class="section-intro"><span class="en">Travel through Alberta in comfort and style aboard our premium Mercedes-Benz Sprinter — designed for small groups who value space, comfort and a personal touch. Genuine leather seats, climate control and the latest connectivity make every journey effortless.</span><span class="ua">Подорожуй Альбертою з комфортом і стилем у нашому преміум Mercedes-Benz Sprinter — створеному для малих груп що цінують простір, комфорт та персональний підхід. Справжні шкіряні сидіння, клімат-контроль і найновіший звʼязок роблять кожну подорож легкою.</span></p>
-        <div class="comfort-features">
-          <div class="comfort-feature"><span class="ico">🚐</span> Mercedes-Benz Sprinter</div>
-          <div class="comfort-feature"><span class="ico">👥</span> <span class="en">Max 13 Guests</span><span class="ua">До 13 гостей</span></div>
-          <div class="comfort-feature"><span class="ico">📶</span> Starlink WiFi</div>
-          <div class="comfort-feature"><span class="ico">🛋</span> <span class="en">Genuine Leather Seats</span><span class="ua">Шкіряні сидіння</span></div>
-          <div class="comfort-feature"><span class="ico">🔌</span> <span class="en">Type-C Charging Ports</span><span class="ua">Зарядки Type-C</span></div>
-          <div class="comfort-feature"><span class="ico">🥤</span> <span class="en">Cup Holders</span><span class="ua">Підстаканники</span></div>
-          <div class="comfort-feature"><span class="ico">❄️</span> <span class="en">Air Conditioning</span><span class="ua">Кондиціонер</span></div>
-          <div class="comfort-feature"><span class="ico">🧊</span> <span class="en">Complimentary Water</span><span class="ua">Вода в подарунок</span></div>
-          <div class="comfort-feature"><span class="ico">🛄</span> <span class="en">Large Luggage Space</span><span class="ua">Багато місця для багажу</span></div>
-          <div class="comfort-feature"><span class="ico">📍</span> <span class="en">Multiple Pickup Locations</span><span class="ua">Багато місць забору</span></div>
-        </div>
-      </div>
-      <div class="comfort-photos reveal d1">
-        <img src="van1.jpg" alt="Marian Adventure Tours Mercedes Sprinter at Two Jack Lake Banff">
-        <img src="van2.jpg" alt="Sprinter by emerald lake in Banff">
-        <img src="van4.jpg" alt="Mercedes Sprinter front view at Abraham Lake">
-      </div>
-    </div>
-
-    <!-- EXTERIOR GALLERY -->
-    <div class="veh-section reveal" style="margin-top:3rem">
-      <div class="veh-section-title">🚐 <span class="en">Exterior</span><span class="ua">Зовні</span></div>
-      <div class="veh-gallery-3">
-        <img src="van1.jpg" alt="Sprinter at Two Jack Lake">
-        <img src="van3.jpg" alt="Sprinter side with logo by turquoise lake">
-        <img src="van4.jpg" alt="Sprinter front at Abraham Lake">
-      </div>
-    </div>
-
-    <!-- INTERIOR GALLERY -->
-    <div class="veh-section reveal" style="margin-top:2rem">
-      <div class="veh-section-title">🛋 <span class="en">Interior & Comfort</span><span class="ua">Салон та комфорт</span></div>
-      <div class="veh-gallery-3">
-        <div class="veh-card">
-          <img src="interior-seats.jpg" alt="Genuine leather seats">
-          <div class="veh-card-label">🛋 <span class="en">Genuine Leather Seats</span><span class="ua">Шкіряні сидіння</span></div>
-        </div>
-        <div class="veh-card">
-          <img src="interior-usbc.jpg" alt="Type-C charging port">
-          <div class="veh-card-label">🔌 <span class="en">Type-C Charging</span><span class="ua">Зарядка Type-C</span></div>
-        </div>
-        <div class="veh-card">
-          <img src="interior-cupholder.jpg" alt="Cup holders">
-          <div class="veh-card-label">🥤 <span class="en">Cup Holders</span><span class="ua">Підстаканники</span></div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ SECTION 3: PRIVATE TOURS ══ -->
-<section class="section private" id="private">
-  <div class="private-bg"></div>
-  <div class="private-overlay"></div>
-  <div class="section-inner private-inner reveal">
-    <div class="label-tag"><span class="en">Private Tours</span><span class="ua">Приватні тури</span></div>
-    <h2><span class="en">Private <em>Family Tours</em></span><span class="ua">Приватні <em>сімейні тури</em></span></h2>
-    <p class="section-intro" style="text-align:center"><span class="en">Enjoy a fully customized Canadian Rockies experience designed exclusively for your family or group — your dates, your route, your pace.</span><span class="ua">Насолоджуйтесь повністю індивідуальним досвідом Канадських Скелястих гір, створеним виключно для вашої родини чи групи — ваші дати, ваш маршрут, ваш темп.</span></p>
-    <div class="private-dest">
-      <span>🏔 Moraine Lake</span><span>💎 Lake Louise</span><span>🏘 Banff</span><span>🟦 Peyto Lake</span><span>💚 Emerald Lake</span><span>🦌 Jasper</span><span>🚤 Waterton</span>
-    </div>
-    <div class="private-benefits">
-      <div class="private-benefit"><span class="chk">✓</span> <span class="en">Flexible schedule</span><span class="ua">Гнучкий графік</span></div>
-      <div class="private-benefit"><span class="chk">✓</span> <span class="en">Private transportation</span><span class="ua">Приватний транспорт</span></div>
-      <div class="private-benefit"><span class="chk">✓</span> <span class="en">Custom itinerary</span><span class="ua">Власний маршрут</span></div>
-      <div class="private-benefit"><span class="chk">✓</span> <span class="en">Personalized experience</span><span class="ua">Персональний підхід</span></div>
-      <div class="private-benefit"><span class="chk">✓</span> <span class="en">Family friendly</span><span class="ua">Для всієї родини</span></div>
-    </div>
-    <a href="private-tours.html" class="btn-gold"><span class="en">Learn More</span><span class="ua">Дізнатися більше</span></a>
-  </div>
-</section>
-
-<!-- ══ SECTION 4: WHY CHOOSE US ══ -->
-<section class="section why" id="why">
-  <div class="section-inner">
-    <div class="reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center">
-      <div class="label-tag"><span class="en">Why Choose Us</span><span class="ua">Чому ми</span></div>
-      <h2><span class="en">Why Travel With <em>Marian Adventure Tours</em></span><span class="ua">Чому варто з <em>Marian Adventure Tours</em></span></h2>
-    </div>
-    <div class="why-grid">
-      <div class="why-item reveal"><div class="why-chk">✓</div><h4><span class="en">Small Groups Only</span><span class="ua">Лише малі групи</span></h4></div>
-      <div class="why-item reveal d1"><div class="why-chk">✓</div><h4><span class="en">Licensed Commercial Operator</span><span class="ua">Ліцензований оператор</span></h4></div>
-      <div class="why-item reveal d2"><div class="why-chk">✓</div><h4><span class="en">Moraine Lake Road Access</span><span class="ua">Доступ до Moraine Lake Road</span></h4></div>
-      <div class="why-item reveal d3"><div class="why-chk">✓</div><h4><span class="en">Local Alberta Guide</span><span class="ua">Місцевий гід Альберти</span></h4></div>
-      <div class="why-item reveal"><div class="why-chk">✓</div><h4><span class="en">Comfortable Mercedes Sprinter</span><span class="ua">Зручний Mercedes Sprinter</span></h4></div>
-      <div class="why-item reveal d1"><div class="why-chk">✓</div><h4>Starlink WiFi</h4></div>
-      <div class="why-item reveal d2"><div class="why-chk">✓</div><h4><span class="en">Personalized Experience</span><span class="ua">Персональний підхід</span></h4></div>
-      <div class="why-item reveal d3"><div class="why-chk">✓</div><h4><span class="en">Pickup From 5 Cities</span><span class="ua">Забір з 5 міст</span></h4></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SECTION 5: REVIEWS ══ -->
-<section class="section" id="reviews">
-  <div class="section-inner">
-    <div class="reviews-head reveal">
-      <div class="label-tag"><span class="en">Guest Reviews</span><span class="ua">Відгуки гостей</span></div>
-      <h2><span class="en">Loved by <em>Travelers</em></span><span class="ua">Улюблені серед <em>мандрівників</em></span></h2>
-      <a href="https://share.google/k60iy9bSDb2IGb050" target="_blank" rel="noopener" class="google-badge">
-        <span class="gb-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-        </span>
-        <span class="gb-text">
-          <span class="gb-top"><span class="gb-score">5.0</span><span class="gb-stars">★★★★★</span></span>
-          <span class="gb-sub"><span class="en">Reviews on Google</span><span class="ua">Відгуки в Google</span></span>
-        </span>
-        <span class="gb-arrow">→</span>
-      </a>
-    </div>
-    <div class="reviews-grid">
-      <div class="review-card reveal">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text"><span class="en">"Absolutely incredible day at Moraine Lake! The Sprinter was so comfortable and our guide knew all the best spots. Stress-free from pickup to drop-off."</span><span class="ua">"Неймовірний день на озері Морейн! Sprinter дуже комфортний, а гід знав усі найкращі місця. Без стресу від забору до висадки."</span></p>
-        <div class="review-author"><div class="review-avatar">S</div><div><div class="review-name">Sarah M.</div><div class="review-meta"><span class="en">Family from Edmonton</span><span class="ua">Родина з Едмонтона</span></div></div></div>
-      </div>
-      <div class="review-card reveal d1">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text"><span class="en">"Best tour company in Alberta. Small group meant we never felt rushed, and the Starlink WiFi was a nice touch. Highly recommend the Banff Brilliance tour!"</span><span class="ua">"Найкраща турагенція в Альберті. Мала група — ніколи не відчували поспіху, а Starlink WiFi приємний бонус. Рекомендую тур Banff Brilliance!"</span></p>
-        <div class="review-author"><div class="review-avatar">D</div><div><div class="review-name">David & Anna</div><div class="review-meta"><span class="en">Couple from Calgary</span><span class="ua">Пара з Калгарі</span></div></div></div>
-      </div>
-      <div class="review-card reveal d2">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text"><span class="en">"We booked a private family tour and it was perfect. Flexible, personal, and the kids loved every minute. Will definitely book again next summer."</span><span class="ua">"Замовили приватний сімейний тур — було ідеально. Гнучко, особисто, діти в захваті. Обовʼязково замовимо знову наступного літа."</span></p>
-        <div class="review-author"><div class="review-avatar">M</div><div><div class="review-name">Maria K.</div><div class="review-meta"><span class="en">Private tour guest</span><span class="ua">Гість приватного туру</span></div></div></div>
-      </div>
-    </div>
-    <div class="reviews-cta reveal">
-      <a href="https://share.google/k60iy9bSDb2IGb050" target="_blank" rel="noopener" class="btn-gold"><span class="en">Read All Reviews on Google</span><span class="ua">Всі відгуки в Google</span></a>
-      <a href="https://share.google/k60iy9bSDb2IGb050" target="_blank" rel="noopener" class="btn-outline"><span class="en">Leave a Review</span><span class="ua">Залишити відгук</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ OUR TRAVELERS (фото туристів) ══
-     Як додати фото: завантаж на GitHub у папку guests/ файли з назвами 1.jpg, 2.jpg, 3.jpg ... (до 40).
-     Сайт сам покаже всі фото, які знайде. Поки фото немає, цей розділ прихований. -->
-<section class="section" id="travelers" style="display:none">
-  <div class="section-inner">
-    <div class="reveal visible" style="text-align:center;display:flex;flex-direction:column;align-items:center">
-      <div class="label-tag"><span class="en">Our Travelers</span><span class="ua">Наші мандрівники</span></div>
-      <h2><span class="en">Smiles from the <em>Road</em></span><span class="ua">Усмішки з <em>маршрутів</em></span></h2>
-      <p class="section-intro"><span class="en">Real guests, real moments from our tours.</span><span class="ua">Справжні гості й справжні моменти з наших турів.</span></p>
-    </div>
-    <div class="travelers-grid" id="travelersGrid"></div>
-  </div>
-</section>
-<script>
-(function(){
-  var MAX=40, grid=document.getElementById('travelersGrid'), sec=document.getElementById('travelers');
-  for(var i=1;i<=MAX;i++){(function(n){
-    var img=document.createElement('img');
-    img.loading='lazy'; img.alt='Marian Adventure Tours guests'; img.dataset.n=n;
-    img.onload=function(){sec.style.display='';img.classList.add('ok');};
-    img.onerror=function(){ if(!img.dataset.up){img.dataset.up='1';img.src='guests/'+n+'.JPG';} else {img.remove();} };
-    img.addEventListener('click',function(){ if(window.openLightbox) openLightbox(img.src,img.alt); });
-    img.src='guests/'+n+'.jpg';
-    grid.appendChild(img);
-  })(i);}
-})();
-</script>
-
-<!-- ══ SECTION 6: GALLERY ══ -->
-<section class="section" id="gallery" style="background:var(--deep)">
-  <div class="section-inner">
-    <div class="reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center">
-      <div class="label-tag"><span class="en">Gallery</span><span class="ua">Галерея</span></div>
-      <h2><span class="en">Moments in the <em>Rockies</em></span><span class="ua">Миті у <em>Скелястих горах</em></span></h2>
-    </div>
-    <div class="gallery-grid reveal">
-      <img src="IMG_0960.JPG" alt="Moraine Lake" class="g-wide g-tall">
-      <img src="IMG_0945.JPG" alt="Lake Louise">
-      <img src="IMG_0921.JPG" alt="Banff scenery">
-      <img src="IMG_0940.JPG" alt="Jasper National Park">
-      <img src="IMG_0991.jpg" alt="Mountain views">
-      <img src="van2.jpg" alt="Mercedes Sprinter by emerald lake" class="g-wide">
-      <img src="IMG_0947.JPG" alt="Waterton">
-      <img src="IMG_0707.JPG" alt="Guests on tour">
-      <img src="IMG_0909.JPG" alt="Rockies landscape">
-      <img src="IMG_0988.jpg" alt="Tour experience">
-    </div>
-  </div>
-</section>
-
-
-<!-- ══ HOTEL PARTNERS & OFFERS (партнери і пропозиції з готелями) ══
-     Щоб додати готель: скопіюй один блок <div class="partner-card">...</div> і зміни назву, місто і пропозицію.
-     Щоб прибрати готель: видали його блок. Логотип (необов'язково): завантаж файл у папку partners/
-     і заміни <div class="partner-mono">..</div> на <img class="partner-logo" src="partners/назва.png" alt="Назва">. -->
-<section class="section partners-section" id="partners">
-  <div class="section-inner">
-    <div class="reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center">
-      <div class="label-tag"><span class="en">Partners</span><span class="ua">Партнери</span></div>
-      <h2><span class="en">Our <em>Partners</em></span><span class="ua">Наші <em>партнери</em></span></h2>
-      <p class="section-intro"><span class="en">Staying at one of our partner hotels? We pick you up right at the door.</span><span class="ua">Зупинились в одному з наших готелів-партнерів? Заберемо вас просто біля входу.</span></p>
-    </div>
-    <!-- Стрічка логотипів партнерів. Кожне лого веде на сайт партнера. Щоб додати лого: завантаж PNG у папку partners/ і додай рядок logo-strip-item з посиланням у КОЖНУ з 4 груп (усі групи однакові, так стрічка йде без розриву). -->
-    <div class="logo-strip-viewport reveal">
-      <div class="logo-strip-track">
-        <a class="logo-strip-item" href="https://www.wyndhamhotels.com/en-ca/ramada/calgary-alberta/ramada-plaza-calgary-downtown/overview" target="_blank" rel="noopener"><img src="partners/ramada-plaza-calgary.png" alt="Ramada Plaza by Wyndham Calgary Downtown" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.getyourguide.com/" target="_blank" rel="noopener"><img src="partners/getyourguide.png" alt="GetYourGuide" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yyccf-four-points-calgary-airport/overview/" target="_blank" rel="noopener"><img src="partners/four-points-calgary-airport.png" alt="Four Points by Sheraton Calgary Airport" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yycel-element-calgary-airport/overview/" target="_blank" rel="noopener"><img src="partners/element-calgary-airport.png" alt="Element Calgary Airport" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.skilouise.com/" target="_blank" rel="noopener"><img src="partners/lake-louise.png" alt="Lake Louise Ski Resort &amp; Summer Gondola" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.wyndhamhotels.com/en-ca/ramada/calgary-alberta/ramada-plaza-calgary-downtown/overview" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.getyourguide.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/getyourguide.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yyccf-four-points-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yycel-element-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.skilouise.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/lake-louise.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.wyndhamhotels.com/en-ca/ramada/calgary-alberta/ramada-plaza-calgary-downtown/overview" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.getyourguide.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/getyourguide.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yyccf-four-points-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yycel-element-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.skilouise.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/lake-louise.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.wyndhamhotels.com/en-ca/ramada/calgary-alberta/ramada-plaza-calgary-downtown/overview" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/ramada-plaza-calgary.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.getyourguide.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/getyourguide.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yyccf-four-points-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/four-points-calgary-airport.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.marriott.com/en-us/hotels/yycel-element-calgary-airport/overview/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/element-calgary-airport.png" alt="" loading="lazy"></a>
-        <a class="logo-strip-item" href="https://www.skilouise.com/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="partners/lake-louise.png" alt="" loading="lazy"></a>
-      </div>
-    </div>
-    <div class="partners-join reveal">
-      <span class="en">Run a hotel or hostel in Alberta? Let's work together.</span><span class="ua">Маєте готель чи хостел в Альберті? Давайте співпрацювати.</span>
-      <a href="mailto:marianadventuretours@gmail.com?subject=Hotel%20partnership" class="btn-outline"><span class="en">Become a Partner</span><span class="ua">Стати партнером</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FAQ (часті запитання) ══
-     Щоб додати запитання: скопіюй один блок <details class="faq-item">...</details> і зміни текст (EN і UA). -->
-<section class="section faq-section" id="faq">
-  <div class="section-inner faq-inner">
-    <div class="reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center">
-      <div class="label-tag"><span class="en">FAQ</span><span class="ua">Питання</span></div>
-      <h2><span class="en">Frequently Asked <em>Questions</em></span><span class="ua">Часті <em>запитання</em></span></h2>
-    </div>
-    <div class="faq-list reveal">
-
-      <details class="faq-item">
-        <summary><span class="en">Where do you pick up guests?</span><span class="ua">Звідки ви забираєте гостей?</span></summary>
-        <div class="faq-a"><span class="en">We pick up from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Available cities depend on the tour. Private tours can pick you up anywhere.</span><span class="ua">Ми забираємо з 5 міст: Едмонтон, Ред-Дір, Калгарі, Канмор і Банф, зокрема з готелю. Доступні міста залежать від туру. Для приватних турів забираємо будь-звідки.</span></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="en">How much does a tour cost?</span><span class="ua">Скільки коштує тур?</span></summary>
-        <div class="faq-a"><span class="en">Banff Brilliance: from $129 CAD per person (Banff) to $195 (Edmonton). Jasper Wilderness: $179 (Red Deer) or $195 (Edmonton). Southern Treasures (Waterton): $159 (Calgary) to $195 (Edmonton). Private tours start at $999 for the whole van.</span><span class="ua">Banff Brilliance: від $129 CAD з особи (з Банфа) до $195 (з Едмонтона). Jasper Wilderness: $179 (з Ред-Діра) або $195 (з Едмонтона). Southern Treasures (Вотертон): від $159 (з Калгарі) до $195 (з Едмонтона). Приватні тури від $999 за весь ван.</span></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="en">On which days do group tours run?</span><span class="ua">У які дні їдуть групові тури?</span></summary>
-        <div class="faq-a"><span class="en">Banff Brilliance runs on Saturdays and Sundays, Jasper Wilderness on Sundays. Private tours can be booked for any day.</span><span class="ua">Banff Brilliance їде в суботу й неділю, Jasper Wilderness щонеділі. Приватний тур можна замовити на будь-який день.</span></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="en">What is included?</span><span class="ua">Що входить у вартість?</span></summary>
-        <div class="faq-a"><span class="en">Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Banff Brilliance. Meals and personal expenses are not included.</span><span class="ua">Поїздка в Mercedes-Benz Sprinter, місцевий гід, вода, Starlink WiFi і забір з готелю. На турі Banff Brilliance квиток у національний парк включено. Харчування та особисті витрати не входять.</span></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="en">How big are the groups?</span><span class="ua">Наскільки великі групи?</span></summary>
-        <div class="faq-a"><span class="en">Small groups only, up to 13 guests per van.</span><span class="ua">Лише малі групи, до 13 гостей в одному вані.</span></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="en">Can I visit Moraine Lake?</span><span class="ua">Чи можна поїхати на озеро Морейн?</span></summary>
-        <div class="faq-a"><span class="en">Moraine Lake Road is closed for the season and reopens on June 1, 2027. We are a licensed operator with road access, so Moraine Lake returns to our tours once the road opens.</span><span class="ua">Дорога до озера Морейн закрита на сезон і відкриється 1 червня 2027 року. Ми ліцензований оператор із доступом до цієї дороги, тож Морейн повернеться в наші тури, щойно дорогу відкриють.</span></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="en">What languages does the guide speak?</span><span class="ua">Якими мовами говорить гід?</span></summary>
-        <div class="faq-a"><span class="en">English, Ukrainian and Polish.</span><span class="ua">Англійською, українською та польською.</span></div>
-      </details>
-
-      <details class="faq-item">
-        <summary><span class="en">How do I book?</span><span class="ua">Як забронювати?</span></summary>
-        <div class="faq-a"><span class="en">Fill in the booking form below, or message us on WhatsApp or Telegram at +1 825 989 1322, or email marianadventuretours@gmail.com.</span><span class="ua">Заповніть форму бронювання нижче або напишіть нам у WhatsApp чи Telegram на +1 825 989 1322, або на marianadventuretours@gmail.com.</span></div>
-      </details>
-
-    </div>
-  </div>
-</section>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Where do you pick up guests?","acceptedAnswer":{"@type":"Answer","text":"We pick up from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Available cities depend on the tour. Private tours can pick you up anywhere."}},
-{"@type":"Question","name":"How much does a tour cost?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance: from $129 CAD per person (Banff) to $195 (Edmonton). Jasper Wilderness: $179 (Red Deer) or $195 (Edmonton). Southern Treasures (Waterton): $159 (Calgary) to $195 (Edmonton). Private tours start at $999 for the whole van."}},
-{"@type":"Question","name":"On which days do group tours run?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance runs on Saturdays and Sundays, Jasper Wilderness on Sundays. Private tours can be booked for any day."}},
-{"@type":"Question","name":"What is included?","acceptedAnswer":{"@type":"Answer","text":"Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Banff Brilliance. Meals and personal expenses are not included."}},
-{"@type":"Question","name":"How big are the groups?","acceptedAnswer":{"@type":"Answer","text":"Small groups only, up to 13 guests per van."}},
-{"@type":"Question","name":"What languages does the guide speak?","acceptedAnswer":{"@type":"Answer","text":"English, Ukrainian and Polish."}}
-]}
-</script>
-
-<!-- ══ BOOKING ══ -->
-<section class="section book-section" id="book">
-  <div class="section-inner">
-    <div class="book-wrap">
-      <div class="reveal">
-        <div class="label-tag"><span class="en">Book Your Adventure</span><span class="ua">Забронюй пригоду</span></div>
-        <h2><span class="en">Let's Plan Your <em>Journey</em></span><span class="ua">Сплануймо вашу <em>подорож</em></span></h2>
-        <p class="section-intro"><span class="en">Reach out on any platform — we respond fast and we speak English & Ukrainian.</span><span class="ua">Звʼяжіться будь-яким каналом — ми швидко відповідаємо і говоримо англійською та українською.</span></p>
-        <div class="contact-items">
-          <a href="mailto:marianadventuretours@gmail.com" class="contact-item">
-            <div class="ci-icon">📧</div>
-            <div><div class="ci-val">marianadventuretours@gmail.com</div><div class="ci-key">Email</div></div>
-          </a>
-          <a href="https://wa.me/18259891322" target="_blank" class="contact-item">
-            <div class="ci-icon" style="background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.3)">💬</div>
-            <div><div class="ci-val">+1 (825) 989-1322</div><div class="ci-key">WhatsApp</div></div>
-          </a>
-          <a href="https://t.me/+18259891322" target="_blank" class="contact-item">
-            <div class="ci-icon" style="background:rgba(41,182,246,.12);border-color:rgba(41,182,246,.3)">✈️</div>
-            <div><div class="ci-val">+1 (825) 989-1322</div><div class="ci-key">Telegram</div></div>
-          </a>
-          <a href="tel:+18259891322" class="contact-item">
-            <div class="ci-icon">📞</div>
-            <div><div class="ci-val">+1 (825) 989-1322</div><div class="ci-key"><span class="en">Call us</span><span class="ua">Подзвонити</span></div></div>
-          </a>
-          <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="contact-item">
-            <div class="ci-icon" style="background:rgba(225,48,108,.12);border-color:rgba(225,48,108,.3)">📷</div>
-            <div><div class="ci-val">@marianadventuretours</div><div class="ci-key">Instagram</div></div>
-          </a>
-        </div>
-      </div>
-      <div class="booking-form reveal d1">
-        <div class="form-title"><span class="en">Book Your Tour</span><span class="ua">Забронювати тур</span></div>
-        <div class="form-row">
-          <div class="form-group"><label><span class="en">First Name</span><span class="ua">Ім'я</span></label><input id="bkFirst" type="text" placeholder="Maria"></div>
-          <div class="form-group"><label><span class="en">Last Name</span><span class="ua">Прізвище</span></label><input id="bkLast" type="text" placeholder="K."></div>
-        </div>
-        <div class="form-group"><label>Email</label><input id="bkEmail" type="email" placeholder="you@email.com"></div>
-        <div class="form-group">
-          <label><span class="en">Choose a Tour</span><span class="ua">Оберіть тур</span></label>
-          <select id="bkTour" style="background:rgba(255,255,255,.04);color:var(--cream)">
-            <option>Banff Brilliance</option>
-            <option>Jasper Wilderness</option>
-            <option>Southern Treasures (Waterton)</option>
-            <option>Private Family Tour</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label><span class="en">Date</span><span class="ua">Дата</span></label><input id="bkDate" type="date"></div>
-          <div class="form-group"><label><span class="en">Guests</span><span class="ua">Гостей</span></label><select id="bkGuests" style="background:rgba(255,255,255,.04);color:var(--cream)"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select></div>
-        </div>
-        <div class="send-label"><span class="en">Send your request via</span><span class="ua">Надіслати запит через</span></div>
-        <div class="send-btns">
-          <button class="send-btn" style="background:rgba(37,211,102,.9)" onclick="sendBooking('wa')">💬 <span class="en">WhatsApp</span><span class="ua">WhatsApp</span></button>
-          <button class="send-btn" style="background:rgba(41,182,246,.9)" onclick="sendBooking('tg')">✈️ Telegram</button>
-          <a class="send-btn" id="emailBtn" href="mailto:marianadventuretours@gmail.com" style="background:var(--gold)">📧 Email</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FOOTER ══ -->
-<footer>
-  <div class="footer-grid">
+<section id="vehicle">
+  <div class="wrap veh">
     <div>
-      <div class="footer-logo">
-        <img src="logo.png" alt="Marian Adventure Tours">
-        <div>
-          <span class="main">Marian Adventure Tours</span>
-          <span class="sub"><span class="en">Canadian Rockies · Alberta</span><span class="ua">Канадські Скелясті · Альберта</span></span>
-        </div>
-      </div>
-      <p class="footer-desc"><span class="en">Small group & private Mercedes Sprinter tours to Banff, Moraine Lake, Lake Louise, Jasper & Waterton. Licensed commercial operator with Moraine Lake Road access.</span><span class="ua">Тури малими групами та приватні тури у Mercedes Sprinter до Банфу, Морейн Лейку, Лейк Луїз, Джасперу та Вотертону. Ліцензований оператор з доступом до Moraine Lake Road.</span></p>
-      <div class="footer-pills">
-        <a href="mailto:marianadventuretours@gmail.com" class="footer-pill" style="background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.3);color:rgba(244,239,230,.6)">📧 Email</a>
-        <a href="https://wa.me/18259891322" class="footer-pill" style="background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.3);color:rgba(37,211,102,.85)">💬 WhatsApp</a>
-        <a href="https://t.me/+18259891322" class="footer-pill" style="background:rgba(41,182,246,.08);border-color:rgba(41,182,246,.3);color:rgba(41,182,246,.85)">✈️ Telegram</a>
-        <a href="tel:+18259891322" class="footer-pill" style="background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.3);color:rgba(244,239,230,.6)">📞 Call</a>
-        <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener" class="footer-pill" style="background:rgba(225,48,108,.1);border-color:rgba(225,48,108,.35);color:rgba(244,180,200,.9)">📷 Instagram</a>
+      <div class="veh-main"><img class="zoom" src="img/van1.jpg" alt="Mercedes Sprinter at Two Jack Lake"></div>
+      <div class="thumbs">
+        <img class="zoom" src="img/interior-seats.jpg" alt="Leather seats">
+        <img class="zoom" src="img/interior-usbc.jpg" alt="Type-C charging">
+        <img class="zoom" src="img/van4.jpg" alt="Sprinter at Abraham Lake">
       </div>
     </div>
-    <div class="footer-col">
-      <h5><span class="en">Tours</span><span class="ua">Тури</span></h5>
-      <a href="#banff-brilliance">Banff Brilliance</a>
-      <a href="#jasper-wilderness">Jasper Wilderness</a>
-      <a href="#southern-treasures">Southern Treasures</a>
-      <a href="#private"><span class="en">Private Tours</span><span class="ua">Приватні тури</span></a>
-    </div>
-    <div class="footer-col">
-      <h5><span class="en">Company</span><span class="ua">Компанія</span></h5>
-      <a href="#why"><span class="en">Why Choose Us</span><span class="ua">Чому ми</span></a>
-      <a href="#gallery"><span class="en">Gallery</span><span class="ua">Галерея</span></a>
-      <a href="#reviews"><span class="en">Reviews</span><span class="ua">Відгуки</span></a>
-      <a href="#partners"><span class="en">Our Partners</span><span class="ua">Наші партнери</span></a>
-      <a href="#faq"><span class="en">FAQ</span><span class="ua">Часті запитання</span></a>
-      <a href="#book"><span class="en">Contact & Book</span><span class="ua">Контакти</span></a>
+    <div>
+      <h2><span class="en">Your seat in a <i>Mercedes Sprinter</i></span><span class="ua">Ваше місце в <i>Mercedes Sprinter</i></span></h2>
+      <p class="lead"><span class="en">Built for small groups who value space and a personal touch.</span><span class="ua">Створений для малих груп, які цінують простір і особливе ставлення.</span></p>
+      <ul class="feat">
+        <li><b>13</b><span class="en">guests at most</span><span class="ua">гостей максимум</span></li>
+        <li><b>Starlink</b><span class="en">WiFi on the road</span><span class="ua">WiFi у дорозі</span></li>
+        <li><b><span class="en">Leather</span><span class="ua">Шкіра</span></b><span class="en">genuine leather seats</span><span class="ua">справжні шкіряні сидіння</span></li>
+        <li><b>Type-C</b><span class="en">charging at every row</span><span class="ua">зарядки для телефонів</span></li>
+        <li><b><span class="en">Climate</span><span class="ua">Клімат</span></b><span class="en">air conditioning</span><span class="ua">кондиціонер</span></li>
+        <li><b><span class="en">Water</span><span class="ua">Вода</span></b><span class="en">complimentary bottles</span><span class="ua">в подарунок</span></li>
+      </ul>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div>© 2026 Marian Adventure Tours · <span class="en">All rights reserved</span><span class="ua">Всі права захищено</span></div>
-    <div>marianadventuretours.com</div>
+</section>
+
+<section class="priv" id="private">
+  <div class="wrap">
+    <h2><span class="en">Private <i>family tours</i></span><span class="ua">Приватні <i>сімейні тури</i></span></h2>
+    <p><span class="en">Your dates, your route, your pace. Moraine Lake, Lake Louise, Peyto, Emerald Lake, Jasper or Waterton.</span><span class="ua">Ваші дати, ваш маршрут, ваш темп. Морейн, Лейк Луїз, Пейто, Емералд, Джаспер чи Вотертон.</span></p>
+    <div class="price"><span class="en">from</span><span class="ua">від</span> <b>$999</b> <span class="en">for the whole van</span><span class="ua">за весь ван</span></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn btn-gold" href="#top" onclick="pickTour('private')"><span class="en">Plan my private tour</span><span class="ua">Спланувати приватний тур</span></a><a class="btn btn-ghost" href="private-tours.html"><span class="en">Learn more</span><span class="ua">Дізнатися більше</span></a></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="revtop">
+      <h2><span class="en">Moments in <i>the Rockies</i></span><span class="ua">Миті у <i>Скелястих горах</i></span></h2>
+      <div class="sl-btns"><button id="slPrev" aria-label="Previous">←</button><button id="slNext" aria-label="Next">→</button></div>
+    </div>
+    <div class="slider" id="slider" data-block="gallery" tabindex="0"></div>
+    <p style="margin-top:22px"><a class="btn btn-ghost" href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener">Instagram @marianadventuretours</a></p>
+  </div>
+</section>
+
+<section id="travelers" hidden style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="en">Our <i>travelers</i></span><span class="ua">Наші <i>мандрівники</i></span></h2>
+    <div id="travelersGrid"></div>
+  </div>
+</section>
+
+<section id="partners" style="padding-top:0">
+  <div class="wrap" style="text-align:center">
+    <h2><span class="en">Our <i>partners</i></span><span class="ua">Наші <i>партнери</i></span></h2>
+    <p class="lead" style="margin:12px auto 0"><span class="en">Staying at a partner hotel? We pick you up right at the door.</span><span class="ua">Живете в готелі-партнері? Заберемо вас просто біля входу.</span></p>
+    <div class="ptns" data-block="partners"></div>
+    <p class="join"><span class="en">Run a hotel or hostel in Alberta?</span><span class="ua">Маєте готель чи хостел в Альберті?</span> <a href="mailto:marianadventuretours@gmail.com?subject=Hotel%20partnership"><span class="en">Become a partner</span><span class="ua">Станьте партнером</span></a></p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap faqw">
+    <h2 style="text-align:center;margin-bottom:20px"><span class="en">Frequently asked <i>questions</i></span><span class="ua">Часті <i>запитання</i></span></h2>
+    <div data-block="faq"></div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap bookw">
+    <div>
+      <h2><span class="en">Let's plan your <i>journey</i></span><span class="ua">Сплануймо вашу <i>подорож</i></span></h2>
+      <p class="lead"><span class="en">We reply fast, in English, Ukrainian or Polish.</span><span class="ua">Відповідаємо швидко, англійською, українською чи польською.</span></p>
+      <div class="contacts">
+        <a href="https://wa.me/18259891322" target="_blank" rel="noopener"><span>+1 (825) 989-1322</span><small>WhatsApp</small></a>
+        <a href="https://t.me/+18259891322" target="_blank" rel="noopener"><span>+1 (825) 989-1322</span><small>Telegram</small></a>
+        <a href="tel:+18259891322"><span>+1 (825) 989-1322</span><small><span class="en">Call</span><span class="ua">Дзвінок</span></small></a>
+        <a href="mailto:marianadventuretours@gmail.com"><span>marianadventuretours@gmail.com</span><small>Email</small></a>
+        <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener"><span>@marianadventuretours</span><small>Instagram</small></a>
+      </div>
+    </div>
+    <div class="panel"><h3><span class="en">Book your tour</span><span class="ua">Забронювати тур</span></h3><div class="bk" data-id="main"></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><img src="img/logo.png" alt=""><span><b>Marian Adventure Tours</b><small>Canadian Rockies · Alberta</small></span></a>
+      <p style="margin-top:12px;max-width:420px"><span class="en">Licensed commercial operator with Moraine Lake Road access.</span><span class="ua">Ліцензований оператор з доступом до дороги на Морейн.</span></p>
+      <p style="margin-top:12px">© 2026 Marian Adventure Tours</p>
+    </div>
+    <div><h4><span class="en">Tours</span><span class="ua">Тури</span></h4><a href="banff-brilliance.html">Banff Brilliance</a><a href="jasper-wilderness.html">Jasper Wilderness</a><a href="southern-treasures.html">Southern Treasures</a><a href="private-tours.html"><span class="en">Private tours</span><span class="ua">Приватні тури</span></a></div>
+    <div><h4><span class="en">Company</span><span class="ua">Компанія</span></h4><a href="#reviews"><span class="en">Reviews</span><span class="ua">Відгуки</span></a><a href="#vehicle"><span class="en">Our van</span><span class="ua">Наш ван</span></a><a href="#partners"><span class="en">Partners</span><span class="ua">Партнери</span></a><a href="about.html"><span class="en">About us</span><span class="ua">Про нас</span></a><a href="#faq">FAQ</a></div>
   </div>
 </footer>
 
-<script>
-// Language
-function setLang(l){
-  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active');});
-  document.querySelector('.lang-btn[onclick="setLang(\''+l+'\')"]').classList.add('active');
-  document.body.classList.toggle('ua-mode', l==='ua');
-}
-// Mobile menu
-var menuOpen=false;
-function toggleMenu(){menuOpen=!menuOpen;document.getElementById('mobileMenu').classList.toggle('open',menuOpen);document.getElementById('hamburger').classList.toggle('open',menuOpen);}
-function closeMenu(){menuOpen=false;document.getElementById('mobileMenu').classList.remove('open');document.getElementById('hamburger').classList.remove('open');}
-// Nav scroll
-window.addEventListener('scroll',function(){var n=document.getElementById('mainNav');if(n)n.classList.toggle('scrolled',window.scrollY>60);});
-// Reveal on scroll
-try{
-  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.12});
-  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
-}catch(e){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('visible');});}
-// Safety: ensure all reveal elements become visible even if observer misses them
-setTimeout(function(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){el.classList.add('visible');});},1500);
-// Booking
-function trackBookingConversion(){
-  if(typeof gtag==='function'){
-    gtag('event','conversion',{'send_to':'AW-18276715495/6ibpCMTNvMYcEOeXgotE','value':1.0,'currency':'CAD'});
-  }
-}
-function sendBooking(channel){
-  var first=document.getElementById('bkFirst').value.trim();
-  var last=document.getElementById('bkLast').value.trim();
-  var email=document.getElementById('bkEmail').value.trim();
-  var tour=document.getElementById('bkTour').value;
-  var date=document.getElementById('bkDate').value;
-  var guests=document.getElementById('bkGuests').value;
-  if(!first||!date){alert('Please fill in your name and date.');return;}
-  var msg="Hello! I'd like to book a tour:\nName: "+first+" "+last+"\nEmail: "+(email||'—')+"\nTour: "+tour+"\nDate: "+date+"\nGuests: "+guests;
-  var enc=encodeURIComponent(msg);
-  trackBookingConversion();
-  if(channel==='wa')window.open('https://wa.me/18259891322?text='+enc,'_blank');
-  else if(channel==='tg')window.open('https://t.me/+18259891322?text='+enc,'_blank');
-}
-// Email button live update
-document.addEventListener('DOMContentLoaded',function(){
-  var el=document.getElementById('emailBtn');
-  if(!el)return;
-  el.addEventListener('click',function(e){
-    var first=document.getElementById('bkFirst').value.trim();
-    var date=document.getElementById('bkDate').value;
-    if(!first||!date){e.preventDefault();alert('Please fill in your name and date.');return;}
-    var last=document.getElementById('bkLast').value.trim();
-    var email=document.getElementById('bkEmail').value.trim();
-    var tour=document.getElementById('bkTour').value;
-    var guests=document.getElementById('bkGuests').value;
-    var msg="Hello! I'd like to book a tour:\nName: "+first+" "+last+"\nEmail: "+(email||'—')+"\nTour: "+tour+"\nDate: "+date+"\nGuests: "+guests;
-    el.href='mailto:marianadventuretours@gmail.com?subject='+encodeURIComponent('Tour Booking — '+tour)+'&body='+encodeURIComponent(msg);
-    trackBookingConversion();
-  });
-});
-
-// Lightbox
-function openLightbox(src,alt){var lb=document.getElementById('lightbox');var im=document.getElementById('lightbox-img');im.src=src;im.alt=alt||'';lb.classList.add('open');document.body.style.overflow='hidden';}
-function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
-function initLightbox(){
-  var sels='.gallery-grid img, .veh-gallery-3 img, .veh-card img, .comfort-photos img';
-  document.querySelectorAll(sels).forEach(function(img){
-    img.classList.add('clickable');
-    img.style.cursor='zoom-in';
-    img.addEventListener('click',function(e){e.stopPropagation();openLightbox(img.src,img.alt);});
-  });
-  // veh-card: clicking the card (incl. label) opens its image
-  document.querySelectorAll('.veh-card').forEach(function(card){
-    card.style.cursor='zoom-in';
-    card.addEventListener('click',function(e){var im=card.querySelector('img');if(im)openLightbox(im.src,im.alt);});
-  });
-}
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLightbox);}else{initLightbox();}
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
-
-</script>
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-  <img id="lightbox-img" src="" alt="">
+<div class="mbar">
+  <a href="#book" style="background:var(--gold);color:var(--ink)"><span class="en">Book</span><span class="ua">Бронювати</span></a>
+  <a href="https://wa.me/18259891322" target="_blank" rel="noopener" style="background:#1f9e50;color:#fff">WhatsApp</a>
 </div>
+
+<script src="home.js"></script>
+<script>
+{
+  const grid = document.getElementById('tourGrid');
+  grid.innerHTML = MAT_TOURS.map(t =>
+    '<article class="tour"><div class="ph" style="background-image:url(' + t.img + ')"></div><span class="day">' + both(t.days.en, t.days.ua) + '</span>' +
+    '<h3><a class="tl" href="' + t.page + '">' + (t.id === 'private' ? both('Private Tour', 'Приватний тур') : t.name) + '</a></h3><div class="tg">' + both(t.tag.en, t.tag.ua) + '</div>' +
+    '<div class="row"><span class="pr">' + both('from', 'від') + ' <b>$' + minPrice(t) + '</b></span>' +
+    '<span class="lk"><a href="' + t.page + '">' + both('Details', 'Деталі') + '</a><a href="#top" onclick="pickTour(\'' + t.id + '\')">' + both('My price →', 'Моя ціна →') + '</a></span></div></article>'
+  ).join('');
+  const sl = document.getElementById('slider');
+  const step = d => sl.scrollBy({ left: d * (sl.firstElementChild ? sl.firstElementChild.clientWidth + 14 : 300), behavior: 'smooth' });
+  document.getElementById('slPrev').addEventListener('click', () => step(-1));
+  document.getElementById('slNext').addEventListener('click', () => step(1));
+  sl.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+}
+</script>
 <!-- Netlify Forms: early-booking signup (used by promo-popup.js) -->
 <form name="early-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="email" name="email"><input type="text" name="lang"><input type="text" name="page"><input name="bot-field">
