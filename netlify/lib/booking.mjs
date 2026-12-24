@@ -1,0 +1,232 @@
+// =====================================================================
+// ONLINE BOOKING SETTINGS (marianadventuretours.com/book.html)
+// This one file controls tours, prices, days, season, seats and blocked
+// dates for online booking with card payment through Stripe.
+// Change the values below, upload the file, and the booking page follows.
+// Dates are written as "YYYY-MM-DD". Prices are CAD per person.
+// =====================================================================
+
+export const BOOKING = {
+  // Seats in the van for one departure
+  vanSeats: 13,
+
+  // true = one van per day: once someone books one tour on a day,
+  // the other tours on that day close (for example Banff and Jasper on Sundays).
+  oneVanPerDay: true,
+
+  // How many days ahead people must book (1 = until the day before)
+  minDaysAhead: 1,
+
+  // Online booking season for group tours
+  seasonStart: "2027-06-01", // Moraine Lake Road reopens June 1, 2027
+  seasonEnd: "2027-09-30",
+
+  // Group tours. weekdays: 0 = Sunday, 1 = Monday ... 6 = Saturday.
+  // extraDates: single extra departure dates. closedDates: days this tour does not run.
+  tours: {
+    banff: {
+      name: "Banff Brilliance",
+      weekdays: [6, 0],
+      prices: { Banff: 129, Canmore: 149, Calgary: 159, "Red Deer": 179, Edmonton: 195 },
+      parkPass: true,
+      extraDates: [],
+      closedDates: [],
+    },
+    jasper: {
+      name: "Jasper Wilderness",
+      weekdays: [0],
+      prices: { "Red Deer": 179, Edmonton: 195 },
+      parkPass: false,
+      extraDates: [],
+      closedDates: [],
+    },
+    waterton: {
+      name: "Southern Treasures",
+      weekdays: [], // no fixed day yet: add days here or dates in extraDates
+      prices: { Calgary: 159, "Red Deer": 179, Edmonton: 195 },
+      parkPass: false,
+      extraDates: [],
+      closedDates: [],
+    },
+  },
+
+  // Days with no group tours at all (holidays, private tour booked, van service)
+  closedDates: [],
+
+  // Seats sold outside the website (WhatsApp, phone, partners), so the
+  // calendar shows the right number of free seats. Example:
+  // "2027-07-03": { banff: 4 },
+  manualBookings: {},
+
+  // Short text shown on the Stripe payment page above the Pay button
+  // (for example your cancellation rule). Leave empty to show nothing.
+  paymentNote: "",
+};
+
+// ---------------------------------------------------------------------
+// Code below this line normally does not need changes.
+// ---------------------------------------------------------------------
+
+export const TIME_ZONE = "America/Edmonton";
+const STRIPE_API = "https://api.stripe.com/v1";
+const STRIPE_VERSION = "2024-06-20";
+
+export function json(body, status = 200, extra = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra },
+  });
+}
+
+// Today's date in Alberta as YYYY-MM-DD
+export function todayInAlberta(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+function addDays(iso, n) {
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function weekday(iso) {
+  return new Date(iso + "T12:00:00Z").getUTCDay();
+}
+
+export function isIsoDate(s) {
+  return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + "T12:00:00Z")) &&
+    new Date(s + "T12:00:00Z").toISOString().slice(0, 10) === s;
+}
+
+// All departure dates of a tour that can still be booked
+export function tourDates(tourId, cfg = BOOKING, now = new Date()) {
+  const t = cfg.tours[tourId];
+  if (!t) return [];
+  const first = addDays(todayInAlberta(now), cfg.minDaysAhead);
+  const start = cfg.seasonStart > first ? cfg.seasonStart : first;
+  const closed = new Set([...(cfg.closedDates || []), ...(t.closedDates || [])]);
+  const out = new Set();
+  for (let d = start; d <= cfg.seasonEnd; d = addDays(d, 1)) {
+    if (t.weekdays.includes(weekday(d)) && !closed.has(d)) out.add(d);
+  }
+  for (const d of t.extraDates || []) {
+    if (isIsoDate(d) && d >= first && !closed.has(d)) out.add(d);
+  }
+  return [...out].sort();
+}
+
+// What the booking page needs to know (no secrets here)
+export function publicConfig(cfg = BOOKING) {
+  const tours = {};
+  for (const [id, t] of Object.entries(cfg.tours)) {
+    tours[id] = { name: t.name, prices: t.prices, parkPass: t.parkPass, dates: tourDates(id, cfg) };
+  }
+  return { vanSeats: cfg.vanSeats, oneVanPerDay: cfg.oneVanPerDay, seasonStart: cfg.seasonStart, seasonEnd: cfg.seasonEnd, tours };
+}
+
+// ── Stripe REST helpers (no extra packages needed) ──
+function formEncode(obj, prefix, out = []) {
+  for (const [k, v] of Object.entries(obj)) {
+    if (v === undefined || v === null) continue;
+    const key = prefix ? `${prefix}[${k}]` : k;
+    if (typeof v === "object") formEncode(v, key, out);
+    else out.push(encodeURIComponent(key) + "=" + encodeURIComponent(String(v)));
+  }
+  return out.join("&");
+}
+
+export async function stripe(method, path, params) {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) {
+    const e = new Error("STRIPE_SECRET_KEY is not set");
+    e.code = "not_configured";
+    throw e;
+  }
+  let url = STRIPE_API + path;
+  const init = {
+    method,
+    headers: { authorization: "Bearer " + key, "stripe-version": STRIPE_VERSION },
+  };
+  if (params && method === "GET") url += (url.includes("?") ? "&" : "?") + formEncode(params);
+  else if (params) {
+    init.headers["content-type"] = "application/x-www-form-urlencoded";
+    init.body = formEncode(params);
+  }
+  const res = await fetch(url, init);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const e = new Error((data.error && data.error.message) || "Stripe error " + res.status);
+    e.code = "stripe_" + res.status;
+    throw e;
+  }
+  return data;
+}
+
+// ── Seats taken: paid bookings in Stripe + open checkouts + manual bookings ──
+// Returns { "2027-07-03": { banff: 5 }, ... }
+let cache = { at: 0, data: null };
+
+export async function seatsTaken({ fresh = false } = {}) {
+  if (!fresh && cache.data && Date.now() - cache.at < 20000) return cache.data;
+  const taken = {};
+  const add = (date, tour, n) => {
+    if (!isIsoDate(date) || !tour || !(n > 0)) return;
+    taken[date] = taken[date] || {};
+    taken[date][tour] = (taken[date][tour] || 0) + n;
+  };
+  for (const [date, byTour] of Object.entries(BOOKING.manualBookings || {})) {
+    for (const [tour, n] of Object.entries(byTour || {})) add(date, tour, Number(n));
+  }
+
+  const counted = new Set(); // payment intent ids already counted
+
+  // Paid bookings (Stripe search; refunded ones free their seats)
+  let page;
+  for (let i = 0; i < 20; i++) {
+    const r = await stripe("GET", "/payment_intents/search", {
+      query: "status:'succeeded' AND metadata['mat_booking']:'1'",
+      limit: 100,
+      "expand[]": "data.latest_charge",
+      ...(page ? { page } : {}),
+    });
+    for (const pi of r.data || []) {
+      counted.add(pi.id);
+      const ch = pi.latest_charge;
+      if (ch && typeof ch === "object" && ch.refunded) continue;
+      const m = pi.metadata || {};
+      add(m.date, m.tour, Number(m.guests));
+    }
+    if (!r.has_more || !r.next_page) break;
+    page = r.next_page;
+  }
+
+  // Checkouts from the last 2 hours: open ones hold seats while the customer pays;
+  // complete ones cover the minute or so before Stripe search shows a new payment.
+  const since = Math.floor(Date.now() / 1000) - 2 * 3600;
+  for (const status of ["open", "complete"]) {
+    const r = await stripe("GET", "/checkout/sessions", { status, limit: 100, "created[gte]": since });
+    for (const s of r.data || []) {
+      const m = s.metadata || {};
+      if (m.mat_booking !== "1") continue;
+      if (status === "complete") {
+        if (s.payment_status !== "paid" || counted.has(s.payment_intent)) continue;
+        counted.add(s.payment_intent);
+      }
+      add(m.date, m.tour, Number(m.guests));
+    }
+  }
+
+  cache = { at: Date.now(), data: taken };
+  return taken;
+}
+
+// Free seats for one tour on one date
+export function seatsLeft(taken, date, tourId, cfg = BOOKING) {
+  const day = taken[date] || {};
+  let used = 0;
+  for (const [tour, n] of Object.entries(day)) {
+    if (tour === tourId || cfg.oneVanPerDay) used += n;
+  }
+  if (cfg.oneVanPerDay && Object.entries(day).some(([tour, n]) => tour !== tourId && n > 0)) return 0;
+  return Math.max(0, cfg.vanSeats - used);
+}

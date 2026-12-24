@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book & Pay Online | Marian Adventure Tours</title>
+<meta name="description" content="Book a small group tour to Banff, Lake Louise, Jasper or Waterton online. Pick your tour, pickup city and date, see free seats and pay securely by card.">
+<link rel="canonical" href="https://marianadventuretours.com/book.html">
+<meta property="og:title" content="Book & Pay Online | Marian Adventure Tours">
+<meta property="og:image" content="https://marianadventuretours.com/IMG_0960.JPG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18276715495"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18276715495');
+</script>
+<style>
+:root{--ink:#070f0b;--deep:#0c1912;--forest:#13241a;--pine:#1b3324;--gold:#c9a84c;--gold-lt:#e3c46a;--cream:#f4efe6;--mute:rgba(244,239,230,.66);--line:rgba(201,168,76,.22);--warn:#f0b25a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--ink);color:var(--cream);font:16px/1.6 'Jost',system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+body:not(.ua-mode) .ua{display:none}body.ua-mode .en{display:none}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.08}
+h1 i{color:var(--gold-lt)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font:600 1rem 'Jost';cursor:pointer;border:1px solid transparent;transition:all .2s}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:var(--gold-lt)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.pv{background:var(--gold);color:var(--ink);font-size:13px;text-align:center;padding:7px 12px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,15,11,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px}.logo img{width:58px;height:42px;object-fit:contain}
+.logo b{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;line-height:1}.logo small{display:block;font-size:.7rem;color:var(--gold)}
+.nav .back{margin-left:auto;color:var(--mute);font-size:.95rem}.nav .back:hover{color:var(--cream)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;font:600 13px 'Jost';padding:6px 12px;border-radius:999px;color:var(--mute);cursor:pointer;min-height:32px}
+.lang button.active{background:var(--gold);color:var(--ink)}
+@media(max-width:560px){.nav .back{display:none}.lang{margin-left:auto}}
+.head{position:relative;padding:64px 0 40px;overflow:hidden}
+.head::before{content:'';position:absolute;inset:0;background:url(img/lakelouise1.jpg) center 40%/cover;opacity:.28}
+.head::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--ink),rgba(7,15,11,.4))}
+.head .wrap{position:relative}
+.head h1{font-size:clamp(2.3rem,5vw,3.8rem)}
+.head p{color:var(--mute);max-width:620px;margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:36px;align-items:start;padding:20px 20px 90px}
+@media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr)}}
+.step{border:1px solid var(--line);border-radius:20px;padding:22px;background:rgba(255,255,255,.02);margin-bottom:18px}
+.step h2{font-size:1.65rem;display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.step h2 .n{font:600 .8rem 'Jost';color:var(--ink);background:var(--gold);width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(-3px)}
+.tours{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tcard{position:relative;border:1px solid rgba(244,239,230,.16);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;background:var(--deep);color:var(--cream);font:inherit;padding:0;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.tcard .ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transition:opacity .2s}
+.tcard::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(7,15,11,.95),rgba(7,15,11,.1))}
+.tcard .tx{position:relative;z-index:1;padding:14px}
+.tcard b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;display:block;line-height:1.1}
+.tcard small{color:var(--mute);font-size:.84rem}
+.tcard[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.tcard[aria-pressed=true] .ph{opacity:.75}
+.tcard:hover .ph{opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(244,239,230,.2);border-radius:999px;padding:9px 16px;background:none;color:var(--cream);font:500 .95rem 'Jost';cursor:pointer;min-height:44px}
+.chip span.p{color:var(--gold-lt);margin-left:6px}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}.chip[aria-pressed=true] span.p{color:var(--ink)}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-top h3{font-size:1.45rem}
+.cal-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold);font-size:1.2rem;cursor:pointer}
+.cal-nav[disabled]{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dow{text-align:center;font-size:.75rem;color:var(--mute);padding-bottom:2px}
+.day{aspect-ratio:1/1;min-height:44px;border-radius:12px;border:1px solid transparent;background:none;color:rgba(244,239,230,.28);font:500 .95rem 'Jost';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
+.day small{font-size:.62rem;line-height:1.1;font-weight:500}
+.day.on{border-color:rgba(201,168,76,.55);color:var(--cream);cursor:pointer;background:rgba(201,168,76,.07)}
+.day.on small{color:var(--gold-lt)}
+.day.on.low small{color:var(--warn)}
+.day.on:hover{background:rgba(201,168,76,.18)}
+.day.full{color:rgba(244,239,230,.4);text-decoration:line-through}.day.full small{text-decoration:none}
+.day.sel{background:var(--gold);border-color:var(--gold);color:var(--ink)}.day.sel small{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.82rem;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.empty{color:var(--mute);border:1px dashed var(--line);border-radius:14px;padding:18px;line-height:1.55}
+.empty a{color:var(--gold-lt);font-weight:600}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold);font-size:1.4rem;cursor:pointer}
+.stepper button[disabled]{opacity:.3;cursor:default}
+.stepper output{font-family:'Cormorant Garamond',serif;font-size:2.2rem;min-width:44px;text-align:center}
+.hint{color:var(--mute);font-size:.88rem;margin-top:8px}
+.sum{position:sticky;top:86px;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--forest)}
+.sum h2{font-size:1.7rem;margin-bottom:12px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:.95rem}
+.sum dt{color:var(--mute)}.sum dd{text-align:right}
+.sum .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin:16px 0 4px;padding-top:14px}
+.sum .total b{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-lt);font-weight:600}
+.sum .note{font-size:.84rem;color:var(--mute);margin-bottom:16px}
+.sum .btn{width:100%}
+.sum .err{color:#ff9b8a;font-size:.9rem;min-height:1.2em;margin-top:10px}
+.sum .secure{font-size:.8rem;color:var(--mute);margin-top:10px;text-align:center}
+.sum .alt{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-size:.9rem;color:var(--mute)}
+.sum .alt a{color:var(--gold-lt);font-weight:600}
+.banner{border:1px solid var(--warn);color:var(--cream);background:rgba(240,178,90,.08);border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:.95rem}
+.banner[hidden]{display:none}
+footer{padding:36px 0 60px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+@media(max-width:940px){.sum{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="img/logo.png" alt=""><span><b>Marian Adventure</b><small>Canadian Rockies Tours</small></span></a>
+    <a class="back" href="/"><span class="en">← Back to the main page</span><span class="ua">← На головну</span></a>
+    <div class="lang"><button data-lang="en" onclick="setLang('en')">EN</button><button data-lang="ua" onclick="setLang('ua')">УКР</button></div>
+  </div>
+</header>
+
+<section class="head">
+  <div class="wrap">
+    <h1><span class="en">Book your tour <i>online</i></span><span class="ua">Забронюйте тур <i>онлайн</i></span></h1>
+    <p><span class="en">Pick a tour, your pickup city and a date, see how many seats are left, and pay securely by card. Small groups, up to 13 guests.</span><span class="ua">Виберіть тур, місто забору й дату, подивіться, скільки місць лишилось, і оплатіть карткою. Малі групи, до 13 гостей.</span></p>
+  </div>
+</section>
+
+<main class="wrap layout" id="booking">
+  <div>
+    <div class="banner" id="msg" role="status" hidden></div>
+
+    <section class="step">
+      <h2><span class="n">1</span><span class="en">Tour</span><span class="ua">Тур</span></h2>
+      <div class="tours" id="tours"></div>
+    </section>
+
+    <section class="step">
+      <h2><span class="n">2</span><span class="en">Pickup city</span><span class="ua">Місто забору</span></h2>
+      <div class="chips" id="cities"></div>
+      <p class="hint"><span class="en">Hotel pickup in your city is included. You add the hotel or address on the payment page.</span><span class="ua">Забір із готелю у вашому місті включено. Готель чи адресу ви вкажете на сторінці оплати.</span></p>
+    </section>
+
+    <section class="step">
+      <h2><span class="n">3</span><span class="en">Date</span><span class="ua">Дата</span></h2>
+      <div id="calendar"></div>
+    </section>
+
+    <section class="step">
+      <h2><span class="n">4</span><span class="en">Guests</span><span class="ua">Гості</span></h2>
+      <div class="stepper">
+        <button type="button" id="gMinus" aria-label="Fewer guests">−</button>
+        <output id="guests" aria-live="polite">2</output>
+        <button type="button" id="gPlus" aria-label="More guests">+</button>
+      </div>
+      <p class="hint" id="gHint"></p>
+    </section>
+  </div>
+
+  <aside class="sum" aria-live="polite">
+    <h2><span class="en">Your booking</span><span class="ua">Ваше бронювання</span></h2>
+    <dl id="sumList"></dl>
+    <div class="total"><span><span class="en">Total</span><span class="ua">Разом</span></span><b id="sumTotal">—</b></div>
+    <p class="note" id="sumNote"></p>
+    <button class="btn btn-gold" id="payBtn" type="button" disabled></button>
+    <p class="err" id="payErr" role="alert"></p>
+    <p class="secure"><span class="en">🔒 Secure card payment by Stripe. Apple Pay and Google Pay work too. Have a promo code? Add it on the payment page.</span><span class="ua">🔒 Безпечна оплата карткою через Stripe. Працюють також Apple Pay і Google Pay. Маєте промокод? Введіть його на сторінці оплати.</span></p>
+    <div class="alt">
+      <span class="en">Private tour, a big group or a question? Write to us on <a href="https://wa.me/18259891322" target="_blank" rel="noopener">WhatsApp</a> or <a href="https://t.me/+18259891322" target="_blank" rel="noopener">Telegram</a>.</span>
+      <span class="ua">Приватний тур, велика група чи запитання? Пишіть у <a href="https://wa.me/18259891322" target="_blank" rel="noopener">WhatsApp</a> або <a href="https://t.me/+18259891322" target="_blank" rel="noopener">Telegram</a>.</span>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Marian Adventure Tours · Alberta, Canada</span>
+    <span><a href="tel:+18259891322">+1 (825) 989-1322</a> · <a href="mailto:marianadventuretours@gmail.com">marianadventuretours@gmail.com</a></span>
+  </div>
+</footer>
+
+<!-- Netlify Forms: paid booking emails (sent by the booking webhook after a Stripe payment) -->
+<form name="paid-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="tour"><input name="date"><input name="pickup_city"><input name="guests"><input name="paid">
+  <input name="lead_guest"><input name="email"><input name="phone"><input name="hotel_or_address">
+  <input name="site_language"><input name="stripe_payment"><input name="test_mode"><input name="bot-field">
+</form>
+<script src="book.js"></script>
+<script src="chat-widget.js" defer></script>
+</body>
+</html>

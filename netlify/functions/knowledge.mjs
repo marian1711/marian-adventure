@@ -20,7 +20,8 @@ CONTACTS AND BOOKING
 - Phone: +1 (825) 989-1322
 - Email: marianadventuretours@gmail.com
 - Instagram: @marianadventuretours (https://www.instagram.com/marianadventuretours/)
-- How to book: fill in the booking form on any tour page (name, tour, date, number of guests) and send it by WhatsApp, Telegram or email, or write to us directly. We reply fast. A booking is confirmed only when the team replies.
+- How to book a group tour online: https://marianadventuretours.com/book.html. Pick the tour, pickup city, date and number of guests, see how many seats are left, and pay by card (Stripe, Apple Pay, Google Pay). The booking is confirmed when the payment goes through, and the customer gets an email receipt. A promo code can be entered on the payment page.
+- Other ways to book: the booking form on any tour page sent by WhatsApp, Telegram or email, or write to us directly. Private tours are booked this way. A booking made by message is confirmed when the team replies.
 - Website: https://marianadventuretours.com
 
 SEASON STATUS (as of winter 2026-2027)

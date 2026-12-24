@@ -76,7 +76,8 @@
         '<a class="bk-send bk-wa" data-ch="wa" href="https://wa.me/' + PHONE + '" target="_blank" rel="noopener">WhatsApp</a>' +
         '<a class="bk-send bk-tg" data-ch="tg" href="https://t.me/+' + PHONE + '" target="_blank" rel="noopener">Telegram</a>' +
         '<a class="bk-send bk-em" data-ch="em" href="mailto:' + EMAIL + '">Email</a>' +
-      '</div>';
+      '</div>' +
+      '<a class="bk-pay" data-out="pay" href="book.html">' + both('Book & pay online by card →', 'Забронювати й оплатити карткою онлайн →') + '</a>';
     var f = function (k) { return el.querySelector('[data-f="' + k + '"]'); };
     var ids = el.dataset.id || ('bk' + Math.random().toString(36).slice(2, 6));
     el.querySelectorAll('[data-f]').forEach(function (i) { i.id = ids + '-' + i.dataset.f; });
@@ -103,11 +104,17 @@
           '<span class="bk-note">' + (ua ? 'Будь-який день, ваш маршрут' : 'Any day, your own route') + '</span>';
       }
       el.querySelector('[data-out="sum"]').innerHTML = s;
+      // online booking page link, prefilled with this choice (group tours only)
+      var pay = el.querySelector('[data-out="pay"]');
+      pay.hidden = !t.prices;
+      var q = 'tour=' + t.id + '&city=' + encodeURIComponent(c) + '&guests=' + g + (f('date').value ? '&date=' + f('date').value : '');
+      pay.href = 'book.html?' + q;
     }
     el._update = update;
     f('tour').addEventListener('change', function () { fillCities(); update(); });
     f('city').addEventListener('change', update);
     f('guests').addEventListener('change', update);
+    f('date').addEventListener('change', update);
     fillCities(); update();
 
     el.querySelectorAll('.bk-send').forEach(function (a) {
