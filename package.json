@@ -1,0 +1,7 @@
+{
+  "name": "marian-adventure-site",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

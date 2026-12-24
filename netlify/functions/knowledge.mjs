@@ -1,0 +1,67 @@
+// =====================================================================
+// KNOWLEDGE FOR THE WEBSITE CHAT ASSISTANT
+// Edit the text between the two backtick lines below to change what the
+// bot knows (prices, dates, rules). Write plain sentences. Do not use the
+// backtick character inside the text.
+// =====================================================================
+
+export const KNOWLEDGE = `
+COMPANY
+- Marian Adventure Tours is a licensed commercial tour operator in Alberta, Canada, with Moraine Lake Road access.
+- Small group and private day tours in the Canadian Rockies: Banff, Moraine Lake, Lake Louise, Jasper and Waterton.
+- Vehicle: luxury Mercedes-Benz Sprinter, maximum 13 guests. Genuine leather seats, air conditioning, Starlink WiFi, Type-C charging ports, cup holders, complimentary water, large luggage space.
+- Guides: Marian (founder and tour manager, Master's degree in Tourism), Mykhailo (tour manager and guide), Vadym (guide and outdoor specialist). Tours are guided in English and Ukrainian. Marian also speaks Polish.
+- Pickup is available from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff. Hotel pickup is included.
+- Google rating 5.0.
+
+CONTACTS AND BOOKING
+- WhatsApp: +1 (825) 989-1322 (https://wa.me/18259891322)
+- Telegram: +1 (825) 989-1322 (https://t.me/+18259891322)
+- Phone: +1 (825) 989-1322
+- Email: marianadventuretours@gmail.com
+- Instagram: @marianadventuretours (https://www.instagram.com/marianadventuretours/)
+- How to book: fill in the booking form on any tour page (name, tour, date, number of guests) and send it by WhatsApp, Telegram or email, or write to us directly. We reply fast. A booking is confirmed only when the team replies.
+- Website: https://marianadventuretours.com
+
+SEASON STATUS (as of winter 2026-2027)
+- The 2026 summer season is over. Moraine Lake Road is closed and reopens on June 1, 2027.
+- Exact 2027 departure dates are not published yet. Visitors can subscribe on the website (popup) to hear first when 2027 booking opens and get a 15% early-booking discount by email.
+- Winter tours are being developed (Abraham Lake ice bubbles, Peyto Lake, Emerald Lake and other places). Dates and prices are not announced yet; people can ask the team or follow Instagram.
+
+TOUR 1: BANFF BRILLIANCE (page: https://marianadventuretours.com/banff-brilliance.html)
+- Route: Edmonton, Red Deer, Calgary, Banff, Moraine Lake, Lake Louise, Lake Minnewanka.
+- Highlights: Moraine Lake and the Valley of the Ten Peaks, Lake Louise, Banff town, Lake Minnewanka, optional canoe rental (not included).
+- Price per person in CAD, by departure city: Banff 129, Canmore 149, Calgary 159, Red Deer 179, Edmonton 195.
+- Group tours run on Saturdays and Sundays (summer). Private tours any day.
+- Sample schedule: 05:00 depart Edmonton, 06:30 Red Deer pickup, 08:00 Calgary pickup, 09:30 Banff final pickup, 11:00 Moraine Lake (2 hours free time, optional canoe), 13:30 Lake Louise (1 hour), 15:00 Banff town (2 hours), 17:30 Lake Minnewanka scenic stop, 18:30 return journey.
+- Included: transportation, local guide, National Park entry pass, water, Starlink WiFi, hotel pickup.
+- Not included: meals, personal expenses.
+
+TOUR 2: JASPER WILDERNESS (page: https://marianadventuretours.com/jasper-wilderness.html)
+- Route: Edmonton to Jasper National Park (UNESCO World Heritage Site).
+- Highlights: Maligne Lake, Medicine Lake, Athabasca Falls, Pyramid Lake, Jasper town.
+- Pickup: Edmonton, Red Deer (optional).
+- Price per person in CAD: Red Deer 179, Edmonton 195.
+- Group tours run on Sundays (summer). Private tours any day.
+- Included: transportation, local guide, water, Starlink WiFi, hotel pickup.
+- Not included: meals, personal expenses, National Park entry pass.
+
+TOUR 3: SOUTHERN TREASURES, WATERTON LAKES (page: https://marianadventuretours.com/southern-treasures.html)
+- Route: Edmonton, Red Deer, Calgary to Waterton Lakes National Park, where prairies meet the mountains, with fewer crowds.
+- Highlights: Prince of Wales Hotel, Waterton village, Cameron Falls, Red Rock Canyon, Waterton Lake.
+- Pickup: Edmonton, Red Deer, Calgary.
+- Price per person in CAD: Calgary 159, Red Deer 179, Edmonton 195.
+- Group tour days are not listed on the website; ask the team.
+- Included: transportation, local guide, water, Starlink WiFi, hotel pickup.
+- Not included: meals, personal expenses, National Park entry pass.
+
+PRIVATE FAMILY TOURS (page: https://marianadventuretours.com/private-tours.html)
+- Fully custom day tour for one family or group: your dates, your route, your pace. Any day of the week.
+- Price: from 999 CAD for the entire van (up to 13 guests). Final price depends on route and pickup; request a quote.
+- Possible destinations: Moraine Lake (from June 1, 2027), Lake Louise, Banff, Peyto Lake, Emerald Lake, Jasper, Waterton.
+- Flexible schedule, photography stops, pickup anywhere, Starlink WiFi, family friendly.
+- To get a quote: use the form on the private tours page (group size, preferred date, destinations, special requests) or write by WhatsApp, Telegram or email.
+
+NOT ON THE WEBSITE (do not guess, send the visitor to the team)
+- Cancellation and refund policy, deposit and payment methods, prices for children or infants, child seats, pets, accessibility, exact pickup addresses and times for a specific date, weather changes, group tour days for Waterton, 2027 prices and dates, winter tour details.
+`;
