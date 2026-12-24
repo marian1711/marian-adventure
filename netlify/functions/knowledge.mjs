@@ -10,7 +10,7 @@ COMPANY
 - Marian Adventure Tours is a licensed commercial tour operator in Alberta, Canada, with Moraine Lake Road access.
 - Small group and private day tours in the Canadian Rockies: Banff, Moraine Lake, Lake Louise, Jasper and Waterton.
 - Vehicle: luxury Mercedes-Benz Sprinter, maximum 13 guests. Genuine leather seats, air conditioning, Starlink WiFi, Type-C charging ports, cup holders, complimentary water, large luggage space.
-- Guides: Marian (founder and tour manager, Master's degree in Tourism), Mykhailo (tour manager and guide), Vadym (guide and outdoor specialist). Tours are guided in English and Ukrainian. Marian also speaks Polish.
+- Guides: Marian (founder and tour manager, Master's degree in Tourism), Mykhailo (tour manager and guide), Vadym (guide and outdoor specialist). Tours are guided in English and Ukrainian.
 - Pickup is available from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff. Hotel pickup is included.
 - Google rating 5.0.
 

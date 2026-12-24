@@ -1,4 +1,4 @@
-/* Marian Adventure Tours: website chat assistant (EN / UA)
+/* Marian Adventure Tours: website chat assistant (Ukrainian / English only)
    Talks to /api/chat (Netlify Function). If the AI is not set up or fails,
    it answers common questions from the built-in FAQ below. */
 (function () {
@@ -42,13 +42,13 @@
 
   /* ---------- Built-in FAQ (used only when the AI is unavailable) ---------- */
   var FAQ = [
-    { k: ['price', 'cost', 'how much', 'ціна', 'ціни', 'вартість', 'скільки', 'коштує', 'cena', 'ile'],
+    { k: ['price', 'cost', 'how much', 'ціна', 'ціни', 'вартість', 'скільки', 'коштує'],
       en: 'Prices per person (CAD):\nBanff Brilliance: Banff 129, Canmore 149, Calgary 159, Red Deer 179, Edmonton 195.\nJasper Wilderness: Red Deer 179, Edmonton 195.\nSouthern Treasures (Waterton): Calgary 159, Red Deer 179, Edmonton 195.\nPrivate tour: from 999 for the whole van (up to 13 guests).',
       ua: 'Ціни з особи (CAD):\nBanff Brilliance: Банф 129, Кенмор 149, Калгарі 159, Ред Дір 179, Едмонтон 195.\nJasper Wilderness: Ред Дір 179, Едмонтон 195.\nSouthern Treasures (Вотертон): Калгарі 159, Ред Дір 179, Едмонтон 195.\nПриватний тур: від 999 за весь ван (до 13 гостей).' },
     { k: ['pickup', 'pick up', 'from where', 'hotel', 'забір', 'забирає', 'звідки', 'готел', 'відправлен'],
       en: 'We pick up from Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Jasper tours leave from Edmonton or Red Deer, Waterton tours from Edmonton, Red Deer or Calgary.',
       ua: 'Забираємо з Едмонтона, Ред Діру, Калгарі, Кенмору та Банфу, зокрема з готелю. Тур у Джаспер — з Едмонтона або Ред Діру, у Вотертон — з Едмонтона, Ред Діру чи Калгарі.' },
-    { k: ['book', 'reserv', 'брон', 'замов', 'rezerw'],
+    { k: ['book', 'reserv', 'брон', 'замов'],
       en: 'To book, fill in the form on the tour page and send it via WhatsApp, Telegram or email, or write to us directly at ' + PHONE + '. We confirm every booking personally.',
       ua: 'Щоб забронювати, заповніть форму на сторінці туру і надішліть її через WhatsApp, Telegram чи email, або напишіть нам напряму ' + PHONE + '. Кожне бронювання ми підтверджуємо особисто.' },
     { k: ['private', 'family', 'приват', 'сімей', 'родин', 'індивідуал'],
@@ -220,7 +220,7 @@
     fetch(API, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messages: history })
+      body: JSON.stringify({ messages: history, lang: lang() })
     }).then(function (res) {
       if (res.status === 429) { finish(T[lang()].busy, false); return; }
       if (!res.ok || !res.body) { fallback(); return; }

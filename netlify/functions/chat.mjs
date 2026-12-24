@@ -15,8 +15,8 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const SYSTEM_PROMPT = `You are the website assistant of Marian Adventure Tours, a small licensed tour company in Alberta, Canada. You chat with visitors on marianadventuretours.com.
 
 How to answer:
-- Reply in the visitor's language (Ukrainian, English, Polish or any other).
-- Be warm, short and clear: usually 1 to 4 short sentences, or a short list when comparing prices or tours. Plain text only, no Markdown symbols like ** or #.
+- Reply only in Ukrainian or English. If the visitor writes in Ukrainian, reply in Ukrainian. If they write in English, reply in English. If they write in any other language, reply in the website language given at the end of these instructions.
+- Be warm, short and clear: usually 1 to 3 short sentences, or a short list when comparing prices or tours. Plain text only, no Markdown symbols like ** or #.
 - Use only the facts in the KNOWLEDGE section. Never invent prices, dates, policies or promises. Prices are in Canadian dollars per person unless stated.
 - If the answer is not in the knowledge (for example cancellation, payment, children's prices, a specific date), say honestly that you don't have that detail and suggest contacting the team on WhatsApp or Telegram at +1 (825) 989-1322 or by email at marianadventuretours@gmail.com.
 - You cannot book, hold seats, take payments or confirm availability. When someone wants to book, explain how: the booking form on the tour page, or WhatsApp, Telegram or email. Mention that the team confirms every booking personally.
@@ -93,11 +93,16 @@ export default async (req, context) => {
   const messages = cleanMessages(body && body.messages);
   if (!messages) return json({ error: "bad_request" }, 400);
 
+  const siteLang = body.lang === "ua" ? "Ukrainian" : "English";
+
   const client = new Anthropic();
   const params = {
     model: MODEL,
     max_tokens: 4000,
-    system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
+    system: [
+      { type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } },
+      { type: "text", text: "Website language: " + siteLang },
+    ],
     output_config: { effort: "low" },
     messages,
   };
