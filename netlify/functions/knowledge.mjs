@@ -31,11 +31,11 @@ SEASON STATUS (as of winter 2026-2027)
 - Winter tours are being developed (Abraham Lake ice bubbles, Peyto Lake, Emerald Lake and other places). Dates and prices are not announced yet; people can ask the team or follow Instagram.
 
 TOUR 1: BANFF BRILLIANCE (page: https://marianadventuretours.com/banff-brilliance.html)
-- Route: Edmonton, Red Deer, Calgary, Banff, Moraine Lake, Lake Louise, Lake Minnewanka.
+- Route: Calgary, Canmore, Banff, Moraine Lake, Lake Louise, Lake Minnewanka. No pickup from Edmonton or Red Deer for this tour.
 - Highlights: Moraine Lake and the Valley of the Ten Peaks, Lake Louise, Banff town, Lake Minnewanka, optional canoe rental (not included).
-- Price per person in CAD, by departure city: Banff 129, Canmore 149, Calgary 159, Red Deer 179, Edmonton 195.
+- Price per person in CAD, by departure city: Banff 129, Canmore 149, Calgary 159.
 - Group tours run on Saturdays and Sundays (summer). Private tours any day.
-- Sample schedule: 05:00 depart Edmonton, 06:30 Red Deer pickup, 08:00 Calgary pickup, 09:30 Banff final pickup, 11:00 Moraine Lake (2 hours free time, optional canoe), 13:30 Lake Louise (1 hour), 15:00 Banff town (2 hours), 17:30 Lake Minnewanka scenic stop, 18:30 return journey.
+- Sample schedule: 06:00 Calgary pickup (Four Points Calgary Airport 06:00, Ramada Plaza Downtown 06:15), 07:20 Canmore Visitor Information Centre, 07:50 Banff Train Station, 11:00 Moraine Lake (2 hours free time, optional canoe), 13:30 Lake Louise (1 hour), 15:00 Banff town (2 hours), 17:30 Lake Minnewanka scenic stop, 18:30 return journey.
 - Included: transportation, local guide, National Park entry pass, water, Starlink WiFi, hotel pickup.
 - Not included: meals, personal expenses.
 
