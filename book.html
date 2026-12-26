@@ -90,6 +90,14 @@ h1 i{color:var(--gold-lt)}
 .stepper button[disabled]{opacity:.3;cursor:default}
 .stepper output{font-family:'Cormorant Garamond',serif;font-size:2.2rem;min-width:44px;text-align:center}
 .hint{color:var(--mute);font-size:.88rem;margin-top:8px}
+.sub{font:500 1rem 'Jost',sans-serif;color:var(--cream);margin:20px 0 10px}
+.points{display:grid;gap:8px;margin-top:12px}
+.point{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.point[aria-pressed=true]{border-color:var(--gold);background:rgba(201,168,76,.1)}
+.point .tm{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold-lt);min-width:58px}
+.point .nm{flex:1}
+.point .nm small{display:block;color:var(--mute);font-size:.8rem}
+.point a{color:var(--gold-lt);font-weight:600;font-size:.85rem;white-space:nowrap}
 .sum{position:sticky;top:86px;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--forest)}
 .sum h2{font-size:1.7rem;margin-bottom:12px}
 .sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:.95rem}
@@ -138,7 +146,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
     <section class="step">
       <h2><span class="n">2</span><span class="en">Pickup city</span><span class="ua">Місто забору</span></h2>
       <div class="chips" id="cities"></div>
-      <p class="hint"><span class="en">Hotel pickup in your city is included. You add the hotel or address on the payment page.</span><span class="ua">Забір із готелю у вашому місті включено. Готель чи адресу ви вкажете на сторінці оплати.</span></p>
+      <div class="points" id="points"></div>
+      <p class="hint"><span class="en">We pick you up and drop you off at the same point.</span><span class="ua">Забираємо й привозимо назад в ту саму точку.</span></p>
     </section>
 
     <section class="step">
@@ -154,6 +163,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
         <button type="button" id="gPlus" aria-label="More guests">+</button>
       </div>
       <p class="hint" id="gHint"></p>
+      <h3 class="sub"><span class="en">Children under 14 (10% off)</span><span class="ua">Діти до 14 років (знижка 10%)</span></h3>
+      <div class="stepper">
+        <button type="button" id="cMinus" aria-label="Fewer children">−</button>
+        <output id="children" aria-live="polite">0</output>
+        <button type="button" id="cPlus" aria-label="More children">+</button>
+      </div>
+      <p class="hint"><span class="en">Included in the number of guests above. We check the child's age at pickup. We do not provide car seats or boosters, so please bring your own if your child needs one.</span><span class="ua">Входять у кількість гостей вище. Вік дитини перевіряємо на місці забору. Автокрісел і бустерів ми не надаємо, тож за потреби візьміть власне.</span></p>
     </section>
   </div>
 
@@ -182,6 +198,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 <!-- Netlify Forms: paid booking emails (sent by the booking webhook after a Stripe payment) -->
 <form name="paid-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="tour"><input name="date"><input name="pickup_city"><input name="guests"><input name="paid">
+  <input name="children_under_14"><input name="pickup_point">
   <input name="lead_guest"><input name="email"><input name="phone"><input name="hotel_or_address">
   <input name="site_language"><input name="stripe_payment"><input name="test_mode"><input name="bot-field">
 </form>

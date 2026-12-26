@@ -21,6 +21,7 @@ CONTACTS AND BOOKING
 - Email: marianadventuretours@gmail.com
 - Instagram: @marianadventuretours (https://www.instagram.com/marianadventuretours/)
 - How to book a group tour online: https://marianadventuretours.com/book.html. Pick the tour, pickup city, date and number of guests, see how many seats are left, and pay by card (Stripe, Apple Pay, Google Pay). The booking is confirmed when the payment goes through, and the customer gets an email receipt. A promo code can be entered on the payment page.
+- Online booking details: children under 14 get 10% off (the age is checked at pickup). Car seats and boosters are not provided; guests bring their own if a child needs one. Pickup and drop-off points for Banff Brilliance booked online: Calgary, Four Points by Sheraton Calgary Airport at 06:00 or Ramada Plaza by Wyndham Calgary Downtown at 06:15; Canmore Visitor Information Centre; Banff Train Station. The booking page shows each point with a Google Maps link.
 - Other ways to book: the booking form on any tour page sent by WhatsApp, Telegram or email, or write to us directly. Private tours are booked this way. A booking made by message is confirmed when the team replies.
 - Website: https://marianadventuretours.com
 
@@ -64,5 +65,5 @@ PRIVATE FAMILY TOURS (page: https://marianadventuretours.com/private-tours.html)
 - To get a quote: use the form on the private tours page (group size, preferred date, destinations, special requests) or write by WhatsApp, Telegram or email.
 
 NOT ON THE WEBSITE (do not guess, send the visitor to the team)
-- Cancellation and refund policy, deposit and payment methods, prices for children or infants, child seats, pets, accessibility, exact pickup addresses and times for a specific date, weather changes, group tour days for Waterton, 2027 prices and dates, winter tour details.
+- Cancellation and refund policy, deposit and payment methods, prices for infants, pets, accessibility, exact pickup addresses and times for a specific date, weather changes, group tour days for Waterton, 2027 prices and dates, winter tour details.
 `;

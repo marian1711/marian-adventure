@@ -3,7 +3,7 @@
 // Runs as a Netlify Function at /api/booking/checkout
 // Needs STRIPE_SECRET_KEY in Netlify.
 
-import { BOOKING, tourDates, seatsTaken, seatsLeft, stripe, stripeKey, json } from "../lib/booking.mjs";
+import { BOOKING, tourDates, seatsTaken, seatsLeft, stripe, stripeKey, childCents, pickupPoint, json } from "../lib/booking.mjs";
 
 const hits = new Map();
 function rateLimited(ip) {
@@ -42,6 +42,8 @@ export default async (req, context) => {
   const city = String(body.city || "");
   const date = String(body.date || "");
   const guests = Math.floor(Number(body.guests));
+  const children = Math.floor(Number(body.children || 0));
+  const pointId = String(body.point || "");
   const lang = body.lang === "ua" ? "ua" : "en";
 
   const tour = BOOKING.tours[tourId];
@@ -50,14 +52,31 @@ export default async (req, context) => {
   if (!price) return json({ error: "bad_city" }, 400);
   if (!tourDates(tourId).includes(date)) return json({ error: "bad_date" }, 400);
   if (!(guests >= 1 && guests <= BOOKING.vanSeats)) return json({ error: "bad_guests" }, 400);
+  if (!(children >= 0 && children <= guests)) return json({ error: "bad_children" }, 400);
+  const hasPoints = ((BOOKING.pickupPoints || {})[city] || []).length > 0;
+  const point = pickupPoint(city, pointId);
+  if (hasPoints && !point) return json({ error: "bad_point" }, 400);
+  const adults = guests - children;
 
   try {
     const left = seatsLeft(await seatsTaken({ fresh: true }), date, tourId);
     if (guests > left) return json({ error: "sold_out", left }, 409);
 
-    const meta = { mat_booking: "1", tour: tourId, date, city, guests: String(guests), lang };
-    const summary = `${tour.name} · ${date} · ${city} pickup · ${guests} ${guests === 1 ? "guest" : "guests"}`;
-    const back = `${site}/book.html?tour=${encodeURIComponent(tourId)}&city=${encodeURIComponent(city)}&date=${date}&guests=${guests}`;
+    const pointText = point ? `${point.name}${point.time ? ", " + point.time : ""}` : `${city}`;
+    const meta = { mat_booking: "1", tour: tourId, date, city, guests: String(guests), children: String(children), point: point ? point.id : "", lang };
+    const summary = `${tour.name} · ${date} · ${pointText} · ${guests} ${guests === 1 ? "guest" : "guests"}${children ? ` (${children} under ${BOOKING.childUnderAge})` : ""}`;
+    const back = `${site}/book.html?tour=${encodeURIComponent(tourId)}&city=${encodeURIComponent(city)}&date=${date}&guests=${guests}&children=${children}${point ? "&point=" + encodeURIComponent(point.id) : ""}`;
+    const product = (who) => ({
+      name: `${tour.name} — ${niceDate(date)}${who}`,
+      description: `Small group day tour · Pickup and drop-off: ${pointText} · ${tour.parkPass ? "National park pass included" : "National park pass not included"}`,
+    });
+    const lineItems = {};
+    let n = 0;
+    if (adults > 0) lineItems[n++] = { quantity: adults, price_data: { currency: "cad", unit_amount: price * 100, product_data: product("") } };
+    if (children > 0) lineItems[n++] = {
+      quantity: children,
+      price_data: { currency: "cad", unit_amount: childCents(price), product_data: product(` · Child under ${BOOKING.childUnderAge} (${BOOKING.childDiscountPercent}% off)`) },
+    };
     const params = {
       mode: "payment",
       locale: "auto",
@@ -65,23 +84,10 @@ export default async (req, context) => {
       expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       success_url: `${site}/booking-success.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: back + "&canceled=1",
-      line_items: {
-        0: {
-          quantity: guests,
-          price_data: {
-            currency: "cad",
-            unit_amount: price * 100,
-            product_data: {
-              name: `${tour.name} — ${niceDate(date)}`,
-              description: `Small group day tour · Pickup: ${city} · ${tour.parkPass ? "National park pass included" : "National park pass not included"}`,
-            },
-          },
-        },
-      },
+      line_items: lineItems,
       phone_number_collection: { enabled: "true" },
       custom_fields: {
         0: { key: "leadname", label: { type: "custom", custom: "Lead guest full name" }, type: "text" },
-        1: { key: "pickup", label: { type: "custom", custom: "Hotel or pickup address (optional)" }, type: "text", optional: "true" },
       },
       metadata: meta,
       payment_intent_data: { description: summary, metadata: meta },

@@ -68,7 +68,9 @@ dt{color:var(--mute)}dd{text-align:right}
       '<p>' + both('Your payment went through and a receipt is on its way to your email. We will be in touch with your exact pickup time before the tour.',
         'Оплата пройшла, квитанція надійде вам на пошту. Перед туром ми напишемо вам точний час забору.') + '</p>' +
       '<dl><dt>' + both('Tour', 'Тур') + '</dt><dd>' + esc(b.tour) + '</dd><dt>' + both('Date', 'Дата') + '</dt><dd>' + date + '</dd>' +
-      '<dt>' + both('Pickup', 'Забір') + '</dt><dd>' + esc(b.city) + '</dd><dt>' + both('Guests', 'Гості') + '</dt><dd>' + esc(b.guests) + '</dd>' +
+      '<dt>' + both('Pickup', 'Забір') + '</dt><dd>' + (b.point ? esc(b.point.name) + (b.point.time ? ' · ' + esc(b.point.time) : '') +
+        (b.point.map && /^https:\/\/www\.google\.com\/maps\//.test(b.point.map) ? '<br><a href="' + esc(b.point.map) + '" target="_blank" rel="noopener">Google Maps ↗</a>' : '') : esc(b.city)) + '</dd>' +
+      '<dt>' + both('Guests', 'Гості') + '</dt><dd>' + esc(b.guests) + (b.children ? both(' (children under 14: ' + esc(b.children) + ')', ' (дітей до 14: ' + esc(b.children) + ')') : '') + '</dd>' +
       (b.amount ? '<dt>' + both('Paid', 'Оплачено') + '</dt><dd>$' + Number(b.amount).toFixed(2) + ' ' + esc(b.currency || 'CAD') + '</dd>' : '') + '</dl>' +
       '<p>' + contact + '</p><a class="btn" href="/">' + both('Back to the main page', 'На головну') + '</a>';
   }

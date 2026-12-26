@@ -15,7 +15,7 @@
   var WA = 'https://wa.me/18259891322';
 
   var data = null, preview = false;
-  var st = { tour: null, city: null, date: null, guests: 2, month: null };
+  var st = { tour: null, city: null, point: null, date: null, guests: 2, children: 0, month: null };
   var $ = function (id) { return document.getElementById(id); };
   function both(en, ua) { return '<span class="en">' + en + '</span><span class="ua">' + ua + '</span>'; }
   function ua() { return document.body.classList.contains('ua-mode'); }
@@ -75,7 +75,33 @@
         '<span class="p">$' + t.prices[c] + '</span></button>';
     }).join('');
     $('cities').querySelectorAll('[data-city]').forEach(function (b) {
-      b.addEventListener('click', function () { st.city = b.dataset.city; renderAll(); });
+      b.addEventListener('click', function () { st.city = b.dataset.city; st.point = null; renderAll(); });
+    });
+    renderPoints();
+  }
+
+  // Pickup and drop-off points of the chosen city
+  function points() { return (data && data.pickupPoints && data.pickupPoints[st.city]) || []; }
+  function point() {
+    var list = points();
+    for (var i = 0; i < list.length; i++) if (list[i].id === st.point) return list[i];
+    return null;
+  }
+  function timeText(p) { return p.time ? esc(p.time) : both('time by email', 'час на пошту'); }
+  function renderPoints() {
+    var list = points(), box = $('points');
+    if (!list.length) { box.innerHTML = ''; st.point = null; return; }
+    if (!point()) st.point = list[0].id;
+    box.innerHTML = list.map(function (p) {
+      return '<div class="point" role="button" tabindex="0" data-point="' + esc(p.id) + '" aria-pressed="' + (st.point === p.id) + '">' +
+        '<span class="tm">' + (p.time ? esc(p.time) : '—') + '</span><span class="nm">' + esc(p.name) +
+        (p.time ? '' : '<small>' + both('We email the exact time before the tour', 'Точний час надішлемо на пошту перед туром') + '</small>') + '</span>' +
+        '<a href="' + esc(p.map) + '" target="_blank" rel="noopener">' + both('Google Maps', 'Google Maps') + ' ↗</a></div>';
+    }).join('');
+    box.querySelectorAll('[data-point]').forEach(function (b) {
+      var pick = function (e) { if (e.target.closest('a')) return; st.point = b.dataset.point; renderAll(); };
+      b.addEventListener('click', pick);
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
     });
   }
 
@@ -139,6 +165,10 @@
     $('guests').textContent = st.guests;
     $('gMinus').disabled = st.guests <= 1;
     $('gPlus').disabled = st.guests >= max;
+    if (st.children > st.guests) st.children = st.guests;
+    $('children').textContent = st.children;
+    $('cMinus').disabled = st.children <= 0;
+    $('cPlus').disabled = st.children >= st.guests;
     $('gHint').innerHTML = st.date
       ? both(left(st.date) + ' seats left on this date. For more than 13 guests, write to us.', 'На цю дату лишилось місць: ' + left(st.date) + '. Якщо вас більше 13, напишіть нам.')
       : both('Up to 13 guests per van.', 'До 13 гостей в одному вані.');
@@ -147,20 +177,27 @@
   // ── Summary + pay ──
   function renderSummary() {
     var t = tour(), price = t && st.city ? t.prices[st.city] : 0;
+    var pct = (data && data.childDiscountPercent) || 0;
+    var kidPrice = Math.round(price * (100 - pct)) / 100;
+    var adults = st.guests - st.children;
+    var total = Math.round((adults * price + st.children * kidPrice) * 100) / 100;
+    var money = function (v) { return '$' + (v % 1 ? v.toFixed(2) : v); };
+    var pt = point();
     var row = function (en, ua, v) { return '<dt>' + both(en, ua) + '</dt><dd>' + v + '</dd>'; };
     var dash = '<span style="color:var(--mute)">—</span>';
     $('sumList').innerHTML =
       row('Tour', 'Тур', t ? esc(t.name) : dash) +
-      row('Pickup', 'Забір', st.city ? esc(st.city) : dash) +
+      row('Pickup', 'Забір', pt ? esc(pt.name) + ' · ' + timeText(pt) : (st.city ? esc(st.city) : dash)) +
       row('Date', 'Дата', st.date ? niceDate(st.date) : dash) +
-      row('Guests', 'Гості', price ? st.guests + ' × $' + price : st.guests);
-    var ready = t && price && st.date;
-    $('sumTotal').textContent = price ? '$' + price * st.guests + ' CAD' : '—';
+      row('Guests', 'Гості', price ? adults + ' × ' + money(price) : adults) +
+      (st.children ? row('Children', 'Діти', st.children + ' × ' + money(kidPrice)) : '');
+    var ready = t && price && st.date && (point() || !points().length);
+    $('sumTotal').textContent = price ? money(total) + ' CAD' : '—';
     $('sumNote').innerHTML = t ? (t.parkPass ? both('National park pass included. Meals not included.', 'Вхід у національний парк включено. Харчування не входить.')
       : both('National park pass and meals are not included.', 'Вхід у національний парк і харчування не входять.')) : '';
     var btn = $('payBtn');
     btn.disabled = !ready || !data.payments;
-    btn.innerHTML = ready ? both('Pay $' + price * st.guests + ' CAD by card', 'Оплатити $' + price * st.guests + ' CAD карткою')
+    btn.innerHTML = ready ? both('Pay ' + money(total) + ' CAD by card', 'Оплатити ' + money(total) + ' CAD карткою')
       : both('Choose a date to continue', 'Виберіть дату, щоб продовжити');
   }
 
@@ -169,7 +206,9 @@
     try {
       var q = new URLSearchParams();
       if (st.tour) q.set('tour', st.tour); if (st.city) q.set('city', st.city);
+      if (st.point) q.set('point', st.point);
       if (st.date) q.set('date', st.date); q.set('guests', st.guests);
+      if (st.children) q.set('children', st.children);
       history.replaceState(null, '', location.pathname + '?' + q.toString());
     } catch (e) {}
   }
@@ -190,7 +229,7 @@
     btn.innerHTML = both('Opening secure payment…', 'Відкриваємо оплату…');
     fetch('/api/booking/checkout', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ tour: st.tour, city: st.city, date: st.date, guests: st.guests, lang: ua() ? 'ua' : 'en' })
+      body: JSON.stringify({ tour: st.tour, city: st.city, point: st.point, date: st.date, guests: st.guests, children: st.children, lang: ua() ? 'ua' : 'en' })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.url) { location.href = res.j.url; return; }
@@ -217,6 +256,8 @@
     var t = q.get('tour');
     st.guests = Math.min(13, Math.max(1, parseInt(q.get('guests'), 10) || 2));
     if (q.get('city')) st.city = q.get('city');
+    if (q.get('point')) st.point = q.get('point');
+    st.children = Math.max(0, parseInt(q.get('children'), 10) || 0);
     selectTour(data.tours[t] ? t : Object.keys(data.tours)[0]);
     var dq = q.get('date');
     if (dq && tour().dates.indexOf(dq) >= 0 && left(dq) > 0) { st.date = dq; st.month = null; renderAll(); }
@@ -230,6 +271,8 @@
     setLang(l);
     $('gMinus').addEventListener('click', function () { st.guests = Math.max(1, st.guests - 1); renderGuests(); renderSummary(); });
     $('gPlus').addEventListener('click', function () { st.guests = Math.min(maxGuests(), st.guests + 1); renderGuests(); renderSummary(); });
+    $('cMinus').addEventListener('click', function () { st.children = Math.max(0, st.children - 1); renderGuests(); renderSummary(); });
+    $('cPlus').addEventListener('click', function () { st.children = Math.min(st.guests, st.children + 1); renderGuests(); renderSummary(); });
     $('payBtn').addEventListener('click', pay);
     fetch('/api/booking/availability', { headers: { accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })

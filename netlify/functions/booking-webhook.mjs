@@ -5,7 +5,7 @@
 // Needs STRIPE_WEBHOOK_SECRET (whsec_...) in Netlify.
 
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { BOOKING, stripe, webhookSecret, json } from "../lib/booking.mjs";
+import { BOOKING, stripe, webhookSecret, pickupPoint, json } from "../lib/booking.mjs";
 
 function validSignature(raw, header, secret) {
   if (!header || !secret) return false;
@@ -66,11 +66,12 @@ export default async (req) => {
     date: m.date,
     pickup_city: m.city,
     guests: m.guests,
+    children_under_14: m.children || "0",
+    pickup_point: (() => { const p = pickupPoint(m.city, m.point); return p ? `${p.name}${p.time ? " " + p.time : ""}` : ""; })(),
     paid: `${((s.amount_total || 0) / 100).toFixed(2)} ${(s.currency || "cad").toUpperCase()}`,
     lead_guest: field("leadname") || c.name || "",
     email: c.email || "",
     phone: c.phone || "",
-    hotel_or_address: field("pickup"),
     site_language: m.lang || "",
     stripe_payment: s.payment_intent || s.id,
     test_mode: s.livemode ? "no" : "yes (Stripe test payment)",

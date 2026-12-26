@@ -44,9 +44,33 @@ export const BOOKING = {
   // "2027-07-03": { banff: 4 },
   manualBookings: {},
 
+  // Children under this age get a discount (age is checked at pickup)
+  childUnderAge: 14,
+  childDiscountPercent: 10,
+
+  // Pickup and drop-off points for each pickup city (same place both ways).
+  // time: pickup time as "HH:MM"; leave "" and the page says the time comes by email.
+  // map: Google Maps link for the point.
+  pickupPoints: {
+    Calgary: [
+      { id: "fourpoints", name: "Four Points by Sheraton Calgary Airport", time: "06:00",
+        map: "https://www.google.com/maps/search/?api=1&query=Four%20Points%20by%20Sheraton%20Calgary%20Airport&query_place_id=ChIJFThUvdlkcVMRUGDP9TFfwEs" },
+      { id: "ramada", name: "Ramada Plaza by Wyndham Calgary Downtown", time: "06:15",
+        map: "https://www.google.com/maps/search/?api=1&query=Ramada%20Plaza%20by%20Wyndham%20Calgary%20Downtown&query_place_id=ChIJVyXskeNvcVMREQQ7YFx1qlQ" },
+    ],
+    Canmore: [
+      { id: "canmore-vic", name: "Canmore Visitor Information Centre", time: "",
+        map: "https://www.google.com/maps/search/?api=1&query=Travel%20Alberta%20Canmore%20Visitor%20Information%20Centre%2C%20Canmore%2C%20AB" },
+    ],
+    Banff: [
+      { id: "banff-station", name: "Banff Train Station", time: "",
+        map: "https://www.google.com/maps/search/?api=1&query=Banff%20Train%20Station&query_place_id=ChIJd53XrlrLcFMR8BwOrIRU1jM" },
+    ],
+  },
+
   // Short text shown on the Stripe payment page above the Pay button
   // (for example your cancellation rule). Leave empty to show nothing.
-  paymentNote: "Free cancellation up to 48 hours before the tour (full refund). If we cancel because of weather or a road closure, you get a full refund or a new date.",
+  paymentNote: "Free cancellation up to 48 hours before the tour (full refund). If we cancel because of weather or a road closure, you get a full refund or a new date. Children under 14 get 10% off; we check their age at pickup. We do not provide car seats or boosters, so please bring your own if your child needs one.",
 };
 
 // ---------------------------------------------------------------------
@@ -127,7 +151,21 @@ export function publicConfig(cfg = BOOKING) {
   for (const [id, t] of Object.entries(cfg.tours)) {
     tours[id] = { name: t.name, prices: t.prices, parkPass: t.parkPass, dates: tourDates(id, cfg) };
   }
-  return { vanSeats: cfg.vanSeats, oneVanPerDay: cfg.oneVanPerDay, seasonStart: cfg.seasonStart, seasonEnd: cfg.seasonEnd, tours };
+  return {
+    vanSeats: cfg.vanSeats, oneVanPerDay: cfg.oneVanPerDay, seasonStart: cfg.seasonStart, seasonEnd: cfg.seasonEnd, tours,
+    pickupPoints: cfg.pickupPoints || {}, childUnderAge: cfg.childUnderAge, childDiscountPercent: cfg.childDiscountPercent || 0,
+  };
+}
+
+// Price in cents for one child seat (adult price minus the child discount)
+export function childCents(price, cfg = BOOKING) {
+  return Math.round(price * 100 * (100 - (cfg.childDiscountPercent || 0)) / 100);
+}
+
+// The pickup point with this id in this city, or the first one there
+export function pickupPoint(city, id, cfg = BOOKING) {
+  const list = (cfg.pickupPoints || {})[city] || [];
+  return list.find((p) => p.id === id) || null;
 }
 
 // ── Stripe REST helpers (no extra packages needed) ──

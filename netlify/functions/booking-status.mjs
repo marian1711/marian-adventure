@@ -1,7 +1,7 @@
 // Online booking: tells the thank-you page whether a Stripe payment went through.
 // Runs as a Netlify Function at /api/booking/status?session_id=cs_...
 
-import { BOOKING, stripe, stripeKey, json } from "../lib/booking.mjs";
+import { BOOKING, stripe, stripeKey, pickupPoint, json } from "../lib/booking.mjs";
 
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("session_id") || "";
@@ -19,6 +19,8 @@ export default async (req) => {
       date: m.date,
       city: m.city,
       guests: Number(m.guests),
+      children: Number(m.children || 0),
+      point: (() => { const p = pickupPoint(m.city, m.point); return p ? { name: p.name, time: p.time, map: p.map } : null; })(),
       amount: (s.amount_total || 0) / 100,
       currency: (s.currency || "cad").toUpperCase(),
     });
