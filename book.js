@@ -229,7 +229,7 @@
     btn.innerHTML = both('Opening secure payment…', 'Відкриваємо оплату…');
     fetch('/api/booking/checkout', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ tour: st.tour, city: st.city, point: st.point, date: st.date, guests: st.guests, children: st.children, agree: $('agree').checked, lang: ua() ? 'ua' : 'en' })
+      body: JSON.stringify({ tour: st.tour, city: st.city, point: st.point, date: st.date, guests: st.guests, children: st.children, agree: $('agree').checked, photos: $('photos').checked, lang: ua() ? 'ua' : 'en' })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.url) { location.href = res.j.url; return; }
