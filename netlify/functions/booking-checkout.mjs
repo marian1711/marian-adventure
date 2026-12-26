@@ -3,7 +3,7 @@
 // Runs as a Netlify Function at /api/booking/checkout
 // Needs STRIPE_SECRET_KEY in Netlify.
 
-import { BOOKING, tourDates, seatsTaken, seatsLeft, stripe, json } from "../lib/booking.mjs";
+import { BOOKING, tourDates, seatsTaken, seatsLeft, stripe, stripeKey, json } from "../lib/booking.mjs";
 
 const hits = new Map();
 function rateLimited(ip) {
@@ -24,7 +24,7 @@ function niceDate(iso) {
 
 export default async (req, context) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (!process.env.STRIPE_SECRET_KEY) return json({ error: "not_configured" }, 503);
+  if (!stripeKey()) return json({ error: "not_configured" }, 503);
 
   const site = process.env.URL || new URL(req.url).origin;
   const origin = req.headers.get("origin");

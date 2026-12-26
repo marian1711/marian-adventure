@@ -2,12 +2,13 @@
 // Runs as a Netlify Function at /api/booking/availability
 // Needs STRIPE_SECRET_KEY in Netlify to count paid bookings.
 
-import { BOOKING, publicConfig, seatsTaken, seatsLeft, json } from "../lib/booking.mjs";
+import { BOOKING, publicConfig, seatsTaken, seatsLeft, stripeSetup, json } from "../lib/booking.mjs";
 
 export default async () => {
   const cfg = publicConfig();
   let taken = {};
-  let payments = Boolean(process.env.STRIPE_SECRET_KEY);
+  const setup = stripeSetup();
+  let payments = setup.secretKey === "test" || setup.secretKey === "live";
   if (payments) {
     try {
       taken = await seatsTaken();
@@ -23,7 +24,7 @@ export default async () => {
     left[id] = {};
     for (const d of t.dates) left[id][d] = seatsLeft(taken, d, id);
   }
-  return json({ payments, ...cfg, left }, 200, { "cache-control": "public, max-age=15" });
+  return json({ payments, setup, ...cfg, left }, 200, { "cache-control": "public, max-age=15" });
 };
 
 async function seatsTakenManualOnly() {

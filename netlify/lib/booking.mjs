@@ -59,6 +59,24 @@ export const TIME_ZONE = "America/Edmonton";
 const STRIPE_API = "https://api.stripe.com/v1";
 const STRIPE_VERSION = "2024-06-20";
 
+// Stripe keys from Netlify (extra spaces from copy-paste are removed)
+export function stripeKey() {
+  return (process.env.STRIPE_SECRET_KEY || "").trim();
+}
+export function webhookSecret() {
+  return (process.env.STRIPE_WEBHOOK_SECRET || "").trim();
+}
+
+// Safe summary for checking the setup: never shows the keys themselves
+export function stripeSetup() {
+  const k = stripeKey();
+  const w = webhookSecret();
+  return {
+    secretKey: k ? (k.startsWith("sk_test_") || k.startsWith("rk_test_") ? "test" : k.startsWith("sk_live_") || k.startsWith("rk_live_") ? "live" : "wrong_format") : "missing",
+    webhookSecret: w ? (w.startsWith("whsec_") ? "ok" : "wrong_format") : "missing",
+  };
+}
+
 export function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), {
     status,
@@ -126,7 +144,7 @@ function formEncode(obj, prefix, out = []) {
 // POST requests carry an idempotency key, so a retry after a network error
 // never creates a second Checkout page or a second change in Stripe.
 export async function stripe(method, path, params) {
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = stripeKey();
   if (!key) {
     const e = new Error("STRIPE_SECRET_KEY is not set");
     e.code = "not_configured";

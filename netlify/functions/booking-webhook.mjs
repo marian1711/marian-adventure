@@ -5,7 +5,7 @@
 // Needs STRIPE_WEBHOOK_SECRET (whsec_...) in Netlify.
 
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { BOOKING, stripe, json } from "../lib/booking.mjs";
+import { BOOKING, stripe, webhookSecret, json } from "../lib/booking.mjs";
 
 function validSignature(raw, header, secret) {
   if (!header || !secret) return false;
@@ -29,7 +29,7 @@ function validSignature(raw, header, secret) {
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const raw = await req.text();
-  if (!validSignature(raw, req.headers.get("stripe-signature"), process.env.STRIPE_WEBHOOK_SECRET)) {
+  if (!validSignature(raw, req.headers.get("stripe-signature"), webhookSecret())) {
     return json({ error: "bad_signature" }, 400);
   }
   let event;
