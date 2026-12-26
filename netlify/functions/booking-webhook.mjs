@@ -5,7 +5,7 @@
 // Needs STRIPE_WEBHOOK_SECRET (whsec_...) in Netlify.
 
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { BOOKING, json } from "../lib/booking.mjs";
+import { BOOKING, stripe, json } from "../lib/booking.mjs";
 
 function validSignature(raw, header, secret) {
   if (!header || !secret) return false;
@@ -42,6 +42,18 @@ export default async (req) => {
   const m = (s && s.metadata) || {};
   if (!s || m.mat_booking !== "1" || s.payment_status !== "paid") return json({ received: true });
 
+  // Stripe can send the same event more than once. The payment is marked
+  // "notified" after the email goes out, so a repeat sends no second email.
+  const piId = typeof s.payment_intent === "string" ? s.payment_intent : (s.payment_intent && s.payment_intent.id);
+  if (piId) {
+    try {
+      const pi = await stripe("GET", "/payment_intents/" + piId);
+      if (pi.metadata && pi.metadata.mat_notified === "1") return json({ received: true });
+    } catch (e) {
+      console.error("webhook lookup error:", e.message); // carry on: a second email is better than none
+    }
+  }
+
   const field = (key) => {
     const f = (s.custom_fields || []).find((x) => x.key === key);
     return (f && f.text && f.text.value) || "";
@@ -75,6 +87,13 @@ export default async (req) => {
   } catch (e) {
     console.error("webhook email error:", e.message);
     return json({ error: "retry" }, 500); // Stripe will try again later
+  }
+  if (piId) {
+    try {
+      await stripe("POST", "/payment_intents/" + piId, { metadata: { mat_notified: "1" } });
+    } catch (e) {
+      console.error("webhook mark error:", e.message);
+    }
   }
   return json({ received: true });
 };

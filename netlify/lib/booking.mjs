@@ -53,6 +53,8 @@ export const BOOKING = {
 // Code below this line normally does not need changes.
 // ---------------------------------------------------------------------
 
+import { randomUUID } from "node:crypto";
+
 export const TIME_ZONE = "America/Edmonton";
 const STRIPE_API = "https://api.stripe.com/v1";
 const STRIPE_VERSION = "2024-06-20";
@@ -121,6 +123,8 @@ function formEncode(obj, prefix, out = []) {
   return out.join("&");
 }
 
+// POST requests carry an idempotency key, so a retry after a network error
+// never creates a second Checkout page or a second change in Stripe.
 export async function stripe(method, path, params) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
@@ -138,7 +142,15 @@ export async function stripe(method, path, params) {
     init.headers["content-type"] = "application/x-www-form-urlencoded";
     init.body = formEncode(params);
   }
-  const res = await fetch(url, init);
+  if (method !== "GET") init.headers["idempotency-key"] = randomUUID();
+  let res;
+  try {
+    res = await fetch(url, init);
+    if (res.status >= 500 || res.status === 429) throw new Error("retry");
+  } catch {
+    await new Promise((r) => setTimeout(r, 800));
+    res = await fetch(url, init); // same idempotency key: Stripe returns the first result
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const e = new Error((data.error && data.error.message) || "Stripe error " + res.status);
