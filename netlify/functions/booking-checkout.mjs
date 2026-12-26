@@ -46,6 +46,8 @@ export default async (req, context) => {
   const pointId = String(body.point || "");
   const lang = body.lang === "ua" ? "ua" : "en";
 
+  if (body.agree !== true) return json({ error: "terms_not_accepted" }, 400);
+
   const tour = BOOKING.tours[tourId];
   if (!tour) return json({ error: "bad_tour" }, 400);
   const price = tour.prices[city];
@@ -63,7 +65,7 @@ export default async (req, context) => {
     if (guests > left) return json({ error: "sold_out", left }, 409);
 
     const pointText = point ? `${point.name}${point.time ? ", " + point.time : ""}` : `${city}`;
-    const meta = { mat_booking: "1", tour: tourId, date, city, guests: String(guests), children: String(children), point: point ? point.id : "", lang };
+    const meta = { mat_booking: "1", tour: tourId, date, city, guests: String(guests), children: String(children), point: point ? point.id : "", terms: "accepted", lang };
     const summary = `${tour.name} · ${date} · ${pointText} · ${guests} ${guests === 1 ? "guest" : "guests"}${children ? ` (${children} under ${BOOKING.childUnderAge})` : ""}`;
     const back = `${site}/book.html?tour=${encodeURIComponent(tourId)}&city=${encodeURIComponent(city)}&date=${date}&guests=${guests}&children=${children}${point ? "&point=" + encodeURIComponent(point.id) : ""}`;
     const product = (who) => ({

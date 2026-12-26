@@ -196,7 +196,7 @@
     $('sumNote').innerHTML = t ? (t.parkPass ? both('National park pass included. Meals not included.', 'Вхід у національний парк включено. Харчування не входить.')
       : both('National park pass and meals are not included.', 'Вхід у національний парк і харчування не входять.')) : '';
     var btn = $('payBtn');
-    btn.disabled = !ready || !data.payments;
+    btn.disabled = !ready || !data.payments || !$('agree').checked;
     btn.innerHTML = ready ? both('Pay ' + money(total) + ' CAD by card', 'Оплатити ' + money(total) + ' CAD карткою')
       : both('Choose a date to continue', 'Виберіть дату, щоб продовжити');
   }
@@ -229,7 +229,7 @@
     btn.innerHTML = both('Opening secure payment…', 'Відкриваємо оплату…');
     fetch('/api/booking/checkout', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ tour: st.tour, city: st.city, point: st.point, date: st.date, guests: st.guests, children: st.children, lang: ua() ? 'ua' : 'en' })
+      body: JSON.stringify({ tour: st.tour, city: st.city, point: st.point, date: st.date, guests: st.guests, children: st.children, agree: $('agree').checked, lang: ua() ? 'ua' : 'en' })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.url) { location.href = res.j.url; return; }
@@ -274,6 +274,7 @@
     $('cMinus').addEventListener('click', function () { st.children = Math.max(0, st.children - 1); renderGuests(); renderSummary(); });
     $('cPlus').addEventListener('click', function () { st.children = Math.min(st.guests, st.children + 1); renderGuests(); renderSummary(); });
     $('payBtn').addEventListener('click', pay);
+    $('agree').addEventListener('change', function () { if (data) renderSummary(); });
     fetch('/api/booking/availability', { headers: { accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(start)

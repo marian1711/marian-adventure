@@ -72,6 +72,7 @@ dt{color:var(--mute)}dd{text-align:right}
         (b.point.map && /^https:\/\/www\.google\.com\/maps\//.test(b.point.map) ? '<br><a href="' + esc(b.point.map) + '" target="_blank" rel="noopener">Google Maps ↗</a>' : '') : esc(b.city)) + '</dd>' +
       '<dt>' + both('Guests', 'Гості') + '</dt><dd>' + esc(b.guests) + (b.children ? both(' (children under 14: ' + esc(b.children) + ')', ' (дітей до 14: ' + esc(b.children) + ')') : '') + '</dd>' +
       (b.amount ? '<dt>' + both('Paid', 'Оплачено') + '</dt><dd>$' + Number(b.amount).toFixed(2) + ' ' + esc(b.currency || 'CAD') + '</dd>' : '') + '</dl>' +
+      '<p>' + both('Children under 12 need their own car seat or booster. See the <a href="terms.html">booking terms</a>.', 'Діти до 12 років мають бути з власним автокріслом або бустером. Дивіться <a href="terms.html">умови бронювання</a>.') + '</p>' +
       '<p>' + contact + '</p><a class="btn" href="/">' + both('Back to the main page', 'На головну') + '</a>';
   }
   function problem() {

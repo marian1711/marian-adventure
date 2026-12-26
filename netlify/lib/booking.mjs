@@ -70,7 +70,7 @@ export const BOOKING = {
 
   // Short text shown on the Stripe payment page above the Pay button
   // (for example your cancellation rule). Leave empty to show nothing.
-  paymentNote: "Free cancellation up to 48 hours before the tour (full refund). If we cancel because of weather or a road closure, you get a full refund or a new date. Children under 14 get 10% off; we check their age at pickup. We do not provide car seats or boosters, so please bring your own if your child needs one.",
+  paymentNote: "Free cancellation up to 48 hours before the tour (full refund). If we cancel because of weather or a road closure, you get a full refund or a new date. Children under 14 get 10% off; we check their age at pickup. Children under 12 must have their own car seat or booster; we do not provide them. Without one, we may refuse the tour with no refund. Full terms: marianadventuretours.com/terms.html",
 };
 
 // ---------------------------------------------------------------------

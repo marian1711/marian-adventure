@@ -106,6 +106,9 @@ h1 i{color:var(--gold-lt)}
 .sum .total b{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-lt);font-weight:600}
 .sum .note{font-size:.84rem;color:var(--mute);margin-bottom:16px}
 .sum .btn{width:100%}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--mute);margin:0 0 14px;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--gold);flex:none}
+.agree a{color:var(--gold-lt);font-weight:600}
 .sum .err{color:#ff9b8a;font-size:.9rem;min-height:1.2em;margin-top:10px}
 .sum .secure{font-size:.8rem;color:var(--mute);margin-top:10px;text-align:center}
 .sum .alt{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-size:.9rem;color:var(--mute)}
@@ -169,7 +172,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
         <output id="children" aria-live="polite">0</output>
         <button type="button" id="cPlus" aria-label="More children">+</button>
       </div>
-      <p class="hint"><span class="en">Included in the number of guests above. We check the child's age at pickup. We do not provide car seats or boosters, so please bring your own if your child needs one.</span><span class="ua">Входять у кількість гостей вище. Вік дитини перевіряємо на місці забору. Автокрісел і бустерів ми не надаємо, тож за потреби візьміть власне.</span></p>
+      <p class="hint"><span class="en">Included in the number of guests above. We check the child's age at pickup. Children under 12 must have their own car seat or booster; we do not provide them. Without one, we may refuse the tour with no refund.</span><span class="ua">Входять у кількість гостей вище. Вік дитини перевіряємо на місці посадки. Діти до 12 років обов'язково мають бути з власним автокріслом або бустером, ми їх не надаємо. Без нього ми можемо відмовити в турі без повернення коштів.</span></p>
     </section>
   </div>
 
@@ -178,6 +181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
     <dl id="sumList"></dl>
     <div class="total"><span><span class="en">Total</span><span class="ua">Разом</span></span><b id="sumTotal">—</b></div>
     <p class="note" id="sumNote"></p>
+    <label class="agree"><input type="checkbox" id="agree"> <span><span class="en">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">booking terms</a>, including the car seat rule for children under 12.</span><span class="ua">Я ознайомився(-лась) з <a href="terms.html" target="_blank" rel="noopener">умовами бронювання</a> й погоджуюся з ними, зокрема з правилом про автокрісла для дітей до 12 років.</span></span></label>
     <button class="btn btn-gold" id="payBtn" type="button" disabled></button>
     <p class="err" id="payErr" role="alert"></p>
     <p class="secure"><span class="en">🔒 Secure card payment by Stripe. Apple Pay and Google Pay work too. Have a promo code? Add it on the payment page.</span><span class="ua">🔒 Безпечна оплата карткою через Stripe. Працюють також Apple Pay і Google Pay. Маєте промокод? Введіть його на сторінці оплати.</span></p>
@@ -190,7 +194,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Marian Adventure Tours · Alberta, Canada</span>
+    <span>© 2026 Marian Adventure Tours · Alberta, Canada · <a href="terms.html"><span class="en">Booking terms</span><span class="ua">Умови бронювання</span></a></span>
     <span><a href="tel:+18259891322">+1 (825) 989-1322</a> · <a href="mailto:marianadventuretours@gmail.com">marianadventuretours@gmail.com</a></span>
   </div>
 </footer>
