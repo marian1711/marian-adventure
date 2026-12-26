@@ -59,11 +59,11 @@ export const BOOKING = {
         map: "https://www.google.com/maps/search/?api=1&query=Ramada%20Plaza%20by%20Wyndham%20Calgary%20Downtown&query_place_id=ChIJVyXskeNvcVMREQQ7YFx1qlQ" },
     ],
     Canmore: [
-      { id: "canmore-vic", name: "Canmore Visitor Information Centre", time: "",
+      { id: "canmore-vic", name: "Canmore Visitor Information Centre", time: "07:20",
         map: "https://www.google.com/maps/search/?api=1&query=Travel%20Alberta%20Canmore%20Visitor%20Information%20Centre%2C%20Canmore%2C%20AB" },
     ],
     Banff: [
-      { id: "banff-station", name: "Banff Train Station", time: "",
+      { id: "banff-station", name: "Banff Train Station", time: "07:50",
         map: "https://www.google.com/maps/search/?api=1&query=Banff%20Train%20Station&query_place_id=ChIJd53XrlrLcFMR8BwOrIRU1jM" },
     ],
   },
