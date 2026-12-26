@@ -3,7 +3,7 @@
    (settings in netlify/lib/booking.mjs). The server re-checks the price and seats. */
 (function () {
   var LOOK = {
-    banff: { img: 'img/hero.jpg', en: 'Moraine Lake · Lake Louise · Banff', ua: 'Морейн · Лейк Луїз · Банф', days: { en: 'Sat & Sun', ua: 'Сб і Нд' } },
+    banff: { img: 'img/hero.jpg', en: 'Moraine Lake · Lake Louise · Banff', ua: 'Морейн · Лейк Луїз · Банф', days: { en: 'Daily', ua: 'Щодня' } },
     jasper: { img: 'img/pyramid.jpg', en: 'Maligne · Athabasca Falls · Pyramid', ua: 'Малайн · Атабаска · Пірамід', days: { en: 'Sundays', ua: 'Щонеділі' } },
     waterton: { img: 'img/waterton-prince-of-wales.jpg', en: 'Waterton Lakes · Red Rock Canyon', ua: 'Вотертон · Ред Рок Каньйон', days: { en: 'Selected dates', ua: 'Окремі дати' } }
   };

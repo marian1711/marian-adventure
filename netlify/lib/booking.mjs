@@ -26,7 +26,7 @@ export const BOOKING = {
   tours: {
     banff: {
       name: "Banff Brilliance",
-      weekdays: [6, 0],
+      weekdays: [0, 1, 2, 3, 4, 5, 6], // every day
       prices: { Calgary: 159, Canmore: 149, Banff: 129 },
       parkPass: true,
       extraDates: [],
