@@ -27,27 +27,13 @@ export const BOOKING = {
     banff: {
       name: "Banff Brilliance",
       weekdays: [6, 0],
-      prices: { Banff: 129, Canmore: 149, Calgary: 159, "Red Deer": 179, Edmonton: 195 },
+      prices: { Calgary: 159, Canmore: 149, Banff: 129 },
       parkPass: true,
       extraDates: [],
       closedDates: [],
     },
-    jasper: {
-      name: "Jasper Wilderness",
-      weekdays: [0],
-      prices: { "Red Deer": 179, Edmonton: 195 },
-      parkPass: false,
-      extraDates: [],
-      closedDates: [],
-    },
-    waterton: {
-      name: "Southern Treasures",
-      weekdays: [], // no fixed day yet: add days here or dates in extraDates
-      prices: { Calgary: 159, "Red Deer": 179, Edmonton: 195 },
-      parkPass: false,
-      extraDates: [],
-      closedDates: [],
-    },
+    // To sell another tour online later, add it here the same way, for example:
+    // jasper: { name: "Jasper Wilderness", weekdays: [0], prices: { "Red Deer": 179 }, parkPass: false, extraDates: [], closedDates: [] },
   },
 
   // Days with no group tours at all (holidays, private tour booked, van service)

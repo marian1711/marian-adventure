@@ -106,7 +106,7 @@
       el.querySelector('[data-out="sum"]').innerHTML = s;
       // online booking page link, prefilled with this choice (group tours only)
       var pay = el.querySelector('[data-out="pay"]');
-      pay.hidden = !t.prices;
+      pay.hidden = t.id !== 'banff'; // online booking is open for Banff Brilliance only
       var q = 'tour=' + t.id + '&city=' + encodeURIComponent(c) + '&guests=' + g + (f('date').value ? '&date=' + f('date').value : '');
       pay.href = 'book.html?' + q;
     }
