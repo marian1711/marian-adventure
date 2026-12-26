@@ -67,6 +67,7 @@ export default async (req) => {
     pickup_city: m.city,
     guests: m.guests,
     children_under_14: m.children || "0",
+    photo_consent: m.photos === "yes" ? "yes, photos may be used on the website and social media" : "no",
     pickup_point: (() => { const p = pickupPoint(m.city, m.point); return p ? `${p.name}${p.time ? " " + p.time : ""}` : ""; })(),
     paid: `${((s.amount_total || 0) / 100).toFixed(2)} ${(s.currency || "cad").toUpperCase()}`,
     lead_guest: field("leadname") || c.name || "",
