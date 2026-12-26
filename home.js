@@ -198,6 +198,11 @@
   function loadTravelers() {
     var grid = document.getElementById('travelersGrid'), sec = document.getElementById('travelers');
     if (!grid || !sec) return;
+    // Lazy images inside a hidden section never load, so check the first photo separately
+    var probe = new Image();
+    probe.onload = function () { sec.hidden = false; };
+    probe.onerror = function () { var p2 = new Image(); p2.onload = probe.onload; p2.src = 'guests/1.JPG'; };
+    probe.src = 'guests/1.jpg';
     for (var i = 1; i <= 40; i++) (function (n) {
       var img = document.createElement('img');
       img.loading = 'lazy'; img.alt = 'Marian Adventure Tours guests'; img.className = 'zoom';
