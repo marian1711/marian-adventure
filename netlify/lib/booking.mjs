@@ -8,7 +8,7 @@
 
 export const BOOKING = {
   // Seats in the van for one departure
-  vanSeats: 13,
+  vanSeats: 14,
 
   // true = one van per day: once someone books one tour on a day,
   // the other tours on that day close (for example Banff and Jasper on Sundays).

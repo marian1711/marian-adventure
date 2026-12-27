@@ -9,7 +9,7 @@ export const KNOWLEDGE = `
 COMPANY
 - Marian Adventure Tours is a licensed commercial tour operator in Alberta, Canada, with Moraine Lake Road access.
 - Small group and private day tours in the Canadian Rockies: Banff, Moraine Lake, Lake Louise, Jasper and Waterton.
-- Vehicle: luxury Mercedes-Benz Sprinter, maximum 13 guests. Genuine leather seats, air conditioning, Starlink WiFi, Type-C charging ports, cup holders, complimentary water, large luggage space.
+- Vehicle: luxury Mercedes-Benz Sprinter, maximum 14 guests. Genuine leather seats, air conditioning, Starlink WiFi, Type-C charging ports, cup holders, complimentary water, large luggage space.
 - Guides: Marian (founder and tour manager, Master's degree in Tourism), Mykhailo (tour manager and guide), Vadym (guide and outdoor specialist). Tours are guided in English and Ukrainian.
 - Pickup is in Calgary, Canmore and Banff, depending on the tour (Moraine Lake & Lake Louise Day Tour: Calgary, Canmore and Banff; Waterton Lakes Day Tour and the private Jasper tour: Calgary only). There is no pickup from Edmonton or Red Deer. Hotel pickup is included.
 - Google rating 5.0.
@@ -60,7 +60,7 @@ TOUR 3: WATERTON LAKES DAY TOUR (formerly called Southern Treasures) (page: http
 
 PRIVATE FAMILY TOURS (page: https://marianadventuretours.com/private-tours.html)
 - Fully custom day tour for one family or group: your dates, your route, your pace. Any day of the week.
-- Price: from 999 CAD for the entire van (up to 13 guests). Final price depends on route and pickup; request a quote.
+- Price: from 999 CAD for the entire van (up to 14 guests). Final price depends on route and pickup; request a quote.
 - Possible destinations: Moraine Lake (from June 1, 2027), Lake Louise, Banff, Peyto Lake, Emerald Lake, Jasper, Waterton.
 - Flexible schedule, photography stops, pickup anywhere, Starlink WiFi, family friendly.
 - To get a quote: use the form on the private tours page (group size, preferred date, destinations, special requests) or write by WhatsApp, Telegram or email.

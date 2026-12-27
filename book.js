@@ -170,8 +170,8 @@
     $('cMinus').disabled = st.children <= 0;
     $('cPlus').disabled = st.children >= st.guests;
     $('gHint').innerHTML = st.date
-      ? both(left(st.date) + ' seats left on this date. For more than 13 guests, write to us.', 'На цю дату лишилось місць: ' + left(st.date) + '. Якщо вас більше 13, напишіть нам.')
-      : both('Up to 13 guests per van.', 'До 13 гостей в одному вані.');
+      ? both(left(st.date) + ' seats left on this date. For more than 14 guests, write to us.', 'На цю дату лишилось місць: ' + left(st.date) + '. Якщо вас більше 14, напишіть нам.')
+      : both('Up to 14 guests per van.', 'До 14 гостей в одному вані.');
   }
 
   // ── Summary + pay ──
@@ -254,7 +254,7 @@
     data = json;
     var q = new URLSearchParams(location.search);
     var t = q.get('tour');
-    st.guests = Math.min(13, Math.max(1, parseInt(q.get('guests'), 10) || 2));
+    st.guests = Math.min(14, Math.max(1, parseInt(q.get('guests'), 10) || 2));
     if (q.get('city')) st.city = q.get('city');
     if (q.get('point')) st.point = q.get('point');
     st.children = Math.max(0, parseInt(q.get('children'), 10) || 0);

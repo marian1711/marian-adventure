@@ -65,7 +65,7 @@
       '<label class="bk-f bk-wide"><span class="bk-l">' + both('Tour', 'Тур') + '</span><select data-f="tour">' + tourOpts + '</select></label>' +
       '<label class="bk-f"><span class="bk-l">' + both('Pickup city', 'Місто забору') + '</span><select data-f="city"></select></label>' +
       '<label class="bk-f"><span class="bk-l">' + both('Guests', 'Гостей') + '</span><select data-f="guests">' +
-        [1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (n) { return '<option>' + n + '</option>'; }).join('') + '</select></label>' +
+        [1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(function (n) { return '<option>' + n + '</option>'; }).join('') + '</select></label>' +
       '<label class="bk-f"><span class="bk-l">' + both('Date', 'Дата') + '</span><input type="date" data-f="date"></label>' +
       '<label class="bk-f"><span class="bk-l">' + both('Your name', "Ваше ім'я") + '</span><input type="text" data-f="name" autocomplete="name" placeholder="Maria"></label>' +
       (compact ? '' : '<label class="bk-f bk-wide"><span class="bk-l">' + both('Email (optional)', 'Email (необовʼязково)') + '</span><input type="email" data-f="email" autocomplete="email" placeholder="you@email.com"></label>') +
@@ -103,7 +103,7 @@
         s = '<b>' + (ua ? 'Приватний тур' : 'Private tour') + '</b> <span class="bk-dim">' + (ua ? 'ціна за запитом, весь ван для вашої групи' : 'price on request, the whole van for your group') + '</span>' +
           '<span class="bk-note">' + (ua ? 'Будь-який день, з Калгарі' : 'Any day, from Calgary') + '</span>';
       } else {
-        s = '<b>' + (ua ? 'від' : 'from') + ' $' + t.from + ' CAD</b> <span class="bk-dim">' + (ua ? 'за весь ван, до 13 гостей' : 'for the whole van, up to 13 guests') + '</span>' +
+        s = '<b>' + (ua ? 'від' : 'from') + ' $' + t.from + ' CAD</b> <span class="bk-dim">' + (ua ? 'за весь ван, до 14 гостей' : 'for the whole van, up to 14 guests') + '</span>' +
           '<span class="bk-note">' + (ua ? 'Будь-який день, ваш маршрут' : 'Any day, your own route') + '</span>';
       }
       el.querySelector('[data-out="sum"]').innerHTML = s;
@@ -155,7 +155,7 @@
     ['How much does a tour cost?', 'Скільки коштує тур?', 'Moraine Lake & Lake Louise Day Tour: from $129 CAD per person (Banff) to $159 (Calgary). Waterton Lakes Day Tour: $159 per person from Calgary. Jasper Wilderness is a private tour, price on request. Private tours start at $999 for the whole van.', 'Moraine Lake & Lake Louise Day Tour: від $129 CAD з особи (з Банфа) до $159 (з Калгарі). Waterton Lakes Day Tour: $159 з особи з Калгарі. Jasper Wilderness — приватний тур, ціна за запитом. Приватні тури від $999 за весь ван.'],
     ['On which days do group tours run?', 'У які дні їдуть групові тури?', 'Moraine Lake & Lake Louise Day Tour runs every day from June 1 to October 11, 2027, and you can book it online. Waterton Lakes Day Tour runs on Saturdays and Sundays. Jasper Wilderness runs only as a private tour, on any day. Private tours can be booked for any day.', 'Moraine Lake & Lake Louise Day Tour їде щодня з 1 червня до 11 жовтня 2027 року, його можна забронювати онлайн. Waterton Lakes Day Tour їде в суботу й неділю. Jasper Wilderness — тільки приватний тур, у будь-який день. Приватний тур можна замовити на будь-який день.'],
     ['What is included?', 'Що входить у вартість?', 'Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Moraine Lake & Lake Louise Day Tour. Meals and personal expenses are not included.', 'Поїздка в Mercedes-Benz Sprinter, місцевий гід, вода, Starlink WiFi і забір з готелю. На турі Moraine Lake & Lake Louise Day Tour квиток у національний парк включено. Харчування та особисті витрати не входять.'],
-    ['How big are the groups?', 'Наскільки великі групи?', 'Small groups only, up to 13 guests per van.', 'Лише малі групи, до 13 гостей в одному вані.'],
+    ['How big are the groups?', 'Наскільки великі групи?', 'Small groups only, up to 14 guests per van.', 'Лише малі групи, до 14 гостей в одному вані.'],
     ['Can I visit Moraine Lake?', 'Чи можна поїхати на озеро Морейн?', 'Moraine Lake Road is closed for the season and reopens on June 1, 2027. We are a licensed operator with road access, so Moraine Lake returns to our tours once the road opens.', 'Дорога до озера Морейн закрита на сезон і відкриється 1 червня 2027 року. Ми ліцензований оператор із доступом до цієї дороги, тож Морейн повернеться в наші тури, щойно дорогу відкриють.'],
     ['What languages does the guide speak?', 'Якими мовами говорить гід?', 'English, Ukrainian and Polish.', 'Англійською, українською та польською.'],
     ['How do I book?', 'Як забронювати?', 'Fill in the booking form, or message us on WhatsApp or Telegram at +1 825 989 1322, or email marianadventuretours@gmail.com.', 'Заповніть форму бронювання або напишіть нам у WhatsApp чи Telegram на +1 825 989 1322, або на marianadventuretours@gmail.com.']
