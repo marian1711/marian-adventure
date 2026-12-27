@@ -46,7 +46,7 @@ dt{color:var(--mute)}dd{text-align:right}
 (function () {
   var MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var MONTHS_UA = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
-  var NAMES = { banff: 'Banff Brilliance', jasper: 'Jasper Wilderness', waterton: 'Southern Treasures' };
+  var NAMES = { banff: 'Moraine Lake & Lake Louise Day Tour', jasper: 'Jasper Wilderness', waterton: 'Waterton Lakes Day Tour' };
   function both(en, ua) { return '<span class="en">' + en + '</span><span class="ua">' + ua + '</span>'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   window.setLang = function (l) {

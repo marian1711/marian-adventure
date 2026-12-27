@@ -11,7 +11,7 @@ COMPANY
 - Small group and private day tours in the Canadian Rockies: Banff, Moraine Lake, Lake Louise, Jasper and Waterton.
 - Vehicle: luxury Mercedes-Benz Sprinter, maximum 13 guests. Genuine leather seats, air conditioning, Starlink WiFi, Type-C charging ports, cup holders, complimentary water, large luggage space.
 - Guides: Marian (founder and tour manager, Master's degree in Tourism), Mykhailo (tour manager and guide), Vadym (guide and outdoor specialist). Tours are guided in English and Ukrainian.
-- Pickup is in Calgary, Canmore and Banff, depending on the tour (Banff Brilliance: Calgary, Canmore and Banff; Southern Treasures and the private Jasper tour: Calgary only). There is no pickup from Edmonton or Red Deer. Hotel pickup is included.
+- Pickup is in Calgary, Canmore and Banff, depending on the tour (Moraine Lake & Lake Louise Day Tour: Calgary, Canmore and Banff; Waterton Lakes Day Tour and the private Jasper tour: Calgary only). There is no pickup from Edmonton or Red Deer. Hotel pickup is included.
 - Google rating 5.0.
 
 CONTACTS AND BOOKING
@@ -21,16 +21,16 @@ CONTACTS AND BOOKING
 - Email: marianadventuretours@gmail.com
 - Instagram: @marianadventuretours (https://www.instagram.com/marianadventuretours/)
 - How to book a group tour online: https://marianadventuretours.com/book.html. Pick the tour, pickup city, date and number of guests, see how many seats are left, and pay by card (Stripe, Apple Pay, Google Pay). The booking is confirmed when the payment goes through, and the customer gets an email receipt. A promo code can be entered on the payment page.
-- Online booking details: children under 14 get 10% off (the age is checked at pickup). Children under 12 must have their own car seat or booster; the company does not provide them, and without one it may refuse the tour with no refund. Customers tick a box that they agree to the booking terms (https://marianadventuretours.com/terms.html) before paying. Pickup and drop-off points for Banff Brilliance booked online: Calgary, Four Points by Sheraton Calgary Airport at 06:00 or Ramada Plaza by Wyndham Calgary Downtown at 06:15; Canmore Visitor Information Centre at 07:20; Banff Train Station at 07:50. The booking page shows each point with a Google Maps link.
+- Online booking details: children under 14 get 10% off (the age is checked at pickup). Children under 12 must have their own car seat or booster; the company does not provide them, and without one it may refuse the tour with no refund. Customers tick a box that they agree to the booking terms (https://marianadventuretours.com/terms.html) before paying. Pickup and drop-off points for Moraine Lake & Lake Louise Day Tour booked online: Calgary, Four Points by Sheraton Calgary Airport at 06:00 or Ramada Plaza by Wyndham Calgary Downtown at 06:15; Canmore Visitor Information Centre at 07:20; Banff Train Station at 07:50. The booking page shows each point with a Google Maps link.
 - Other ways to book: the booking form on any tour page sent by WhatsApp, Telegram or email, or write to us directly. Private tours are booked this way. A booking made by message is confirmed when the team replies.
 - Website: https://marianadventuretours.com
 
 SEASON STATUS (as of winter 2026-2027)
 - The 2026 summer season is over. Moraine Lake Road is closed and reopens on June 1, 2027.
-- Banff Brilliance 2027 is open for booking: it runs every day from June 1 to October 11, 2027, and can be booked and paid online at https://marianadventuretours.com/book.html. Southern Treasures (Waterton) runs on Saturdays and Sundays; book it by message. Jasper Wilderness runs only as a private tour. Visitors can subscribe on the website (popup) for news and a 15% early-booking discount by email.
+- Moraine Lake & Lake Louise Day Tour 2027 is open for booking: it runs every day from June 1 to October 11, 2027, and can be booked and paid online at https://marianadventuretours.com/book.html. Waterton Lakes Day Tour runs on Saturdays and Sundays; book it by message. Jasper Wilderness runs only as a private tour. Visitors can subscribe on the website (popup) for news and a 15% early-booking discount by email.
 - Winter tours are being developed (Abraham Lake ice bubbles, Peyto Lake, Emerald Lake and other places). Dates and prices are not announced yet; people can ask the team or follow Instagram.
 
-TOUR 1: BANFF BRILLIANCE (page: https://marianadventuretours.com/banff-brilliance.html)
+TOUR 1: MORAINE LAKE & LAKE LOUISE DAY TOUR (formerly called Banff Brilliance) (page: https://marianadventuretours.com/banff-brilliance.html)
 - Route: Calgary, Canmore, Banff, Moraine Lake, Lake Louise, Lake Minnewanka. No pickup from Edmonton or Red Deer for this tour.
 - Highlights: Moraine Lake and the Valley of the Ten Peaks, Lake Louise, Banff town, Lake Minnewanka, optional canoe rental (not included).
 - Price per person in CAD, by departure city: Banff 129, Canmore 149, Calgary 159.
@@ -48,7 +48,7 @@ TOUR 2: JASPER WILDERNESS (page: https://marianadventuretours.com/jasper-wildern
 - Included: transportation, local guide, water, Starlink WiFi, hotel pickup.
 - Not included: meals, personal expenses, National Park entry pass.
 
-TOUR 3: SOUTHERN TREASURES, WATERTON LAKES (page: https://marianadventuretours.com/southern-treasures.html)
+TOUR 3: WATERTON LAKES DAY TOUR (formerly called Southern Treasures) (page: https://marianadventuretours.com/southern-treasures.html)
 - Route: Calgary to Waterton Lakes National Park, where prairies meet the mountains, with fewer crowds.
 - Highlights: Prince of Wales Hotel, Waterton village, Cameron Falls, Red Rock Canyon, Waterton Lake.
 - Pickup: Calgary only.

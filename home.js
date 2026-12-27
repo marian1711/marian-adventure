@@ -8,7 +8,7 @@
 
   // Prices per pickup city, CAD per person (same as the tour pages)
   var TOURS = [
-    { id: 'banff', name: 'Banff Brilliance', img: 'img/hero.jpg', page: 'banff-brilliance.html',
+    { id: 'banff', name: 'Moraine Lake & Lake Louise Day Tour', img: 'img/hero.jpg', page: 'banff-brilliance.html',
       prices: { 'Banff': 129, 'Canmore': 149, 'Calgary': 159 },
       days: { en: 'Daily, Jun 1 – Oct 11', ua: 'Щодня, 1 червня – 11 жовтня' },
       pass: true,
@@ -20,7 +20,7 @@
       pass: false,
       tag: { en: 'Maligne Lake · Medicine Lake · Athabasca Falls · Pyramid Lake', ua: 'Малайн · Медісін · водоспад Атабаска · Пірамід' },
       line: { en: "Wild mountains, waterfalls and wildlife in Alberta's largest park.", ua: 'Дикі гори, водоспади й тварини в найбільшому парку Альберти.' } },
-    { id: 'waterton', name: 'Southern Treasures', img: 'img/waterton-prince-of-wales.jpg', page: 'southern-treasures.html',
+    { id: 'waterton', name: 'Waterton Lakes Day Tour', img: 'img/waterton-prince-of-wales.jpg', page: 'southern-treasures.html',
       prices: { 'Calgary': 159 },
       days: { en: 'Saturdays & Sundays', ua: 'Субота й неділя' },
       pass: false,
@@ -109,7 +109,7 @@
       el.querySelector('[data-out="sum"]').innerHTML = s;
       // online booking page link, prefilled with this choice (group tours only)
       var pay = el.querySelector('[data-out="pay"]');
-      pay.hidden = t.id !== 'banff'; // online booking is open for Banff Brilliance only
+      pay.hidden = t.id !== 'banff'; // online booking is open for Moraine Lake & Lake Louise Day Tour only
       var q = 'tour=' + t.id + '&city=' + encodeURIComponent(c) + '&guests=' + g + (f('date').value ? '&date=' + f('date').value : '');
       pay.href = 'book.html?' + q;
     }
@@ -151,10 +151,10 @@
 
   // ── Content blocks ──
   var FAQ = [
-    ['Where do you pick up guests?', 'Звідки ви забираєте гостей?', 'We pick up in Calgary, Canmore and Banff, including hotel pickup. Banff Brilliance leaves from all three. Southern Treasures (Waterton) and the private Jasper tour leave from Calgary.', 'Ми забираємо в Калгарі, Канморі й Банфі, зокрема з готелю. Banff Brilliance їде з усіх трьох міст. Southern Treasures (Вотертон) і приватний тур у Джаспер їдуть з Калгарі.'],
-    ['How much does a tour cost?', 'Скільки коштує тур?', 'Banff Brilliance: from $129 CAD per person (Banff) to $159 (Calgary). Southern Treasures (Waterton): $159 per person from Calgary. Jasper Wilderness is a private tour, price on request. Private tours start at $999 for the whole van.', 'Banff Brilliance: від $129 CAD з особи (з Банфа) до $159 (з Калгарі). Southern Treasures (Вотертон): $159 з особи з Калгарі. Jasper Wilderness — приватний тур, ціна за запитом. Приватні тури від $999 за весь ван.'],
-    ['On which days do group tours run?', 'У які дні їдуть групові тури?', 'Banff Brilliance runs every day from June 1 to October 11, 2027, and you can book it online. Southern Treasures (Waterton) runs on Saturdays and Sundays. Jasper Wilderness runs only as a private tour, on any day. Private tours can be booked for any day.', 'Banff Brilliance їде щодня з 1 червня до 11 жовтня 2027 року, його можна забронювати онлайн. Southern Treasures (Вотертон) їде в суботу й неділю. Jasper Wilderness — тільки приватний тур, у будь-який день. Приватний тур можна замовити на будь-який день.'],
-    ['What is included?', 'Що входить у вартість?', 'Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Banff Brilliance. Meals and personal expenses are not included.', 'Поїздка в Mercedes-Benz Sprinter, місцевий гід, вода, Starlink WiFi і забір з готелю. На турі Banff Brilliance квиток у національний парк включено. Харчування та особисті витрати не входять.'],
+    ['Where do you pick up guests?', 'Звідки ви забираєте гостей?', 'We pick up in Calgary, Canmore and Banff, including hotel pickup. Moraine Lake & Lake Louise Day Tour leaves from all three. Waterton Lakes Day Tour and the private Jasper tour leave from Calgary.', 'Ми забираємо в Калгарі, Канморі й Банфі, зокрема з готелю. Moraine Lake & Lake Louise Day Tour їде з усіх трьох міст. Waterton Lakes Day Tour і приватний тур у Джаспер їдуть з Калгарі.'],
+    ['How much does a tour cost?', 'Скільки коштує тур?', 'Moraine Lake & Lake Louise Day Tour: from $129 CAD per person (Banff) to $159 (Calgary). Waterton Lakes Day Tour: $159 per person from Calgary. Jasper Wilderness is a private tour, price on request. Private tours start at $999 for the whole van.', 'Moraine Lake & Lake Louise Day Tour: від $129 CAD з особи (з Банфа) до $159 (з Калгарі). Waterton Lakes Day Tour: $159 з особи з Калгарі. Jasper Wilderness — приватний тур, ціна за запитом. Приватні тури від $999 за весь ван.'],
+    ['On which days do group tours run?', 'У які дні їдуть групові тури?', 'Moraine Lake & Lake Louise Day Tour runs every day from June 1 to October 11, 2027, and you can book it online. Waterton Lakes Day Tour runs on Saturdays and Sundays. Jasper Wilderness runs only as a private tour, on any day. Private tours can be booked for any day.', 'Moraine Lake & Lake Louise Day Tour їде щодня з 1 червня до 11 жовтня 2027 року, його можна забронювати онлайн. Waterton Lakes Day Tour їде в суботу й неділю. Jasper Wilderness — тільки приватний тур, у будь-який день. Приватний тур можна замовити на будь-який день.'],
+    ['What is included?', 'Що входить у вартість?', 'Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Moraine Lake & Lake Louise Day Tour. Meals and personal expenses are not included.', 'Поїздка в Mercedes-Benz Sprinter, місцевий гід, вода, Starlink WiFi і забір з готелю. На турі Moraine Lake & Lake Louise Day Tour квиток у національний парк включено. Харчування та особисті витрати не входять.'],
     ['How big are the groups?', 'Наскільки великі групи?', 'Small groups only, up to 13 guests per van.', 'Лише малі групи, до 13 гостей в одному вані.'],
     ['Can I visit Moraine Lake?', 'Чи можна поїхати на озеро Морейн?', 'Moraine Lake Road is closed for the season and reopens on June 1, 2027. We are a licensed operator with road access, so Moraine Lake returns to our tours once the road opens.', 'Дорога до озера Морейн закрита на сезон і відкриється 1 червня 2027 року. Ми ліцензований оператор із доступом до цієї дороги, тож Морейн повернеться в наші тури, щойно дорогу відкриють.'],
     ['What languages does the guide speak?', 'Якими мовами говорить гід?', 'English, Ukrainian and Polish.', 'Англійською, українською та польською.'],

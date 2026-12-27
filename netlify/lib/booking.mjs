@@ -25,7 +25,7 @@ export const BOOKING = {
   // extraDates: single extra departure dates. closedDates: days this tour does not run.
   tours: {
     banff: {
-      name: "Banff Brilliance",
+      name: "Moraine Lake & Lake Louise Day Tour",
       weekdays: [0, 1, 2, 3, 4, 5, 6], // every day
       prices: { Calgary: 159, Canmore: 149, Banff: 129 },
       parkPass: true,
