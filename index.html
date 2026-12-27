@@ -85,7 +85,7 @@ section{padding:90px 0}
 .hero .wrap{position:relative;width:100%}
 .hero h1{font-size:clamp(2.6rem,6vw,4.9rem);max-width:820px}
 .hero p{color:rgba(244,239,230,.82);font-size:1.1rem;max-width:580px;margin:16px 0 22px}
-.facts{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mute);font-size:.95rem;margin-bottom:30px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;color:rgba(244,239,230,.88);font-size:.95rem;margin-bottom:30px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
 .facts>span{display:inline-flex;align-items:center;gap:8px}
 .facts>span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold)}
 
@@ -123,7 +123,7 @@ section{padding:90px 0}
 .tour .day{position:absolute;top:16px;left:16px;font-size:.8rem;border:1px solid rgba(244,239,230,.35);border-radius:999px;padding:4px 12px;background:rgba(7,15,11,.4);backdrop-filter:blur(6px)}
 .tour h3{font-size:1.9rem}
 .tour .tg{color:var(--mute);font-size:.88rem;margin:6px 0 14px}
-.tour .row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.tour .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
 .tour .pr{font-size:.88rem;color:var(--mute)}.tour .pr b{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gold-lt)}
 .tour h3 a.tl{color:var(--cream);min-height:0;display:inline}.tour h3 a.tl::after{content:'';position:absolute;inset:0;z-index:0}.tour .row{position:relative;z-index:1}.tour .lk{display:flex;gap:16px}
 .tour .lk a{color:var(--gold-lt);font-weight:600;font-size:.92rem;min-height:44px;display:flex;align-items:center}
@@ -152,7 +152,7 @@ section{padding:90px 0}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:26px;list-style:none}
 .feat li{border-top:1px solid var(--line);padding-top:12px}
 .feat b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:var(--gold-lt)}
-.feat span{color:var(--mute);font-size:.92rem}
+.feat span{color:var(--mute);font-size:.92rem}.feat b span{color:inherit;font-size:inherit}
 @media(max-width:900px){.veh{grid-template-columns:minmax(0,1fr)}}
 
 /* private */
@@ -406,7 +406,7 @@ footer a{display:block;padding:4px 0}
   <a href="https://wa.me/18259891322" target="_blank" rel="noopener" style="background:#1f9e50;color:#fff">WhatsApp</a>
 </div>
 
-<script src="home.js?v=20261227c"></script>
+<script src="home.js?v=20261227d"></script>
 <script>
 {
   const grid = document.getElementById('tourGrid');
