@@ -10,7 +10,7 @@
   var TOURS = [
     { id: 'banff', name: 'Banff Brilliance', img: 'img/hero.jpg', page: 'banff-brilliance.html',
       prices: { 'Banff': 129, 'Canmore': 149, 'Calgary': 159 },
-      days: { en: 'Saturdays & Sundays', ua: 'Субота й неділя' },
+      days: { en: 'Daily, Jun 1 – Oct 11', ua: 'Щодня, 1 червня – 11 жовтня' },
       pass: true,
       tag: { en: 'Moraine Lake · Lake Louise · Banff Town · Lake Minnewanka', ua: 'Морейн · Лейк Луїз · Банф · Мінневанка' },
       line: { en: 'The classic Rockies day: turquoise lakes and the town of Banff.', ua: 'Класичний день у горах: бірюзові озера і містечко Банф.' } },
@@ -148,9 +148,9 @@
 
   // ── Content blocks ──
   var FAQ = [
-    ['Where do you pick up guests?', 'Звідки ви забираєте гостей?', 'We pick up from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Available cities depend on the tour. Private tours can pick you up anywhere.', 'Ми забираємо з 5 міст: Едмонтон, Ред-Дір, Калгарі, Канмор і Банф, зокрема з готелю. Доступні міста залежать від туру. Для приватних турів забираємо будь-звідки.'],
+    ['Where do you pick up guests?', 'Звідки ви забираєте гостей?', 'We pick up from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Available cities depend on the tour: Banff Brilliance leaves from Calgary, Canmore and Banff. Private tours can pick you up anywhere.', 'Ми забираємо з 5 міст: Едмонтон, Ред-Дір, Калгарі, Канмор і Банф, зокрема з готелю. Доступні міста залежать від туру: Banff Brilliance їде з Калгарі, Канмора й Банфа. Для приватних турів забираємо будь-звідки.'],
     ['How much does a tour cost?', 'Скільки коштує тур?', 'Banff Brilliance: from $129 CAD per person (Banff) to $159 (Calgary). Jasper Wilderness: $179 (Red Deer) or $195 (Edmonton). Southern Treasures (Waterton): $159 (Calgary) to $195 (Edmonton). Private tours start at $999 for the whole van.', 'Banff Brilliance: від $129 CAD з особи (з Банфа) до $159 (з Калгарі). Jasper Wilderness: $179 (з Ред-Діра) або $195 (з Едмонтона). Southern Treasures (Вотертон): від $159 (з Калгарі) до $195 (з Едмонтона). Приватні тури від $999 за весь ван.'],
-    ['On which days do group tours run?', 'У які дні їдуть групові тури?', 'Banff Brilliance runs on Saturdays and Sundays, Jasper Wilderness on Sundays. Private tours can be booked for any day.', 'Banff Brilliance їде в суботу й неділю, Jasper Wilderness щонеділі. Приватний тур можна замовити на будь-який день.'],
+    ['On which days do group tours run?', 'У які дні їдуть групові тури?', 'Banff Brilliance runs every day from June 1 to October 11, 2027, and you can book it online. Jasper Wilderness runs on Sundays. Private tours can be booked for any day.', 'Banff Brilliance їде щодня з 1 червня до 11 жовтня 2027 року, його можна забронювати онлайн. Jasper Wilderness їде щонеділі. Приватний тур можна замовити на будь-який день.'],
     ['What is included?', 'Що входить у вартість?', 'Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Banff Brilliance. Meals and personal expenses are not included.', 'Поїздка в Mercedes-Benz Sprinter, місцевий гід, вода, Starlink WiFi і забір з готелю. На турі Banff Brilliance квиток у національний парк включено. Харчування та особисті витрати не входять.'],
     ['How big are the groups?', 'Наскільки великі групи?', 'Small groups only, up to 13 guests per van.', 'Лише малі групи, до 13 гостей в одному вані.'],
     ['Can I visit Moraine Lake?', 'Чи можна поїхати на озеро Морейн?', 'Moraine Lake Road is closed for the season and reopens on June 1, 2027. We are a licensed operator with road access, so Moraine Lake returns to our tours once the road opens.', 'Дорога до озера Морейн закрита на сезон і відкриється 1 червня 2027 року. Ми ліцензований оператор із доступом до цієї дороги, тож Морейн повернеться в наші тури, щойно дорогу відкриють.'],

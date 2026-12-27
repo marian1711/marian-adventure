@@ -562,17 +562,17 @@ img.clickable{cursor:zoom-in}
         <div class="form-group">
           <label><span class="en">Tour Type</span><span class="ua">Тип туру</span></label>
           <select id="bkType" onchange="updateDateHint()" style="background:rgba(255,255,255,.04);color:var(--cream)">
-            <option value="group">Group Tour — Sat & Sun</option>
+            <option value="group">Group Tour — daily, Jun 1 – Oct 11</option>
             <option value="private">Private Tour — any day</option>
           </select>
         </div>
         <div class="departures" id="departures">
-          <div class="departures-label"><span class="en">📅 Upcoming Group Departures (Sat & Sun)</span><span class="ua">📅 Найближчі групові виїзди (Сб і Нд)</span></div>
+          <div class="departures-label"><span class="en">📅 Upcoming Group Departures (daily)</span><span class="ua">📅 Найближчі групові виїзди (щодня)</span></div>
           <div class="dep-grid" id="depGrid"></div>
           <div class="dep-more" id="depMore" onclick="showAllDeps()"><span class="en">+ Show all summer dates</span><span class="ua">+ Усі літні дати</span></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label><span class="en">Date</span><span class="ua">Дата</span></label><input id="bkDate" type="date" onchange="validateDate()"><div id="dateHint" class="date-hint"><span class="en">Group tours run Saturdays & Sundays · Private tours every day</span><span class="ua">Групові тури — субота та неділя · Приватні — щодня</span></div></div>
+          <div class="form-group"><label><span class="en">Date</span><span class="ua">Дата</span></label><input id="bkDate" type="date" onchange="validateDate()"><div id="dateHint" class="date-hint"><span class="en">Group tours run daily, June 1 – October 11, 2027 · Private tours every day</span><span class="ua">Групові тури — щодня з 1 червня до 11 жовтня 2027 · Приватні — щодня</span></div></div>
           <div class="form-group"><label><span class="en">Guests</span><span class="ua">Гостей</span></label><select id="bkGuests" style="background:rgba(255,255,255,.04);color:var(--cream)"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select></div>
         </div>
         <div class="send-label"><span class="en">Send your request via</span><span class="ua">Надіслати запит через</span></div>
@@ -652,37 +652,20 @@ function getSelectedCity(){
   var opt=sel.options[sel.selectedIndex];
   return{city:opt.getAttribute('data-city'),price:sel.value};
 }
-var GROUP_DAYS=[6,0]; // Saturday(6) & Sunday(0)
-
-// === Upcoming Departures (Sat & Sun) ===
-// Статуси: 'avail' (вільні), 'few' (мало місць), 'sold' (продано)
-// Щоб змінити — поправте status біля потрібної дати.
-var DEPARTURES=[
-  {date:'2026-07-04', status:'avail'},
-  {date:'2026-07-05', status:'avail'},
-  {date:'2026-07-11', status:'avail'},
-  {date:'2026-07-12', status:'avail'},
-  {date:'2026-07-18', status:'avail'},
-  {date:'2026-07-19', status:'avail'},
-  {date:'2026-07-25', status:'avail'},
-  {date:'2026-07-26', status:'avail'},
-  {date:'2026-08-01', status:'avail'},
-  {date:'2026-08-02', status:'avail'},
-  {date:'2026-08-08', status:'avail'},
-  {date:'2026-08-09', status:'avail'},
-  {date:'2026-08-15', status:'avail'},
-  {date:'2026-08-16', status:'avail'},
-  {date:'2026-08-22', status:'avail'},
-  {date:'2026-08-23', status:'avail'},
-  {date:'2026-08-29', status:'avail'},
-  {date:'2026-08-30', status:'avail'},
-  {date:'2026-09-05', status:'avail'},
-  {date:'2026-09-06', status:'avail'},
-  {date:'2026-09-12', status:'avail'},
-  {date:'2026-09-13', status:'avail'},
-  {date:'2026-09-19', status:'avail'},
-  {date:'2026-09-20', status:'avail'}
-];
+// === Group season 2027: Banff Brilliance runs every day ===
+var SEASON_START='2027-06-01', SEASON_END='2027-10-11';
+// Статуси: 'avail' (вільні), 'few' (мало місць), 'sold' (продано).
+// Щоб позначити дату, додайте її сюди, наприклад '2027-07-04':'sold'.
+var DEP_STATUS={};
+var DEPARTURES=(function(){
+  var out=[],d=new Date(SEASON_START+'T12:00:00'),e=new Date(SEASON_END+'T12:00:00');
+  while(d<=e){
+    var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    out.push({date:iso,status:DEP_STATUS[iso]||'avail'});
+    d.setDate(d.getDate()+1);
+  }
+  return out;
+})();
 var STATUS_LABELS={
   avail:{en:'Available',ua:'Вільні місця',cls:'avail'},
   few:{en:'Few seats left',ua:'Мало місць',cls:'few'},
@@ -738,7 +721,7 @@ function updateDateHint(){
   var type=document.getElementById('bkType').value;
   var hint=document.getElementById('dateHint');
   if(type==='group'){
-    hint.innerHTML='<span class="en">Group tours run Saturdays & Sundays</span><span class="ua">Групові тури — субота та неділя</span>';
+    hint.innerHTML='<span class="en">Group tours run daily, June 1 – October 11, 2027</span><span class="ua">Групові тури — щодня з 1 червня до 11 жовтня 2027</span>';
   }else{
     hint.innerHTML='<span class="en">Private tours available every day</span><span class="ua">Приватні тури — щодня</span>';
   }
@@ -751,8 +734,8 @@ function validateDate(){
   var hint=document.getElementById('dateHint');
   if(!dateInput.value)return;
   var d=new Date(dateInput.value+'T12:00:00');
-  if(type==='group' && GROUP_DAYS.indexOf(d.getDay())===-1){
-    hint.innerHTML='<span class="en">⚠ Group tours run on Saturdays & Sundays. Pick one, or choose Private.</span><span class="ua">⚠ Групові тури — субота та неділя. Оберіть такий день або приватний.</span>';
+  if(type==='group' && (dateInput.value<SEASON_START || dateInput.value>SEASON_END)){
+    hint.innerHTML='<span class="en">⚠ Group tours run daily from June 1 to October 11, 2027. Pick a date in that season, or choose Private.</span><span class="ua">⚠ Групові тури — щодня з 1 червня до 11 жовтня 2027. Оберіть дату в цьому сезоні або приватний тур.</span>';
     hint.style.color='#e0a04a';
   }else{
     hint.innerHTML='<span class="en">✓ Date available</span><span class="ua">✓ Дата доступна</span>';

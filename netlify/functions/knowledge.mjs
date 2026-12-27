@@ -11,7 +11,7 @@ COMPANY
 - Small group and private day tours in the Canadian Rockies: Banff, Moraine Lake, Lake Louise, Jasper and Waterton.
 - Vehicle: luxury Mercedes-Benz Sprinter, maximum 13 guests. Genuine leather seats, air conditioning, Starlink WiFi, Type-C charging ports, cup holders, complimentary water, large luggage space.
 - Guides: Marian (founder and tour manager, Master's degree in Tourism), Mykhailo (tour manager and guide), Vadym (guide and outdoor specialist). Tours are guided in English and Ukrainian.
-- Pickup is available from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff. Hotel pickup is included.
+- Pickup is available from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, depending on the tour (Banff Brilliance: Calgary, Canmore and Banff only). Hotel pickup is included.
 - Google rating 5.0.
 
 CONTACTS AND BOOKING
@@ -27,14 +27,14 @@ CONTACTS AND BOOKING
 
 SEASON STATUS (as of winter 2026-2027)
 - The 2026 summer season is over. Moraine Lake Road is closed and reopens on June 1, 2027.
-- Exact 2027 departure dates are not published yet. Visitors can subscribe on the website (popup) to hear first when 2027 booking opens and get a 15% early-booking discount by email.
+- Banff Brilliance 2027 is open for booking: it runs every day from June 1 to October 11, 2027, and can be booked and paid online at https://marianadventuretours.com/book.html. 2027 dates for Jasper Wilderness and Southern Treasures are not published yet. Visitors can subscribe on the website (popup) for news and a 15% early-booking discount by email.
 - Winter tours are being developed (Abraham Lake ice bubbles, Peyto Lake, Emerald Lake and other places). Dates and prices are not announced yet; people can ask the team or follow Instagram.
 
 TOUR 1: BANFF BRILLIANCE (page: https://marianadventuretours.com/banff-brilliance.html)
 - Route: Calgary, Canmore, Banff, Moraine Lake, Lake Louise, Lake Minnewanka. No pickup from Edmonton or Red Deer for this tour.
 - Highlights: Moraine Lake and the Valley of the Ten Peaks, Lake Louise, Banff town, Lake Minnewanka, optional canoe rental (not included).
 - Price per person in CAD, by departure city: Banff 129, Canmore 149, Calgary 159.
-- Group tours run on Saturdays and Sundays (summer). Private tours any day.
+- Group tours run every day from June 1 to October 11, 2027. Private tours any day.
 - Sample schedule: 06:00 Calgary pickup (Four Points Calgary Airport 06:00, Ramada Plaza Downtown 06:15), 07:20 Canmore Visitor Information Centre, 07:50 Banff Train Station, 11:00 Moraine Lake (2 hours free time, optional canoe), 13:30 Lake Louise (1 hour), 15:00 Banff town (2 hours), 17:30 Lake Minnewanka scenic stop, 18:30 return journey.
 - Included: transportation, local guide, National Park entry pass, water, Starlink WiFi, hotel pickup.
 - Not included: meals, personal expenses.

@@ -43,11 +43,11 @@
   /* ---------- Built-in FAQ (used only when the AI is unavailable) ---------- */
   var FAQ = [
     { k: ['price', 'cost', 'how much', 'ціна', 'ціни', 'вартість', 'скільки', 'коштує'],
-      en: 'Prices per person (CAD):\nBanff Brilliance: Banff 129, Canmore 149, Calgary 159, Red Deer 179, Edmonton 195.\nJasper Wilderness: Red Deer 179, Edmonton 195.\nSouthern Treasures (Waterton): Calgary 159, Red Deer 179, Edmonton 195.\nPrivate tour: from 999 for the whole van (up to 13 guests).',
-      ua: 'Ціни з особи (CAD):\nBanff Brilliance: Банф 129, Кенмор 149, Калгарі 159, Ред Дір 179, Едмонтон 195.\nJasper Wilderness: Ред Дір 179, Едмонтон 195.\nSouthern Treasures (Вотертон): Калгарі 159, Ред Дір 179, Едмонтон 195.\nПриватний тур: від 999 за весь ван (до 13 гостей).' },
+      en: 'Prices per person (CAD):\nBanff Brilliance: Banff 129, Canmore 149, Calgary 159.\nJasper Wilderness: Red Deer 179, Edmonton 195.\nSouthern Treasures (Waterton): Calgary 159, Red Deer 179, Edmonton 195.\nPrivate tour: from 999 for the whole van (up to 13 guests).',
+      ua: 'Ціни з особи (CAD):\nBanff Brilliance: Банф 129, Кенмор 149, Калгарі 159.\nJasper Wilderness: Ред Дір 179, Едмонтон 195.\nSouthern Treasures (Вотертон): Калгарі 159, Ред Дір 179, Едмонтон 195.\nПриватний тур: від 999 за весь ван (до 13 гостей).' },
     { k: ['pickup', 'pick up', 'from where', 'hotel', 'забір', 'забирає', 'звідки', 'готел', 'відправлен'],
-      en: 'We pick up from Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Jasper tours leave from Edmonton or Red Deer, Waterton tours from Edmonton, Red Deer or Calgary.',
-      ua: 'Забираємо з Едмонтона, Ред Діру, Калгарі, Кенмору та Банфу, зокрема з готелю. Тур у Джаспер — з Едмонтона або Ред Діру, у Вотертон — з Едмонтона, Ред Діру чи Калгарі.' },
+      en: 'We pick up from Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Banff Brilliance leaves from Calgary, Canmore or Banff, Jasper tours leave from Edmonton or Red Deer, Waterton tours from Edmonton, Red Deer or Calgary.',
+      ua: 'Забираємо з Едмонтона, Ред Діру, Калгарі, Кенмору та Банфу, зокрема з готелю. Banff Brilliance — з Калгарі, Кенмору чи Банфу, тур у Джаспер — з Едмонтона або Ред Діру, у Вотертон — з Едмонтона, Ред Діру чи Калгарі.' },
     { k: ['book', 'reserv', 'брон', 'замов'],
       en: 'To book, fill in the form on the tour page and send it via WhatsApp, Telegram or email, or write to us directly at ' + PHONE + '. We confirm every booking personally.',
       ua: 'Щоб забронювати, заповніть форму на сторінці туру і надішліть її через WhatsApp, Telegram чи email, або напишіть нам напряму ' + PHONE + '. Кожне бронювання ми підтверджуємо особисто.' },
@@ -55,8 +55,8 @@
       en: 'Private family tours: your dates, route and pace, any day of the week. From 999 CAD for the whole van (up to 13 guests). Ask for a quote on the Private Tours page or by WhatsApp.',
       ua: 'Приватні сімейні тури: ваші дати, маршрут і темп, у будь-який день. Від 999 CAD за весь ван (до 13 гостей). Запит вартості — на сторінці «Приватні тури» або у WhatsApp.' },
     { k: ['moraine', 'морейн', 'date', 'when', '2027', 'season', 'дата', 'дати', 'коли', 'сезон', 'winter', 'зим'],
-      en: 'Moraine Lake Road is closed until June 1, 2027. The 2027 dates are not published yet: subscribe on our website to get a 15% early-booking discount. Winter tours (Abraham Lake and more) are coming soon.',
-      ua: 'Дорога до озера Морейн закрита до 1 червня 2027 року. Дати на 2027 рік ще не опубліковані: підпишіться на сайті й отримайте знижку 15% на раннє бронювання. Незабаром — зимові тури (озеро Абрахам та інші).' },
+      en: 'Moraine Lake Road is closed until June 1, 2027. Banff Brilliance runs every day from June 1 to October 11, 2027, and you can book it online on our Book page. Other 2027 dates are not published yet: subscribe on our website to get a 15% early-booking discount. Winter tours (Abraham Lake and more) are coming soon.',
+      ua: 'Дорога до озера Морейн закрита до 1 червня 2027 року. Banff Brilliance їде щодня з 1 червня до 11 жовтня 2027, його можна забронювати онлайн на сторінці бронювання. Інші дати на 2027 рік ще не опубліковані: підпишіться на сайті й отримайте знижку 15% на раннє бронювання. Незабаром — зимові тури (озеро Абрахам та інші).' },
     { k: ['include', 'включ', 'входить', 'park pass', 'вхід', 'meal', 'їжа', 'харчуван'],
       en: 'All tours include transport in a Mercedes Sprinter, a local guide, water, Starlink WiFi and hotel pickup. Meals are not included. The national park pass is included only on Banff Brilliance.',
       ua: 'У всіх турах: транспорт Mercedes Sprinter, місцевий гід, вода, Starlink WiFi і забір з готелю. Харчування не включено. Вхід у національний парк включено лише в Banff Brilliance.' }
