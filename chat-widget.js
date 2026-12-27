@@ -43,11 +43,11 @@
   /* ---------- Built-in FAQ (used only when the AI is unavailable) ---------- */
   var FAQ = [
     { k: ['price', 'cost', 'how much', 'ціна', 'ціни', 'вартість', 'скільки', 'коштує'],
-      en: 'Prices per person (CAD):\nBanff Brilliance: Banff 129, Canmore 149, Calgary 159.\nJasper Wilderness: Red Deer 179, Edmonton 195.\nSouthern Treasures (Waterton): Calgary 159, Red Deer 179, Edmonton 195.\nPrivate tour: from 999 for the whole van (up to 13 guests).',
-      ua: 'Ціни з особи (CAD):\nBanff Brilliance: Банф 129, Кенмор 149, Калгарі 159.\nJasper Wilderness: Ред Дір 179, Едмонтон 195.\nSouthern Treasures (Вотертон): Калгарі 159, Ред Дір 179, Едмонтон 195.\nПриватний тур: від 999 за весь ван (до 13 гостей).' },
+      en: 'Prices per person (CAD):\nBanff Brilliance: Banff 129, Canmore 149, Calgary 159.\nSouthern Treasures (Waterton): Calgary 159.\nJasper Wilderness: private tour, price on request.\nPrivate tour: from 999 for the whole van (up to 13 guests).',
+      ua: 'Ціни з особи (CAD):\nBanff Brilliance: Банф 129, Кенмор 149, Калгарі 159.\nSouthern Treasures (Вотертон): Калгарі 159.\nJasper Wilderness: приватний тур, ціна за запитом.\nПриватний тур: від 999 за весь ван (до 13 гостей).' },
     { k: ['pickup', 'pick up', 'from where', 'hotel', 'забір', 'забирає', 'звідки', 'готел', 'відправлен'],
-      en: 'We pick up from Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Banff Brilliance leaves from Calgary, Canmore or Banff, Jasper tours leave from Edmonton or Red Deer, Waterton tours from Edmonton, Red Deer or Calgary.',
-      ua: 'Забираємо з Едмонтона, Ред Діру, Калгарі, Кенмору та Банфу, зокрема з готелю. Banff Brilliance — з Калгарі, Кенмору чи Банфу, тур у Джаспер — з Едмонтона або Ред Діру, у Вотертон — з Едмонтона, Ред Діру чи Калгарі.' },
+      en: 'We pick up in Calgary, Canmore and Banff, including hotel pickup. Banff Brilliance leaves from all three. Waterton tours and the private Jasper tour leave from Calgary.',
+      ua: 'Забираємо в Калгарі, Кенморі та Банфі, зокрема з готелю. Banff Brilliance — з усіх трьох міст. Тур у Вотертон і приватний тур у Джаспер — з Калгарі.' },
     { k: ['book', 'reserv', 'брон', 'замов'],
       en: 'To book, fill in the form on the tour page and send it via WhatsApp, Telegram or email, or write to us directly at ' + PHONE + '. We confirm every booking personally.',
       ua: 'Щоб забронювати, заповніть форму на сторінці туру і надішліть її через WhatsApp, Telegram чи email, або напишіть нам напряму ' + PHONE + '. Кожне бронювання ми підтверджуємо особисто.' },

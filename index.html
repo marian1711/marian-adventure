@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- SEO -->
-<title>Marian Adventure Tours | Canadian Rockies Small Group & Private Tours from Calgary, Edmonton & Banff</title>
-<meta name="description" content="Explore the Canadian Rockies in comfort. Small group & private Mercedes Sprinter tours to Banff, Moraine Lake, Lake Louise, Jasper & Waterton. Max 13 guests, Starlink WiFi, hotel pickup from Edmonton, Red Deer, Calgary, Canmore & Banff.">
-<meta name="keywords" content="Canadian Rockies tours, Banff tour, Moraine Lake tour, Lake Louise tour, Jasper tour, Waterton tour, small group tour Alberta, private tour Banff, Mercedes Sprinter tour, Calgary to Banff tour, Edmonton to Jasper tour, Moraine Lake shuttle">
+<title>Marian Adventure Tours | Canadian Rockies Small Group & Private Tours from Calgary, Canmore & Banff</title>
+<meta name="description" content="Explore the Canadian Rockies in comfort. Small group & private Mercedes Sprinter tours to Banff, Moraine Lake, Lake Louise, Jasper & Waterton. Max 13 guests, Starlink WiFi, hotel pickup from Calgary, Canmore & Banff.">
+<meta name="keywords" content="Canadian Rockies tours, Banff tour, Moraine Lake tour, Lake Louise tour, Jasper tour, Waterton tour, small group tour Alberta, private tour Banff, Mercedes Sprinter tour, Calgary to Banff tour, Calgary to Jasper private tour, Moraine Lake shuttle">
 <meta name="author" content="Marian Adventure Tours">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://marianadventuretours.com">
@@ -217,9 +217,9 @@ footer a{display:block;padding:4px 0}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Where do you pick up guests?","acceptedAnswer":{"@type":"Answer","text":"We pick up from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, including hotel pickup. Available cities depend on the tour: Banff Brilliance leaves from Calgary, Canmore and Banff. Private tours can pick you up anywhere."}},
-{"@type":"Question","name":"How much does a tour cost?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance: from $129 CAD per person (Banff) to $159 (Calgary). Jasper Wilderness: $179 (Red Deer) or $195 (Edmonton). Southern Treasures (Waterton): $159 (Calgary) to $195 (Edmonton). Private tours start at $999 for the whole van."}},
-{"@type":"Question","name":"On which days do group tours run?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance runs every day from June 1 to October 11, 2027, and you can book it online. Jasper Wilderness runs on Sundays. Private tours can be booked for any day."}},
+{"@type":"Question","name":"Where do you pick up guests?","acceptedAnswer":{"@type":"Answer","text":"We pick up in Calgary, Canmore and Banff, including hotel pickup. Banff Brilliance leaves from all three. Southern Treasures (Waterton) and the private Jasper tour leave from Calgary."}},
+{"@type":"Question","name":"How much does a tour cost?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance: from $129 CAD per person (Banff) to $159 (Calgary). Southern Treasures (Waterton): $159 per person from Calgary. Jasper Wilderness is a private tour, price on request. Private tours start at $999 for the whole van."}},
+{"@type":"Question","name":"On which days do group tours run?","acceptedAnswer":{"@type":"Answer","text":"Banff Brilliance runs every day from June 1 to October 11, 2027, and you can book it online. Southern Treasures (Waterton) runs on Saturdays and Sundays. Jasper Wilderness runs only as a private tour, on any day. Private tours can be booked for any day."}},
 {"@type":"Question","name":"What is included?","acceptedAnswer":{"@type":"Answer","text":"Transport in a Mercedes-Benz Sprinter, a local guide, water, Starlink WiFi and hotel pickup. The national park pass is included on Banff Brilliance. Meals and personal expenses are not included."}},
 {"@type":"Question","name":"How big are the groups?","acceptedAnswer":{"@type":"Answer","text":"Small groups only, up to 13 guests per van."}},
 {"@type":"Question","name":"What languages does the guide speak?","acceptedAnswer":{"@type":"Answer","text":"English, Ukrainian and Polish."}}
@@ -275,7 +275,7 @@ footer a{display:block;padding:4px 0}
   <div class="hero-bg"></div>
   <div class="wrap">
     <h1><span class="en">The Canadian Rockies, <i>in comfort</i></span><span class="ua">Канадські Скелясті гори <i>з комфортом</i></span></h1>
-    <p><span class="en">Small-group and private tours from Edmonton, Red Deer, Calgary, Canmore and Banff in a Mercedes Sprinter with a local guide.</span><span class="ua">Тури малими групами й приватні тури з Едмонтона, Ред-Діра, Калгарі, Канмора й Банфа в Mercedes Sprinter з місцевим гідом.</span></p>
+    <p><span class="en">Small-group and private tours from Calgary, Canmore and Banff in a Mercedes Sprinter with a local guide.</span><span class="ua">Тури малими групами й приватні тури з Калгарі, Канмора й Банфа в Mercedes Sprinter з місцевим гідом.</span></p>
     <div class="facts">
       <span><span class="en">Up to 13 guests</span><span class="ua">До 13 гостей</span></span>
       <span>Starlink WiFi</span>
@@ -406,14 +406,14 @@ footer a{display:block;padding:4px 0}
   <a href="https://wa.me/18259891322" target="_blank" rel="noopener" style="background:#1f9e50;color:#fff">WhatsApp</a>
 </div>
 
-<script src="home.js?v=20261227"></script>
+<script src="home.js?v=20261227b"></script>
 <script>
 {
   const grid = document.getElementById('tourGrid');
   grid.innerHTML = MAT_TOURS.map(t =>
     '<article class="tour"><div class="ph" style="background-image:url(' + t.img + ')"></div><span class="day">' + both(t.days.en, t.days.ua) + '</span>' +
     '<h3><a class="tl" href="' + t.page + '">' + (t.id === 'private' ? both('Private Tour', 'Приватний тур') : t.name) + '</a></h3><div class="tg">' + both(t.tag.en, t.tag.ua) + '</div>' +
-    '<div class="row"><span class="pr">' + both('from', 'від') + ' <b>$' + minPrice(t) + '</b></span>' +
+    '<div class="row"><span class="pr">' + (t.private ? both('Private · <b>price on request</b>', 'Приватний · <b>ціна за запитом</b>') : both('from', 'від') + ' <b>$' + minPrice(t) + '</b>') + '</span>' +
     '<span class="lk"><a href="' + t.page + '">' + both('Details', 'Деталі') + '</a><a href="#top" onclick="pickTour(\'' + t.id + '\')">' + both('My price →', 'Моя ціна →') + '</a></span></div></article>'
   ).join('');
   const sl = document.getElementById('slider');

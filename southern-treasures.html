@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Southern Treasures | Waterton Lakes National Park Tour from Calgary & Edmonton — Marian Adventure Tours</title>
-<meta name="description" content="Southern Treasures — explore Waterton Lakes National Park, Prince of Wales Hotel, Red Rock Canyon & Cameron Falls. Tours from Edmonton, Red Deer & Calgary. Mercedes Sprinter, small groups. From $159 CAD.">
+<title>Southern Treasures | Waterton Lakes National Park Tour from Calgary — Marian Adventure Tours</title>
+<meta name="description" content="Southern Treasures — explore Waterton Lakes National Park, Prince of Wales Hotel, Red Rock Canyon & Cameron Falls. Saturdays & Sundays from Calgary. Mercedes Sprinter, small groups. From $159 CAD.">
 <meta name="keywords" content="Waterton tour, Waterton Lakes National Park, Prince of Wales Hotel, Red Rock Canyon, Cameron Falls, Calgary to Waterton, southern Alberta tour, Canadian Rockies tour">
 <meta name="author" content="Marian Adventure Tours">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://marianadventuretours.com/southern-treasures.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marianadventuretours.com/southern-treasures.html">
-<meta property="og:title" content="Southern Treasures | Waterton Lakes National Park Tour from Calgary & Edmonton — Marian Adventure Tours">
-<meta property="og:description" content="Southern Treasures — explore Waterton Lakes National Park, Prince of Wales Hotel, Red Rock Canyon & Cameron Falls. Tours from Edmonton, Red Deer & Calgary. Mercedes Sprinter, small groups. From $159 CAD.">
+<meta property="og:title" content="Southern Treasures | Waterton Lakes National Park Tour from Calgary — Marian Adventure Tours">
+<meta property="og:description" content="Southern Treasures — explore Waterton Lakes National Park, Prince of Wales Hotel, Red Rock Canyon & Cameron Falls. Saturdays & Sundays from Calgary. Mercedes Sprinter, small groups. From $159 CAD.">
 <meta property="og:image" content="https://marianadventuretours.com/IMG_0921.JPG">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Southern Treasures | Waterton Lakes National Park Tour from Calgary & Edmonton — Marian Adventure Tours">
-<meta name="twitter:description" content="Southern Treasures — explore Waterton Lakes National Park, Prince of Wales Hotel, Red Rock Canyon & Cameron Falls. Tours from Edmonton, Red Deer & Calgary. Mercedes Sprinter, small groups. From $159 CAD.">
+<meta name="twitter:title" content="Southern Treasures | Waterton Lakes National Park Tour from Calgary — Marian Adventure Tours">
+<meta name="twitter:description" content="Southern Treasures — explore Waterton Lakes National Park, Prince of Wales Hotel, Red Rock Canyon & Cameron Falls. Saturdays & Sundays from Calgary. Mercedes Sprinter, small groups. From $159 CAD.">
 <meta name="twitter:image" content="https://marianadventuretours.com/IMG_0921.JPG">
 <meta name="geo.region" content="CA-AB">
 <meta name="geo.placename" content="Banff, Alberta, Canada">
@@ -413,7 +413,7 @@ img.clickable{cursor:zoom-in}
 </section>
 <div class="tour-route-bar">
   <div class="tour-route-inner">
-    <span>Edmonton</span><span class="arrow">→</span><span>Red Deer</span><span class="arrow">→</span><span>Calgary</span><span class="arrow">→</span><span><span class="en">Waterton Lakes National Park</span><span class="ua">Вотертон</span></span>
+    <span>Calgary</span><span class="arrow">→</span><span><span class="en">Waterton Lakes National Park</span><span class="ua">Вотертон</span></span>
   </div>
 </div>
 <section class="section">
@@ -432,7 +432,7 @@ img.clickable{cursor:zoom-in}
         <div class="info-block reveal">
           <h3><span class="ico">📍</span> <span class="en">Pickup Locations</span><span class="ua">Місця відправлення</span></h3>
           <div class="pickup-list">
-            <span>🐻 Edmonton</span><span>🦌 Red Deer</span><span>🫎 Calgary</span>
+            <span>🫎 Calgary</span>
           </div>
         </div>
         <div class="info-block reveal">
@@ -461,8 +461,6 @@ img.clickable{cursor:zoom-in}
           <div class="from" style="margin-bottom:.5rem"><span class="en">Choose your departure city</span><span class="ua">Оберіть місто відправлення</span></div>
           <select id="cityPrice" onchange="updatePrice()" style="width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;padding:.7rem .9rem;color:var(--cream);font-size:.92rem;font-family:'Jost',sans-serif;margin-bottom:1.2rem;cursor:pointer">
             <option value="159" data-city="Calgary" selected>Calgary — $159</option>
-            <option value="179" data-city="Red Deer">Red Deer — $179</option>
-            <option value="195" data-city="Edmonton">Edmonton — $195</option>
           </select>
           <div class="amount" id="priceAmount">$159</div>
           <div class="per">CAD <span class="en">per person</span><span class="ua">з особи</span></div>
@@ -515,7 +513,7 @@ img.clickable{cursor:zoom-in}
         </div>
         <div class="form-group"><label>Email</label><input id="bkEmail" type="email" placeholder="you@email.com"></div>
         <div class="form-row">
-          <div class="form-group"><label><span class="en">Date</span><span class="ua">Дата</span></label><input id="bkDate" type="date"><div id="dateHint" class="date-hint"><span class="en">✓ Available any day (private tour)</span><span class="ua">✓ Доступно щодня (приватний тур)</span></div></div>
+          <div class="form-group"><label><span class="en">Date</span><span class="ua">Дата</span></label><input id="bkDate" type="date" onchange="validateDate()"><div id="dateHint" class="date-hint"><span class="en">Group tours run Saturdays & Sundays · Private tours any day</span><span class="ua">Групові тури — субота та неділя · Приватні — будь-який день</span></div></div>
           <div class="form-group"><label><span class="en">Guests</span><span class="ua">Гостей</span></label><select id="bkGuests" style="background:rgba(255,255,255,.04);color:var(--cream)"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select></div>
         </div>
         <div class="send-label"><span class="en">Send your request via</span><span class="ua">Надіслати запит через</span></div>
@@ -583,6 +581,18 @@ try{
 // Safety: ensure all reveal elements become visible even if observer misses them
 setTimeout(function(){document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){el.classList.add('visible');});},1500);
 var DEFAULT_TOUR="Southern Treasures";
+function validateDate(){
+  var inp=document.getElementById('bkDate'),hint=document.getElementById('dateHint');
+  if(!inp.value)return;
+  var w=new Date(inp.value+'T12:00:00').getDay();
+  if(w!==0&&w!==6){
+    hint.innerHTML='<span class="en">⚠ Group tours run on Saturdays & Sundays. Pick one, or ask us about a private tour.</span><span class="ua">⚠ Групові тури — субота та неділя. Оберіть такий день або запитайте про приватний тур.</span>';
+    hint.style.color='#e0a04a';
+  }else{
+    hint.innerHTML='<span class="en">✓ Date available</span><span class="ua">✓ Дата доступна</span>';
+    hint.style.color='#5cba6e';
+  }
+}
 function updatePrice(){
   var sel=document.getElementById('cityPrice');
   document.getElementById('priceAmount').textContent='$'+sel.value;

@@ -11,7 +11,7 @@ COMPANY
 - Small group and private day tours in the Canadian Rockies: Banff, Moraine Lake, Lake Louise, Jasper and Waterton.
 - Vehicle: luxury Mercedes-Benz Sprinter, maximum 13 guests. Genuine leather seats, air conditioning, Starlink WiFi, Type-C charging ports, cup holders, complimentary water, large luggage space.
 - Guides: Marian (founder and tour manager, Master's degree in Tourism), Mykhailo (tour manager and guide), Vadym (guide and outdoor specialist). Tours are guided in English and Ukrainian.
-- Pickup is available from 5 cities: Edmonton, Red Deer, Calgary, Canmore and Banff, depending on the tour (Banff Brilliance: Calgary, Canmore and Banff only). Hotel pickup is included.
+- Pickup is in Calgary, Canmore and Banff, depending on the tour (Banff Brilliance: Calgary, Canmore and Banff; Southern Treasures and the private Jasper tour: Calgary only). There is no pickup from Edmonton or Red Deer. Hotel pickup is included.
 - Google rating 5.0.
 
 CONTACTS AND BOOKING
@@ -27,7 +27,7 @@ CONTACTS AND BOOKING
 
 SEASON STATUS (as of winter 2026-2027)
 - The 2026 summer season is over. Moraine Lake Road is closed and reopens on June 1, 2027.
-- Banff Brilliance 2027 is open for booking: it runs every day from June 1 to October 11, 2027, and can be booked and paid online at https://marianadventuretours.com/book.html. 2027 dates for Jasper Wilderness and Southern Treasures are not published yet. Visitors can subscribe on the website (popup) for news and a 15% early-booking discount by email.
+- Banff Brilliance 2027 is open for booking: it runs every day from June 1 to October 11, 2027, and can be booked and paid online at https://marianadventuretours.com/book.html. Southern Treasures (Waterton) runs on Saturdays and Sundays; book it by message. Jasper Wilderness runs only as a private tour. Visitors can subscribe on the website (popup) for news and a 15% early-booking discount by email.
 - Winter tours are being developed (Abraham Lake ice bubbles, Peyto Lake, Emerald Lake and other places). Dates and prices are not announced yet; people can ask the team or follow Instagram.
 
 TOUR 1: BANFF BRILLIANCE (page: https://marianadventuretours.com/banff-brilliance.html)
@@ -40,19 +40,20 @@ TOUR 1: BANFF BRILLIANCE (page: https://marianadventuretours.com/banff-brillianc
 - Not included: meals, personal expenses.
 
 TOUR 2: JASPER WILDERNESS (page: https://marianadventuretours.com/jasper-wilderness.html)
-- Route: Edmonton to Jasper National Park (UNESCO World Heritage Site).
+- This is a PRIVATE tour only (no group departures). The whole van for one group, any day. Price on request.
+- Route: Calgary to Jasper National Park (UNESCO World Heritage Site).
 - Highlights: Maligne Lake, Medicine Lake, Athabasca Falls, Pyramid Lake, Jasper town.
-- Pickup: Edmonton, Red Deer (optional).
-- Price per person in CAD: Red Deer 179, Edmonton 195.
-- Group tours run on Sundays (summer). Private tours any day.
+- Pickup: Calgary only.
+- Price: on request (private tour for the whole van); ask the team by WhatsApp or the form on the page.
 - Included: transportation, local guide, water, Starlink WiFi, hotel pickup.
 - Not included: meals, personal expenses, National Park entry pass.
 
 TOUR 3: SOUTHERN TREASURES, WATERTON LAKES (page: https://marianadventuretours.com/southern-treasures.html)
-- Route: Edmonton, Red Deer, Calgary to Waterton Lakes National Park, where prairies meet the mountains, with fewer crowds.
+- Route: Calgary to Waterton Lakes National Park, where prairies meet the mountains, with fewer crowds.
 - Highlights: Prince of Wales Hotel, Waterton village, Cameron Falls, Red Rock Canyon, Waterton Lake.
-- Pickup: Edmonton, Red Deer, Calgary.
-- Price per person in CAD: Calgary 159, Red Deer 179, Edmonton 195.
+- Pickup: Calgary only.
+- Price per person in CAD: Calgary 159.
+- Group tours run on Saturdays and Sundays. Private tours any day.
 - Group tour days are not listed on the website; ask the team.
 - Included: transportation, local guide, water, Starlink WiFi, hotel pickup.
 - Not included: meals, personal expenses, National Park entry pass.
