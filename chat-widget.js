@@ -43,8 +43,8 @@
   /* ---------- Built-in FAQ (used only when the AI is unavailable) ---------- */
   var FAQ = [
     { k: ['cancel', 'refund', 'скасув', 'поверн', 'відмін'],
-      en: 'Free cancellation up to 72 hours (3 days) before the tour, with a full refund. If we cancel because of weather or a road closure, you get a full refund or a new date. Full terms: marianadventuretours.com/terms.html',
-      ua: 'Безкоштовне скасування не пізніше ніж за 72 години (3 дні) до туру, з поверненням усіх коштів. Якщо тур скасовуємо ми через погоду чи закриту дорогу, ви отримуєте повне повернення коштів або нову дату. Усі умови: marianadventuretours.com/terms.html' },
+      en: 'Free cancellation up to 72 hours (3 days) before the tour, with a full refund. Later cancellations and no-shows are not refunded. If we cancel because of weather or a road closure, you get a full refund or a new date. Full terms: marianadventuretours.com/terms.html',
+      ua: 'Безкоштовне скасування не пізніше ніж за 72 години (3 дні) до туру, з поверненням усіх коштів. Пізніше скасування й неявка без повернення коштів. Якщо тур скасовуємо ми через погоду чи закриту дорогу, ви отримуєте повне повернення коштів або нову дату. Усі умови: marianadventuretours.com/terms.html' },
     { k: ['child', 'kid', 'діт', 'дитин', 'car seat', 'booster', 'автокрісл', 'бустер'],
       en: 'Children under 14 get 10% off on group tours. Children under 12 need their own car seat or booster; we do not provide them.',
       ua: 'Діти до 14 років мають знижку 10% на групових турах. Дітям до 12 років потрібне власне автокрісло чи бустер, ми їх не надаємо.' },
