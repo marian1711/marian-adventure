@@ -42,6 +42,12 @@
 
   /* ---------- Built-in FAQ (used only when the AI is unavailable) ---------- */
   var FAQ = [
+    { k: ['cancel', 'refund', 'скасув', 'поверн', 'відмін'],
+      en: 'Free cancellation up to 72 hours (3 days) before the tour, with a full refund. If we cancel because of weather or a road closure, you get a full refund or a new date. Full terms: marianadventuretours.com/terms.html',
+      ua: 'Безкоштовне скасування не пізніше ніж за 72 години (3 дні) до туру, з поверненням усіх коштів. Якщо тур скасовуємо ми через погоду чи закриту дорогу, ви отримуєте повне повернення коштів або нову дату. Усі умови: marianadventuretours.com/terms.html' },
+    { k: ['child', 'kid', 'діт', 'дитин', 'car seat', 'booster', 'автокрісл', 'бустер'],
+      en: 'Children under 14 get 10% off on group tours. Children under 12 need their own car seat or booster; we do not provide them.',
+      ua: 'Діти до 14 років мають знижку 10% на групових турах. Дітям до 12 років потрібне власне автокрісло чи бустер, ми їх не надаємо.' },
     { k: ['price', 'cost', 'how much', 'ціна', 'ціни', 'вартість', 'скільки', 'коштує'],
       en: 'Prices per person (CAD):\nMoraine Lake & Lake Louise Day Tour: Banff 129, Canmore 149, Calgary 159.\nWaterton Lakes Day Tour: Calgary 159.\nJasper Wilderness: private tour, price on request.\nPrivate tour: from 999 for the whole van (up to 14 guests).',
       ua: 'Ціни з особи (CAD):\nMoraine Lake & Lake Louise Day Tour: Банф 129, Кенмор 149, Калгарі 159.\nWaterton Lakes Day Tour: Калгарі 159.\nJasper Wilderness: приватний тур, ціна за запитом.\nПриватний тур: від 999 за весь ван (до 14 гостей).' },
