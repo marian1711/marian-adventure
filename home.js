@@ -9,24 +9,40 @@
   // Prices per pickup city, CAD per person (same as the tour pages)
   var TOURS = [
     { id: 'banff', name: 'Moraine Lake & Lake Louise Day Tour', img: 'img/hero.jpg', page: 'banff-brilliance.html',
+      dur: { en: 'Full day · 06:00 pickup in Calgary', ua: 'Цілий день · забір у Калгарі о 06:00' },
+      from_: { en: 'Calgary · Canmore · Banff', ua: 'Калгарі · Канмор · Банф' },
+      badges: [{ en: 'Book online', ua: 'Онлайн-бронювання' }, { en: 'Park pass included', ua: 'Вхід у парк включено' }],
+      stops: { en: ['Moraine Lake, 2 hours free time', 'Lake Louise', 'Banff Town', 'Lake Minnewanka'], ua: ['Озеро Морейн, 2 години вільного часу', 'Лейк Луїз', 'Містечко Банф', 'Озеро Мінневанка'] },
       prices: { 'Banff': 129, 'Canmore': 149, 'Calgary': 159 },
       days: { en: 'Daily, Jun 1 – Oct 11', ua: 'Щодня, 1 червня – 11 жовтня' },
       pass: true,
       tag: { en: 'Moraine Lake · Lake Louise · Banff Town · Lake Minnewanka', ua: 'Морейн · Лейк Луїз · Банф · Мінневанка' },
       line: { en: 'The classic Rockies day: turquoise lakes and the town of Banff.', ua: 'Класичний день у горах: бірюзові озера і містечко Банф.' } },
     { id: 'jasper', name: 'Jasper Wilderness', img: 'img/pyramid.jpg', page: 'jasper-wilderness.html',
+      dur: { en: 'Full day, private', ua: 'Цілий день, приватно' },
+      from_: { en: 'Calgary', ua: 'Калгарі' },
+      badges: [{ en: 'Private only', ua: 'Тільки приватно' }],
+      stops: { en: ['Maligne Lake', 'Medicine Lake', 'Athabasca Falls', 'Pyramid Lake'], ua: ['Озеро Малайн', 'Озеро Медісін', 'Водоспад Атабаска', 'Озеро Пірамід'] },
       prices: null, private: true, cities: ['Calgary'],
       days: { en: 'Private tour, any day', ua: 'Приватний тур, будь-який день' },
       pass: false,
       tag: { en: 'Maligne Lake · Medicine Lake · Athabasca Falls · Pyramid Lake', ua: 'Малайн · Медісін · водоспад Атабаска · Пірамід' },
       line: { en: "Wild mountains, waterfalls and wildlife in Alberta's largest park.", ua: 'Дикі гори, водоспади й тварини в найбільшому парку Альберти.' } },
     { id: 'waterton', name: 'Waterton Lakes Day Tour', img: 'img/waterton-prince-of-wales.jpg', page: 'southern-treasures.html',
+      dur: { en: 'Full day', ua: 'Цілий день' },
+      from_: { en: 'Calgary', ua: 'Калгарі' },
+      badges: [{ en: 'Weekends', ua: 'Вихідні' }],
+      stops: { en: ['Prince of Wales Hotel', 'Red Rock Canyon', 'Cameron Falls', 'Waterton Village'], ua: ['Готель Принц Уельський', 'Каньйон Ред Рок', 'Водоспад Камерон', 'Селище Вотертон'] },
       prices: { 'Calgary': 159 },
       days: { en: 'Saturdays & Sundays', ua: 'Субота й неділя' },
       pass: false,
       tag: { en: 'Prince of Wales Hotel · Red Rock Canyon · Cameron Falls', ua: 'Готель Принц Уельський · Ред Рок Каньйон · Камерон' },
       line: { en: 'Waterton Lakes, the quiet gem of southern Alberta.', ua: 'Вотертон, тиха перлина півдня Альберти.' } },
     { id: 'private', name: 'Private Family Tour', img: 'img/peyto.jpg', page: 'private-tours.html',
+      dur: { en: 'Your dates, your pace', ua: 'Ваші дати, ваш темп' },
+      from_: { en: 'Calgary · Canmore · Banff', ua: 'Калгарі · Канмор · Банф' },
+      badges: [{ en: 'Whole van, up to 14', ua: 'Весь ван, до 14 гостей' }],
+      stops: { en: ['Moraine Lake · Lake Louise', 'Peyto · Emerald Lake', 'Jasper or Waterton', 'Any route you like'], ua: ['Морейн · Лейк Луїз', 'Пейто · Емералд', 'Джаспер чи Вотертон', 'Будь-який ваш маршрут'] },
       prices: null, from: 999,
       days: { en: 'Any day', ua: 'Будь-який день' },
       tag: { en: 'Moraine · Lake Louise · Peyto · Emerald Lake · Jasper · Waterton', ua: 'Морейн · Лейк Луїз · Пейто · Емералд · Джаспер · Вотертон' },
@@ -162,10 +178,11 @@
     ['Do children pay less?', 'Чи є знижка для дітей?', 'Yes, children under 14 get 10% off on group tours. Children under 12 need their own car seat or booster, because we do not provide them.', 'Так, діти до 14 років мають знижку 10% на групових турах. Дітям до 12 років потрібне власне автокрісло чи бустер, бо ми їх не надаємо.'],
     ['How do I book?', 'Як забронювати?', 'Fill in the booking form, or message us on WhatsApp or Telegram at +1 825 989 1322, or email marianadventuretours@gmail.com.', 'Заповніть форму бронювання або напишіть нам у WhatsApp чи Telegram на +1 825 989 1322, або на marianadventuretours@gmail.com.']
   ];
+  // Real reviews from the Google Business Profile (verbatim excerpts, Jan 2027)
   var REVIEWS = [
-    ['"Absolutely incredible day at Moraine Lake! The Sprinter was so comfortable and our guide knew all the best spots. Stress-free from pickup to drop-off."', '"Неймовірний день на озері Морейн! Sprinter дуже комфортний, а гід знав усі найкращі місця. Без стресу від забору до висадки."', 'Sarah M.', 'Family from Edmonton', 'Родина з Едмонтона'],
-    ['"Best tour company in Alberta. Small group meant we never felt rushed, and the Starlink WiFi was a nice touch. Highly recommend the Banff Brilliance tour!"', '"Найкраща турагенція в Альберті. Мала група — ніколи не відчували поспіху, а Starlink WiFi приємний бонус. Рекомендую тур Banff Brilliance!"', 'David & Anna', 'Couple from Calgary', 'Пара з Калгарі'],
-    ['"We booked a private family tour and it was perfect. Flexible, personal, and the kids loved every minute. Will definitely book again next summer."', '"Замовили приватний сімейний тур — було ідеально. Гнучко, особисто, діти в захваті. Обовʼязково замовимо знову наступного літа."', 'Maria K.', 'Private tour guest', 'Гість приватного туру']
+    ['"We had an amazing time on the lakes tour! The nature was absolutely incredible, and the whole trip was very well organized. I really appreciated the comfortable vehicle, as well as the complimentary snacks and water."', 'Inna M.', 'Moraine Lake & Lake Louise', 'Морейн і Лейк Луїз'],
+    ['"It was a wonderful weekend with my kids. We visited very beautiful locations in Banff National Park, even saw bears🐻 Thank you Marian Adventure Tours for our great experience!"', 'Kateryna S.', 'Banff National Park, with kids', 'Банф, з дітьми'],
+    ['"I took a Jasper tour with Marian Adventure Tours, and everything went very well! We visited Maligne Lake, Pyramid Lake, Athabasca Glacier, and Sunwapta Falls. The whole trip was well organized, comfortable, and enjoyable."', 'Anna V.', 'Jasper tour', 'Тур у Джаспер']
   ];
   var PARTNERS = [
     ['partners/ramada-plaza-calgary.png', 'Ramada Plaza by Wyndham Calgary Downtown', 'https://www.wyndhamhotels.com/en-ca/ramada/calgary-alberta/ramada-plaza-calgary-downtown/overview'],
@@ -187,8 +204,8 @@
       return '<details class="faq-item"><summary>' + both(q[0], q[1]) + '</summary><div class="faq-a">' + both(q[2], q[3]) + '</div></details>';
     }).join(''));
     render('[data-block="reviews"]', REVIEWS.map(function (r) {
-      return '<figure class="rev"><div class="rev-stars" aria-label="5 stars">★★★★★</div><blockquote>' + both(r[0], r[1]) +
-        '</blockquote><figcaption><b>' + r[2] + '</b> ' + both(r[3], r[4]) + '</figcaption></figure>';
+      return '<figure class="rev"><div class="rev-top"><span class="rev-stars" aria-label="5 stars">★★★★★</span><span class="rev-src">Google</span></div><blockquote>' + r[0] +
+        '</blockquote><figcaption><b>' + r[1] + '</b> ' + both(r[2], r[3]) + '</figcaption></figure>';
     }).join(''));
     render('[data-block="partners"]', PARTNERS.map(function (p) {
       return '<a class="ptn" href="' + p[2] + '" target="_blank" rel="noopener"><img src="' + p[0] + '" alt="' + p[1] + '" loading="lazy"></a>';
@@ -208,7 +225,7 @@
     probe.onload = function () { sec.hidden = false; };
     probe.onerror = function () { var p2 = new Image(); p2.onload = probe.onload; p2.src = 'guests/1.JPG'; };
     probe.src = 'guests/1.jpg';
-    for (var i = 1; i <= 40; i++) (function (n) {
+    for (var i = 1; i <= 20; i++) (function (n) {
       var img = document.createElement('img');
       img.loading = 'lazy'; img.alt = 'Marian Adventure Tours guests'; img.className = 'zoom';
       img.onload = function () { sec.hidden = false; };

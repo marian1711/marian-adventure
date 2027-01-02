@@ -115,20 +115,40 @@ section{padding:90px 0}
 @media(max-width:1000px){.bar .bk{grid-template-columns:minmax(0,1fr)}.bar .bk-btns{order:5}.bar .bk-pay{order:6}.bar .bk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .bk-wide{grid-column:1/-1}.bk-btns{display:grid;grid-template-columns:1.3fr 1fr 1fr}}
 
 /* tours */
-.tours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
-.tour{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4.4;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;isolation:isolate;border:1px solid var(--line)}
-.tour .ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .8s}
-.tour::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(7,15,11,.95) 10%,rgba(7,15,11,.2) 60%,transparent)}
-.tour:hover .ph{transform:scale(1.06)}
-.tour .day{position:absolute;top:16px;left:16px;font-size:.8rem;border:1px solid rgba(244,239,230,.35);border-radius:999px;padding:4px 12px;background:rgba(7,15,11,.4);backdrop-filter:blur(6px)}
-.tour h3{font-size:1.9rem}
-.tour .tg{color:var(--mute);font-size:.88rem;margin:6px 0 14px}
-.tour .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
-.tour .pr{font-size:.88rem;color:var(--mute)}.tour .pr b{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--gold-lt)}
-.tour h3 a.tl{color:var(--cream);min-height:0;display:inline}.tour h3 a.tl::after{content:'';position:absolute;inset:0;z-index:0}.tour .row{position:relative;z-index:1}.tour .lk{display:flex;gap:16px}
-.tour .lk a{color:var(--gold-lt);font-weight:600;font-size:.92rem;min-height:44px;display:flex;align-items:center}
-@media(max-width:1060px){.tours{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.tours{grid-template-columns:minmax(0,1fr)}.tour{aspect-ratio:4/4.3}}
+.kick{color:var(--gold);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.tours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.tour{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--deep);transition:border-color .25s,transform .25s}
+.tour:hover{border-color:rgba(201,168,76,.55);transform:translateY(-3px)}
+.tour .ph{position:relative;display:block;aspect-ratio:4/3;background-size:cover;background-position:center}
+.tour .day{position:absolute;left:12px;bottom:12px;font-size:.8rem;font-weight:500;border-radius:999px;padding:5px 12px;background:rgba(7,15,11,.78);backdrop-filter:blur(6px);border:1px solid var(--line)}
+.tour .tb{display:flex;flex-direction:column;flex:1;padding:18px 18px 20px}
+.bdg{display:flex;flex-wrap:wrap;gap:6px;min-height:26px}
+.bdg span{font-size:.74rem;font-weight:600;letter-spacing:.02em;color:var(--gold-lt);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.bdg span:first-child{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tour h3{font-size:1.65rem;margin:12px 0 10px}
+.tour h3 a:hover{color:var(--gold-lt)}
+.stops{list-style:none;display:grid;gap:5px;font-size:.9rem;color:var(--mute)}
+.stops li{position:relative;padding-left:16px}.stops li::before{content:'';position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.meta{display:grid;gap:8px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem}
+.meta div{display:flex;justify-content:space-between;gap:10px}.meta dt{color:var(--mute)}.meta dd{text-align:right}
+.pbox{margin-top:auto;padding-top:14px}
+.tour .pr{font-size:.86rem;color:var(--mute)}.tour .pr b{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-lt);font-weight:600;line-height:1}.tour .pr b.sm{font-size:1.45rem}
+.tour .pc{font-size:.8rem;color:var(--mute);margin-top:2px}
+.acts{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:14px}
+.acts .btn{min-height:46px;padding:0 12px;font-size:.9rem}
+@media(max-width:1100px){.tours{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tours{grid-template-columns:minmax(0,1fr)}.tour .ph{aspect-ratio:16/10}}
+
+/* hero extras + trust bar */
+.hrate{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;background:rgba(7,15,11,.55);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin-bottom:18px}
+.hrate .st,.score .st{color:var(--gold-lt);letter-spacing:2px}.hrate b{color:var(--gold-lt)}
+.hcta{display:none;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.trust{background:var(--deep);border-bottom:1px solid var(--line)}
+.trustw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.trustw>*{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 10px;border-left:1px solid var(--line);font-size:.86rem;color:var(--mute)}
+.trustw>*:first-child{border-left:0}
+.trustw b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--gold-lt);line-height:1.15}
+@media(max-width:860px){.trustw{grid-template-columns:repeat(2,minmax(0,1fr))}.trustw>*{border-left:0;border-top:1px solid var(--line)}.trustw>*:nth-child(-n+2){border-top:0}.trustw>*:nth-child(even){border-left:1px solid var(--line)}.trustw>*:last-child{grid-column:1/-1;border-left:0}}
 
 /* reviews */
 .revband{background:var(--deep);border-block:1px solid var(--line)}
@@ -137,9 +157,17 @@ section{padding:90px 0}
 .gscore b{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-lt)}
 .gscore span{color:var(--gold)}
 .revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.revhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center}
+.score{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:24px;padding:22px 28px;background:rgba(255,255,255,.02)}
+.score>b{font-family:'Cormorant Garamond',serif;font-size:4.4rem;line-height:1;color:var(--gold-lt);font-weight:600}
+.score div{display:flex;flex-direction:column;gap:2px}.score small{color:var(--mute);font-size:.82rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips>span{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.86rem}
+.rev-top{display:flex;justify-content:space-between;align-items:center}.rev-src{font-size:.78rem;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.revmore{text-align:center;margin-top:30px}
+@media(max-width:860px){.revhead{grid-template-columns:minmax(0,1fr);gap:24px}.score{justify-self:start}}
 .rev{border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.02)}
 .rev-stars{color:var(--gold);letter-spacing:3px}
-.rev blockquote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;line-height:1.35;font-style:italic}
+.rev blockquote{font-family:'Cormorant Garamond',serif;font-size:1.25rem;line-height:1.38;font-style:italic}
 .rev figcaption{margin-top:auto;color:var(--mute);font-size:.9rem}.rev figcaption b{color:var(--cream);margin-right:6px}
 @media(max-width:860px){.revs{grid-template-columns:minmax(0,1fr)}}
 
@@ -172,6 +200,22 @@ section{padding:90px 0}
 #travelersGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:26px}
 #travelersGrid img{aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:zoom-in}
 
+/* how it works */
+.how{padding-top:40px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:s}
+.steps li{border:1px solid var(--line);border-radius:20px;padding:26px;background:rgba(255,255,255,.02)}
+.steps li>b{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:600}
+.steps h3{font-size:1.5rem;margin:14px 0 6px}.steps p{color:var(--mute);font-size:.94rem}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.assure{list-style:none;display:grid;gap:10px;margin-top:20px}
+.assure li{position:relative;padding-left:30px}.assure li::before{content:'✓';position:absolute;left:0;top:0;color:var(--ink);background:var(--gold);width:20px;height:20px;border-radius:50%;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px}
+#partners{padding:70px 0 60px}
+@media(max-width:700px){
+  .hero .bar{display:none}.hcta{display:flex}.hero{min-height:min(88vh,720px)}
+  section{padding:64px 0}
+  #travelersGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#travelersGrid img:nth-child(n+10){display:none}
+  .ptn{width:calc(50% - 7px)}
+}
 /* partners */
 .ptns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
 .ptn{display:flex;align-items:center;justify-content:center;width:180px;height:92px;border-radius:16px;padding:14px;background:var(--cream)}
@@ -250,7 +294,7 @@ footer a{display:block;padding:4px 0}
       <a href="#tours"><span class="en">Tours</span><span class="ua">Тури</span></a>
       <a href="#reviews"><span class="en">Reviews</span><span class="ua">Відгуки</span></a>
       <a href="#vehicle"><span class="en">Our van</span><span class="ua">Наш ван</span></a>
-      <a href="#gallery"><span class="en">Gallery</span><span class="ua">Галерея</span></a>
+      <a href="private-tours.html"><span class="en">Private</span><span class="ua">Приватні</span></a>
       <a href="about.html"><span class="en">About</span><span class="ua">Про нас</span></a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -260,15 +304,14 @@ footer a{display:block;padding:4px 0}
   </div>
 </header>
 <nav class="menu">
+  <a href="#tours"><span class="en">Tours & prices</span><span class="ua">Тури й ціни</span></a>
   <a href="banff-brilliance.html">Moraine Lake & Lake Louise Day Tour</a>
-  <a href="jasper-wilderness.html">Jasper Wilderness</a>
   <a href="southern-treasures.html">Waterton Lakes Day Tour</a>
+  <a href="jasper-wilderness.html">Jasper Wilderness</a>
   <a href="private-tours.html"><span class="en">Private tours</span><span class="ua">Приватні тури</span></a>
-  <a href="about.html"><span class="en">About us</span><span class="ua">Про нас</span></a>
-  <a href="#partners"><span class="en">Partners</span><span class="ua">Партнери</span></a>
   <a href="#reviews"><span class="en">Reviews</span><span class="ua">Відгуки</span></a>
   <a href="#vehicle"><span class="en">Our van</span><span class="ua">Наш ван</span></a>
-  <a href="#gallery"><span class="en">Gallery</span><span class="ua">Галерея</span></a>
+  <a href="about.html"><span class="en">About us</span><span class="ua">Про нас</span></a>
   <a href="#faq">FAQ</a>
   <a href="#book"><span class="en">Book a tour</span><span class="ua">Забронювати</span></a>
 </nav>
@@ -276,56 +319,85 @@ footer a{display:block;padding:4px 0}
 <section class="hero" id="top">
   <div class="hero-bg"></div>
   <div class="wrap">
+    <a class="hrate" href="https://share.google/k60iy9bSDb2IGb050" target="_blank" rel="noopener"><span class="st">★★★★★</span> <b>5.0</b> <span class="en">· 30 reviews on Google</span><span class="ua">· 30 відгуків у Google</span></a>
     <h1><span class="en">The Canadian Rockies, <i>in comfort</i></span><span class="ua">Канадські Скелясті гори <i>з комфортом</i></span></h1>
-    <p><span class="en">Small-group and private tours from Calgary, Canmore and Banff in a Mercedes Sprinter with a local guide.</span><span class="ua">Тури малими групами й приватні тури з Калгарі, Канмора й Банфа в Mercedes Sprinter з місцевим гідом.</span></p>
-    <div class="facts">
-      <span><span class="en">Up to 14 guests</span><span class="ua">До 14 гостей</span></span>
-      <span>Starlink WiFi</span>
-      <span><span class="en">Hotel pickup</span><span class="ua">Забір з готелю</span></span>
-      <span><span class="en">Licensed operator</span><span class="ua">Ліцензований оператор</span></span>
+    <p><span class="en">Small-group and private day tours to Moraine Lake, Lake Louise, Jasper and Waterton. Hotel pickup in Calgary, Canmore and Banff, a Mercedes Sprinter and a local guide.</span><span class="ua">Тури малими групами й приватні тури до Морейн, Лейк Луїз, Джаспера й Вотертону. Забір з готелю в Калгарі, Канморі й Банфі, Mercedes Sprinter і місцевий гід.</span></p>
+    <div class="hcta">
+      <a class="btn btn-gold" href="#tours"><span class="en">See tours & prices</span><span class="ua">Тури й ціни</span></a>
+      <a class="btn btn-ghost" href="#reviews"><span class="en">Read guest reviews</span><span class="ua">Відгуки гостей</span></a>
     </div>
     <div class="bar"><div class="bk" data-compact data-id="hero"></div></div>
   </div>
 </section>
 
+<div class="trust">
+  <div class="wrap trustw">
+    <a href="#reviews"><b>5.0 ★</b><span class="en">30 Google reviews</span><span class="ua">30 відгуків у Google</span></a>
+    <div><b>14</b><span class="en">guests at most</span><span class="ua">гостей максимум</span></div>
+    <div><b><span class="en">Hotel pickup</span><span class="ua">Забір з готелю</span></b><span class="en">Calgary · Canmore · Banff</span><span class="ua">Калгарі · Канмор · Банф</span></div>
+    <div><b>72 h</b><span class="en">free cancellation</span><span class="ua">безкоштовне скасування</span></div>
+    <div><b><span class="en">Licensed</span><span class="ua">Ліцензія</span></b><span class="en">Moraine Lake Road access</span><span class="ua">доступ до дороги на Морейн</span></div>
+  </div>
+</div>
+
 <section id="tours">
   <div class="wrap">
-    <h2><span class="en">Four ways to see <i>the mountains</i></span><span class="ua">Чотири способи побачити <i>гори</i></span></h2>
-    <p class="lead"><span class="en">Prices are per person from your pickup city. The private tour is priced for the whole van.</span><span class="ua">Ціни за особу з вашого міста забору. Приватний тур рахується за весь ван.</span></p>
+    <p class="kick"><span class="en">Season 2027 · June 1 to October 11</span><span class="ua">Сезон 2027 · 1 червня – 11 жовтня</span></p>
+    <h2><span class="en">Choose your day <i>in the Rockies</i></span><span class="ua">Оберіть свій день <i>у горах</i></span></h2>
+    <p class="lead"><span class="en">Prices are per person in CAD, from your pickup city. Private tours are priced for the whole van.</span><span class="ua">Ціни за особу в CAD, з вашого міста забору. Приватні тури рахуються за весь ван.</span></p>
     <div class="tours" id="tourGrid"></div>
-  </div>
-</section>
-
-<section id="partners" style="padding-top:0">
-  <div class="wrap" style="text-align:center">
-    <h2><span class="en">Our <i>partners</i></span><span class="ua">Наші <i>партнери</i></span></h2>
-    <p class="lead" style="margin:12px auto 0"><span class="en">Staying at a partner hotel? We pick you up right at the door.</span><span class="ua">Живете в готелі-партнері? Заберемо вас просто біля входу.</span></p>
-    <div class="ptns" data-block="partners"></div>
-    <p class="join"><span class="en">Run a hotel or hostel in Alberta?</span><span class="ua">Маєте готель чи хостел в Альберті?</span> <a href="mailto:marianadventuretours@gmail.com?subject=Hotel%20partnership"><span class="en">Become a partner</span><span class="ua">Станьте партнером</span></a></p>
   </div>
 </section>
 
 <section class="revband" id="reviews">
   <div class="wrap">
-    <div class="revtop">
-      <h2><span class="en">Loved by <i>travelers</i></span><span class="ua">Улюблені серед <i>мандрівників</i></span></h2>
-      <a class="gscore" href="https://share.google/k60iy9bSDb2IGb050" target="_blank" rel="noopener"><b>5.0</b><span>★★★★★</span> Google →</a>
+    <div class="revhead">
+      <div class="score">
+        <b>5.0</b>
+        <div><span class="st">★★★★★</span><span class="en">30 reviews on Google</span><span class="ua">30 відгуків у Google</span><small><span class="en">29 five-star, 1 four-star</span><span class="ua">29 по 5 зірок, 1 на 4 зірки</span></small></div>
+      </div>
+      <div>
+        <h2><span class="en">Guests come back <i>with stories</i></span><span class="ua">Гості повертаються <i>з історіями</i></span></h2>
+        <p class="lead"><span class="en">What guests mention most in their Google reviews:</span><span class="ua">Що гості найчастіше згадують у відгуках у Google:</span></p>
+        <div class="chips"><span><span class="en">nature</span><span class="ua">природа</span></span><span><span class="en">hot dogs on the grill</span><span class="ua">хот-доги на грилі</span></span><span><span class="en">drinks & snacks</span><span class="ua">напої й перекуси</span></span><span><span class="en">air conditioning</span><span class="ua">кондиціонер</span></span><span><span class="en">comfortable ride</span><span class="ua">комфортна поїздка</span></span></div>
+      </div>
     </div>
     <div class="revs" data-block="reviews"></div>
+    <p class="revmore"><a class="btn btn-ghost" href="https://share.google/k60iy9bSDb2IGb050" target="_blank" rel="noopener"><span class="en">Read all 30 reviews on Google</span><span class="ua">Усі 30 відгуків у Google</span></a></p>
+  </div>
+</section>
+
+<section id="travelers" hidden>
+  <div class="wrap">
+    <h2><span class="en">Real groups, <i>real days</i></span><span class="ua">Справжні групи, <i>справжні дні</i></span></h2>
+    <p class="lead"><span class="en">Our guests on tour in 2026.</span><span class="ua">Наші гості на турах у 2026 році.</span></p>
+    <div id="travelersGrid"></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2 style="text-align:center"><span class="en">Booking takes <i>two minutes</i></span><span class="ua">Бронювання за <i>дві хвилини</i></span></h2>
+    <ol class="steps">
+      <li><b>1</b><h3><span class="en">Pick a tour and date</span><span class="ua">Оберіть тур і дату</span></h3><p><span class="en">Choose your pickup city and the number of guests, and you see the total right away.</span><span class="ua">Вкажіть місто забору й кількість гостей, і одразу побачите суму.</span></p></li>
+      <li><b>2</b><h3><span class="en">Book online or message us</span><span class="ua">Бронюйте онлайн або напишіть</span></h3><p><span class="en">Book the Moraine Lake tour online, or send your request on WhatsApp, Telegram or email.</span><span class="ua">Тур на Морейн можна забронювати онлайн, а запит можна надіслати у WhatsApp, Telegram чи на email.</span></p></li>
+      <li><b>3</b><h3><span class="en">We pick you up</span><span class="ua">Ми вас забираємо</span></h3><p><span class="en">At your hotel or a pickup point in Calgary, Canmore or Banff. Free cancellation up to 72 hours before.</span><span class="ua">Біля готелю чи на точці збору в Калгарі, Канморі чи Банфі. Безкоштовне скасування до 72 годин.</span></p></li>
+    </ol>
   </div>
 </section>
 
 <section id="vehicle">
   <div class="wrap veh">
     <div>
-      <div class="veh-main"><img class="zoom" src="img/van1.jpg" alt="Mercedes Sprinter at Two Jack Lake"></div>
+      <div class="veh-main"><img class="zoom" src="img/van1.jpg" alt="Mercedes Sprinter at Two Jack Lake" loading="lazy"></div>
       <div class="thumbs">
-        <img class="zoom" src="img/interior-seats.jpg" alt="Leather seats">
-        <img class="zoom" src="img/interior-usbc.jpg" alt="Type-C charging">
-        <img class="zoom" src="img/van4.jpg" alt="Sprinter at Abraham Lake">
+        <img class="zoom" src="img/interior-seats.jpg" alt="Leather seats" loading="lazy">
+        <img class="zoom" src="img/interior-usbc.jpg" alt="Type-C charging" loading="lazy">
+        <img class="zoom" src="img/van4.jpg" alt="Sprinter at Abraham Lake" loading="lazy">
       </div>
     </div>
     <div>
+      <p class="kick"><span class="en">Why travel with us</span><span class="ua">Чому з нами</span></p>
       <h2><span class="en">Your seat in a <i>Mercedes Sprinter</i></span><span class="ua">Ваше місце в <i>Mercedes Sprinter</i></span></h2>
       <p class="lead"><span class="en">Built for small groups who value space and a personal touch.</span><span class="ua">Створений для малих груп, які цінують простір і особливе ставлення.</span></p>
       <ul class="feat">
@@ -334,7 +406,7 @@ footer a{display:block;padding:4px 0}
         <li><b><span class="en">Leather</span><span class="ua">Шкіра</span></b><span class="en">genuine leather seats</span><span class="ua">справжні шкіряні сидіння</span></li>
         <li><b>Type-C</b><span class="en">charging at every row</span><span class="ua">зарядки для телефонів</span></li>
         <li><b><span class="en">Climate</span><span class="ua">Клімат</span></b><span class="en">air conditioning</span><span class="ua">кондиціонер</span></li>
-        <li><b><span class="en">Water</span><span class="ua">Вода</span></b><span class="en">complimentary bottles</span><span class="ua">в подарунок</span></li>
+        <li><b>EN · UA · PL</b><span class="en">your guide's languages</span><span class="ua">мови вашого гіда</span></li>
       </ul>
     </div>
   </div>
@@ -345,7 +417,7 @@ footer a{display:block;padding:4px 0}
     <h2><span class="en">Private <i>family tours</i></span><span class="ua">Приватні <i>сімейні тури</i></span></h2>
     <p><span class="en">Your dates, your route, your pace. Moraine Lake, Lake Louise, Peyto, Emerald Lake, Jasper or Waterton.</span><span class="ua">Ваші дати, ваш маршрут, ваш темп. Морейн, Лейк Луїз, Пейто, Емералд, Джаспер чи Вотертон.</span></p>
     <div class="price"><span class="en">from</span><span class="ua">від</span> <b>$999</b> <span class="en">for the whole van</span><span class="ua">за весь ван</span></div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn btn-gold" href="#top" onclick="pickTour('private')"><span class="en">Plan my private tour</span><span class="ua">Спланувати приватний тур</span></a><a class="btn btn-ghost" href="private-tours.html"><span class="en">Learn more</span><span class="ua">Дізнатися більше</span></a></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn btn-gold" href="#book" onclick="pickTour('private')"><span class="en">Plan my private tour</span><span class="ua">Спланувати приватний тур</span></a><a class="btn btn-ghost" href="private-tours.html"><span class="en">Learn more</span><span class="ua">Дізнатися більше</span></a></div>
   </div>
 </section>
 
@@ -360,13 +432,6 @@ footer a{display:block;padding:4px 0}
   </div>
 </section>
 
-<section id="travelers" hidden style="padding-top:0">
-  <div class="wrap">
-    <h2><span class="en">Our <i>travelers</i></span><span class="ua">Наші <i>туристи</i></span></h2>
-    <div id="travelersGrid"></div>
-  </div>
-</section>
-
 <section id="faq" style="padding-top:20px">
   <div class="wrap faqw">
     <h2 style="text-align:center;margin-bottom:20px"><span class="en">Frequently asked <i>questions</i></span><span class="ua">Часті <i>запитання</i></span></h2>
@@ -376,18 +441,32 @@ footer a{display:block;padding:4px 0}
 
 <section class="book" id="book">
   <div class="wrap bookw">
+    <div class="panel"><h3><span class="en">Book your tour</span><span class="ua">Забронювати тур</span></h3><div class="bk" data-id="main"></div></div>
     <div>
-      <h2><span class="en">Let's plan your <i>journey</i></span><span class="ua">Сплануймо вашу <i>подорож</i></span></h2>
-      <p class="lead"><span class="en">We reply fast, in English, Ukrainian or Polish.</span><span class="ua">Відповідаємо швидко, англійською, українською чи польською.</span></p>
+      <p class="kick"><span class="en">Ready when you are</span><span class="ua">Чекаємо на вас</span></p>
+      <h2><span class="en">Ready for <i>the Rockies?</i></span><span class="ua">Готові до <i>гір?</i></span></h2>
+      <ul class="assure">
+        <li><span class="en">Free cancellation up to 72 hours before the tour</span><span class="ua">Безкоштовне скасування до 72 годин до туру</span></li>
+        <li><span class="en">Small group, 14 guests at most</span><span class="ua">Мала група, не більше 14 гостей</span></li>
+        <li><span class="en">Hotel pickup in Calgary, Canmore and Banff</span><span class="ua">Забір з готелю в Калгарі, Канморі й Банфі</span></li>
+        <li><span class="en">We reply fast, in English, Ukrainian or Polish</span><span class="ua">Відповідаємо швидко, англійською, українською чи польською</span></li>
+      </ul>
       <div class="contacts">
         <a href="https://wa.me/18259891322" target="_blank" rel="noopener"><span>+1 (825) 989-1322</span><small>WhatsApp</small></a>
         <a href="https://t.me/+18259891322" target="_blank" rel="noopener"><span>+1 (825) 989-1322</span><small>Telegram</small></a>
         <a href="tel:+18259891322"><span>+1 (825) 989-1322</span><small><span class="en">Call</span><span class="ua">Дзвінок</span></small></a>
         <a href="mailto:marianadventuretours@gmail.com"><span>marianadventuretours@gmail.com</span><small>Email</small></a>
-        <a href="https://www.instagram.com/marianadventuretours/" target="_blank" rel="noopener"><span>@marianadventuretours</span><small>Instagram</small></a>
       </div>
     </div>
-    <div class="panel"><h3><span class="en">Book your tour</span><span class="ua">Забронювати тур</span></h3><div class="bk" data-id="main"></div></div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap" style="text-align:center">
+    <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)"><span class="en">Our <i>partners</i></span><span class="ua">Наші <i>партнери</i></span></h2>
+    <p class="lead" style="margin:10px auto 0"><span class="en">Staying at a partner hotel? We pick you up right at the door.</span><span class="ua">Живете в готелі-партнері? Заберемо вас просто біля входу.</span></p>
+    <div class="ptns" data-block="partners"></div>
+    <p class="join"><span class="en">Run a hotel or hostel in Alberta?</span><span class="ua">Маєте готель чи хостел в Альберті?</span> <a href="mailto:marianadventuretours@gmail.com?subject=Hotel%20partnership"><span class="en">Become a partner</span><span class="ua">Станьте партнером</span></a></p>
   </div>
 </section>
 
@@ -408,16 +487,36 @@ footer a{display:block;padding:4px 0}
   <a href="https://wa.me/18259891322" target="_blank" rel="noopener" style="background:#1f9e50;color:#fff">WhatsApp</a>
 </div>
 
-<script src="home.js?v=20261229a"></script>
+<script src="home.js?v=20270102a"></script>
 <script>
 {
   const grid = document.getElementById('tourGrid');
-  grid.innerHTML = MAT_TOURS.map(t =>
-    '<article class="tour"><div class="ph" style="background-image:url(' + t.img + ')"></div><span class="day">' + both(t.days.en, t.days.ua) + '</span>' +
-    '<h3><a class="tl" href="' + t.page + '">' + (t.id === 'private' ? both('Private Tour', 'Приватний тур') : t.name) + '</a></h3><div class="tg">' + both(t.tag.en, t.tag.ua) + '</div>' +
-    '<div class="row"><span class="pr">' + (t.private ? both('Private · <b>price on request</b>', 'Приватний · <b>ціна за запитом</b>') : both('from', 'від') + ' <b>$' + minPrice(t) + '</b>') + '</span>' +
-    '<span class="lk"><a href="' + t.page + '">' + both('Details', 'Деталі') + '</a><a href="#top" onclick="pickTour(\'' + t.id + '\')">' + both('My price →', 'Моя ціна →') + '</a></span></div></article>'
-  ).join('');
+  const CITY_UA = { Banff: 'Банф', Canmore: 'Канмор', Calgary: 'Калгарі' };
+  const ORDER = ['banff', 'waterton', 'jasper', 'private'];
+  grid.innerHTML = MAT_TOURS.slice().sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)).map(t => {
+    const title = t.id === 'private' ? both('Private Tour', 'Приватний тур') : t.name;
+    const badges = (t.badges || []).map(x => '<span>' + both(x.en, x.ua) + '</span>').join('');
+    const stops = t.stops.en.map((x, i) => '<li>' + both(x, t.stops.ua[i]) + '</li>').join('');
+    let price;
+    if (t.prices) {
+      const cities = Object.keys(t.prices).sort((x, y) => t.prices[x] - t.prices[y]);
+      price = '<div class="pr">' + both('from', 'від') + ' <b>$' + minPrice(t) + '</b> <span>' + both('per person', 'з особи') + '</span></div>' +
+        (cities.length > 1 ? '<div class="pc">' + cities.map(c => both(c, CITY_UA[c] || c) + ' $' + t.prices[c]).join(' · ') + '</div>' : '');
+    } else if (t.private) {
+      price = '<div class="pr"><b class="sm">' + both('Price on request', 'Ціна за запитом') + '</b> <span>' + both('whole van', 'весь ван') + '</span></div>';
+    } else {
+      price = '<div class="pr">' + both('from', 'від') + ' <b>$' + t.from + '</b> <span>' + both('whole van', 'весь ван') + '</span></div>';
+    }
+    return '<article class="tour"><a class="ph" href="' + t.page + '" style="background-image:url(' + t.img + ')" aria-label="' + t.name + '"><span class="day">' + both(t.days.en, t.days.ua) + '</span></a>' +
+      '<div class="tb"><div class="bdg">' + badges + '</div>' +
+      '<h3><a href="' + t.page + '">' + title + '</a></h3>' +
+      '<ul class="stops">' + stops + '</ul>' +
+      '<dl class="meta"><div><dt>' + both('Duration', 'Тривалість') + '</dt><dd>' + both(t.dur.en, t.dur.ua) + '</dd></div>' +
+      '<div><dt>' + both('Pickup', 'Забір') + '</dt><dd>' + both(t.from_.en, t.from_.ua) + '</dd></div></dl>' +
+      '<div class="pbox">' + price + '</div>' +
+      '<div class="acts"><a class="btn btn-gold" href="#book" onclick="pickTour(\'' + t.id + '\')">' + (t.private ? both('Request a quote', 'Дізнатися ціну') : t.id === 'private' ? both('Plan my tour', 'Спланувати тур') : both('Book now', 'Забронювати')) + '</a>' +
+      '<a class="btn btn-ghost" href="' + t.page + '">' + both('Details', 'Деталі') + '</a></div></div></article>';
+  }).join('');
   const sl = document.getElementById('slider');
   const step = d => sl.scrollBy({ left: d * (sl.firstElementChild ? sl.firstElementChild.clientWidth + 14 : 300), behavior: 'smooth' });
   document.getElementById('slPrev').addEventListener('click', () => step(-1));
